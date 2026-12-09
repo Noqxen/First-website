@@ -420,8 +420,16 @@ section h2::after {
     background-color: #e94560;
     color: #fff;
     text-decoration: none;
-    
-    
+
+
+}
+
+.project-link.disabled,
+.project-link.disabled:hover {
+    background-color: #e0e0e0;
+    color: #777;
+    cursor: default;
+    opacity: 0.7;
 }
 
 

@@ -1,60 +1,108 @@
-const SUPABASE_URL = 'https://dasyfwepnpfhvmltxywf.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhc3lmd2VwbnBmaHZtbHR4eXdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0MjMyMTEsImV4cCI6MjA4Njk5OTIxMX0.0G7DW_aubEGE4siP1m79bzxfgEAnlZDNv5xgaYHvpNE';
+// Requires supabase-config.js to be loaded first (provides supabaseClient and getProfile).
 
-const { createClient } = supabase;
-const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+const NAME_COOLDOWN_DAYS = 10;
+const USERNAME_COOLDOWN_DAYS = 60;
+const AVATAR_SIZE = 256;           // px, square
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
-let profilePicFile = null;
+let currentUser = null;
+let currentProfile = null;
+let newAvatarDataUrl = null;
+
+// Days left before a field can change again (0 = can change now).
+function daysRemaining(lastUpdatedIso, cooldownDays) {
+    if (!lastUpdatedIso) return 0;
+    const elapsedMs = Date.now() - new Date(lastUpdatedIso).getTime();
+    const remainingMs = cooldownDays * 24 * 60 * 60 * 1000 - elapsedMs;
+    return remainingMs > 0 ? Math.ceil(remainingMs / (24 * 60 * 60 * 1000)) : 0;
+}
 
 // Load current user data
 async function loadProfile() {
     const { data: { user } } = await supabaseClient.auth.getUser();
-    if (user) {
-        document.getElementById('profileName').value = user.user_metadata?.name || '';
-        document.getElementById('profileUsername').value = user.user_metadata?.username || '';
-        
-        if (user.user_metadata?.profile_pic) {
-            document.getElementById('profileImage').src = user.user_metadata.profile_pic;
-        }
-        
-        checkUpdateLimits(user);
-    } else {
+    if (!user) {
         window.location.href = 'login.html';
+        return;
     }
+
+    currentUser = user;
+    currentProfile = await getProfile(user);
+
+    document.getElementById('profileName').value = currentProfile.name || '';
+    document.getElementById('profileUsername').value = currentProfile.username || '';
+    if (currentProfile.avatar_url) {
+        document.getElementById('profileImage').src = currentProfile.avatar_url;
+    }
+
+    applyUpdateLimits();
 }
 
-// Check update limits
-function checkUpdateLimits(user) {
-    const now = Date.now();
-    const nameLastUpdated = user.user_metadata?.name_updated_at || 0;
-    const usernameLastUpdated = user.user_metadata?.username_updated_at || 0;
-    
-    const nameDays = Math.floor((now - nameLastUpdated) / (1000 * 60 * 60 * 24));
-    const usernameDays = Math.floor((now - usernameLastUpdated) / (1000 * 60 * 60 * 24));
-    
-    if (nameDays < 10) {
-        document.getElementById('nameWarning').textContent = `You can change your name in ${10 - nameDays} days`;
-        document.getElementById('nameWarning').style.display = 'block';
+// Lock fields that are still in their cooldown period
+function applyUpdateLimits() {
+    const nameDays = daysRemaining(currentProfile.name_updated_at, NAME_COOLDOWN_DAYS);
+    const usernameDays = daysRemaining(currentProfile.username_updated_at, USERNAME_COOLDOWN_DAYS);
+
+    if (nameDays > 0) {
+        const warning = document.getElementById('nameWarning');
+        warning.textContent = `You can change your name in ${nameDays} day${nameDays === 1 ? '' : 's'}`;
+        warning.style.display = 'block';
         document.getElementById('profileName').disabled = true;
     }
-    
-    if (usernameDays < 60) {
-        document.getElementById('usernameWarning').textContent = `You can change your username in ${60 - usernameDays} days`;
-        document.getElementById('usernameWarning').style.display = 'block';
+
+    if (usernameDays > 0) {
+        const warning = document.getElementById('usernameWarning');
+        warning.textContent = `You can change your username in ${usernameDays} day${usernameDays === 1 ? '' : 's'}`;
+        warning.style.display = 'block';
         document.getElementById('profileUsername').disabled = true;
     }
 }
 
-// Handle profile picture upload
-document.getElementById('profilePicInput').addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (file) {
-        profilePicFile = file;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            document.getElementById('profileImage').src = e.target.result;
+// Shrink and compress an image to a small square JPEG data URL
+function resizeImageToDataUrl(file, size) {
+    return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+            URL.revokeObjectURL(objectUrl);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
         };
-        reader.readAsDataURL(file);
+        img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('Could not read that image.'));
+        };
+        img.src = objectUrl;
+    });
+}
+
+// Handle profile picture upload
+document.getElementById('profilePicInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please choose an image file.');
+        return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+        alert('That image is too large. Please choose one under 5 MB.');
+        return;
+    }
+
+    try {
+        newAvatarDataUrl = await resizeImageToDataUrl(file, AVATAR_SIZE);
+        document.getElementById('profileImage').src = newAvatarDataUrl;
+    } catch (err) {
+        alert(err.message);
     }
 });
 
@@ -62,47 +110,64 @@ document.getElementById('profilePicInput').addEventListener('change', (e) => {
 const profileForm = document.getElementById('profileForm');
 profileForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('profileName').value;
-    const username = document.getElementById('profileUsername').value;
+    if (!currentUser) return;
 
-    const usernameRegex = /^[a-z0-9_]+$/;
-    if (!usernameRegex.test(username)) {
-        alert('Username can only contain lowercase letters, numbers, and underscores!');
+    const nameInput = document.getElementById('profileName');
+    const usernameInput = document.getElementById('profileUsername');
+    const name = nameInput.value.trim();
+    const username = usernameInput.value;
+
+    const updates = {};
+
+    if (!nameInput.disabled && name !== (currentProfile.name || '')) {
+        updates.name = name;
+    }
+
+    if (!usernameInput.disabled && username !== (currentProfile.username || '')) {
+        if (!/^[a-z0-9_]{1,30}$/.test(username)) {
+            alert('Username can only contain lowercase letters, numbers, and underscores (max 30 characters)!');
+            return;
+        }
+        const { data: isFree, error: checkError } = await supabaseClient.rpc('username_available', { p_username: username });
+        if (!checkError && isFree === false) {
+            alert('That username is already taken. Please choose another.');
+            return;
+        }
+        updates.username = username;
+    }
+
+    if (newAvatarDataUrl) {
+        updates.avatar_url = newAvatarDataUrl;
+    }
+
+    if (Object.keys(updates).length === 0) {
+        window.location.href = 'index.html';
         return;
     }
 
-    let profilePicUrl = null;
-    if (profilePicFile) {
-        const reader = new FileReader();
-        profilePicUrl = await new Promise((resolve) => {
-            reader.onload = (e) => resolve(e.target.result);
-            reader.readAsDataURL(profilePicFile);
-        });
-    }
-
-    const updateData = {};
-    if (!document.getElementById('profileName').disabled) {
-        updateData.name = name;
-        updateData.name_updated_at = Date.now();
-    }
-    if (!document.getElementById('profileUsername').disabled) {
-        updateData.username = username;
-        updateData.username_updated_at = Date.now();
-    }
-    if (profilePicUrl) {
-        updateData.profile_pic = profilePicUrl;
-    }
-
-    const { data, error } = await supabaseClient.auth.updateUser({
-        data: updateData
-    });
+    // The database enforces the cooldowns and unique usernames; see supabase/schema.sql
+    const { data, error } = await supabaseClient
+        .from('profiles')
+        .update(updates)
+        .eq('id', currentUser.id)
+        .select();
 
     if (error) {
-        alert('Error: ' + error.message);
-    } else {
-        alert('Profile updated successfully!');
-        window.location.href = 'index.html';
+        if (error.code === '23505') {
+            alert('That username is already taken. Please choose another.');
+        } else {
+            alert('Error: ' + error.message);
+        }
+        return;
     }
+
+    if (!data || data.length === 0) {
+        alert('Could not find your profile. The database setup in supabase/schema.sql may not have been run yet.');
+        return;
+    }
+
+    alert('Profile updated successfully!');
+    window.location.href = 'index.html';
 });
 
 // Prevent invalid characters in username
