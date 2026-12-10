@@ -16,7 +16,7 @@
 }
 
 .auth-box h2 {
-    color: var(--bright-snow);
+    color: var(--icy-aqua);
     text-align: center;
     margin-bottom: 30px;
     font-size: 2em;
@@ -39,7 +39,7 @@
 }
 
 .auth-box input:focus {
-    border-color: var(--bright-snow);
+    border-color: var(--light-sea-green);
     outline: none;
 }
 
@@ -57,11 +57,11 @@
 }
 
 .auth-switch a {
-    color: var(--bright-snow);
+    color: var(--strong-cyan);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .auth-switch a:hover {
-    color: var(--pale-slate-2);
+    color: var(--icy-aqua);
 }

@@ -8,6 +8,12 @@
     --iron-grey: #495057ff;
     --gunmetal: #343a40ff;
     --carbon-black: #212529ff;
+
+    --light-sea-green: #07beb8ff;
+    --strong-cyan: #3dccc7ff;
+    --pearl-aqua: #68d8d6ff;
+    --icy-aqua: #9ceaefff;
+    --icy-aqua-2: #c4fff9ff;
 }
 
 /* Hide the scrollbar on the side (scrolling still works) */
@@ -85,7 +91,7 @@ nav {
     left: 0;
     width: 100%;
     height: 3px;
-    background-color: var(--bright-snow);
+    background-color: var(--light-sea-green);
     transform: scaleX(0);
     transform-origin: 0 50%;
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -96,7 +102,7 @@ nav {
 .logo {
     font-size: 1.53em;
     font-weight: 600;
-    color: var(--bright-snow);
+    color: var(--strong-cyan);
     text-decoration: none;
     cursor: pointer;
     transition: color 0.3s ease;
@@ -104,14 +110,14 @@ nav {
 }
 
 .logo:hover {
-    color: var(--pale-slate-2);
+    color: var(--icy-aqua);
 }
 
 .login-btn {
     font-size: 0.9em;
     font-weight: 500;
     color: var(--carbon-black);
-    background-color: var(--bright-snow);
+    background-color: var(--light-sea-green);
     padding: 8px 16px;
     border-radius: 5px;
     text-decoration: none;
@@ -120,14 +126,14 @@ nav {
 }
 
 .login-btn:hover {
-    background-color: var(--pale-slate-2);
+    background-color: var(--strong-cyan);
 }
 
 .profile-pic {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: var(--bright-snow);
+    background-color: var(--light-sea-green);
     color: var(--carbon-black);
     display: flex;
     align-items: center;
@@ -142,7 +148,7 @@ nav {
 }
 
 .profile-pic:hover {
-    background-color: var(--pale-slate-2);
+    background-color: var(--strong-cyan);
 }
 
 .profile-menu {
@@ -215,7 +221,7 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-    color: var(--bright-snow); 
+    color: var(--icy-aqua-2); 
     transform: translateY(-3px);
 
 }
@@ -286,12 +292,12 @@ nav ul li a:hover {
 }
 
 .highlight {
-    color: var(--bright-snow); 
+    color: var(--strong-cyan); 
 }
 
 .btn {
     display: inline-block;
-    background-color: var(--bright-snow);
+    background-color: var(--light-sea-green);
     color: var(--carbon-black);
     padding: 10px 21px;
     border-radius: 5px;
@@ -301,7 +307,7 @@ nav ul li a:hover {
 }
 
 .btn:hover {
-    background-color: var(--pale-slate-2);
+    background-color: var(--strong-cyan);
     transform: translateY(-3px);
     text-decoration: none;
 }
@@ -309,7 +315,7 @@ nav ul li a:hover {
 
 .cursor {
     display: inline-block;
-    background-color: var(--bright-snow);
+    background-color: var(--light-sea-green);
     width: 3px;
     height: 1.2em; /* Adjust height to match text */
     margin-left: 5px;
@@ -330,7 +336,7 @@ section:nth-of-type(even) {
 section h2 {
     font-size: 2.13em;
     margin-bottom: 34px;
-    color: var(--bright-snow);
+    color: var(--icy-aqua);
     position: relative;
     display: inline-block;
 }
@@ -343,7 +349,7 @@ section h2::after {
     transform: translateX(-50%);
     width: 60px;
     height: 3px;
-    background-color: var(--slate-grey);
+    background-color: var(--light-sea-green);
     border-radius: 5px;
 }
 
@@ -379,7 +385,7 @@ section h2::after {
 
 .skill-item:hover {
     transform: translateY(-5px) scale(1.05);
-    background-color: var(--bright-snow);
+    background-color: var(--strong-cyan);
     color: var(--carbon-black);
 }
 
@@ -407,7 +413,7 @@ section h2::after {
 }
 
 .project-card h3 {
-    color: var(--bright-snow);
+    color: var(--pearl-aqua);
     margin-top: 0;
     font-size: 1.53em;
 }
@@ -430,7 +436,7 @@ section h2::after {
 }
 
 .project-link:hover {
-    background-color: var(--bright-snow);
+    background-color: var(--light-sea-green);
     color: var(--carbon-black);
     text-decoration: none;
 
@@ -469,7 +475,7 @@ section h2::after {
 .contact-form input[type="text"]:focus,
 .contact-form input[type="email"]:focus,
 .contact-form textarea:focus {
-    border-color: var(--bright-snow);
+    border-color: var(--light-sea-green);
     outline: none;
 }
 
@@ -495,7 +501,7 @@ section h2::after {
 }
 
 .social-links a:hover {
-    color: var(--bright-snow);
+    color: var(--strong-cyan);
     transform: translateY(-3px);
 }
 
@@ -608,6 +614,6 @@ footer {
 }
 #typewriter-text {
     font-weight: 600;
-    color: var(--pale-slate);
+    color: var(--icy-aqua);
     margin: 2%;
 }
