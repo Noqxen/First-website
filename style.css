@@ -1,3 +1,15 @@
+:root {
+    --bright-snow: #f8f9faff;
+    --platinum: #e9ecefff;
+    --alabaster-grey: #dee2e6ff;
+    --pale-slate: #ced4daff;
+    --pale-slate-2: #adb5bdff;
+    --slate-grey: #6c757dff;
+    --iron-grey: #495057ff;
+    --gunmetal: #343a40ff;
+    --carbon-black: #212529ff;
+}
+
 /* Hide the scrollbar on the side (scrolling still works) */
 html {
     scrollbar-width: none;
@@ -13,8 +25,8 @@ body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    background-color: #1a1a2e; 
-    color: #e0e0e0; 
+    background-color: var(--carbon-black); 
+    color: var(--platinum); 
     line-height: 1.6;
     overflow-x: hidden;
 }
@@ -37,7 +49,7 @@ a::after {
 }
 
 header {
-    background-color: #16213e; 
+    background-color: var(--gunmetal); 
     padding: 15px 0;
     position: fixed;
     width: 100%;
@@ -73,7 +85,7 @@ nav {
     left: 0;
     width: 100%;
     height: 3px;
-    background-color: #e94560;
+    background-color: var(--bright-snow);
     transform: scaleX(0);
     transform-origin: 0 50%;
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -84,7 +96,7 @@ nav {
 .logo {
     font-size: 1.53em;
     font-weight: 600;
-    color: #1199d3;
+    color: var(--bright-snow);
     text-decoration: none;
     cursor: pointer;
     transition: color 0.3s ease;
@@ -92,14 +104,14 @@ nav {
 }
 
 .logo:hover {
-    color: #0d7aa8;
+    color: var(--pale-slate-2);
 }
 
 .login-btn {
     font-size: 0.9em;
     font-weight: 500;
-    color: #fff;
-    background-color: #e94560;
+    color: var(--carbon-black);
+    background-color: var(--bright-snow);
     padding: 8px 16px;
     border-radius: 5px;
     text-decoration: none;
@@ -108,15 +120,15 @@ nav {
 }
 
 .login-btn:hover {
-    background-color: #ba374e;
+    background-color: var(--pale-slate-2);
 }
 
 .profile-pic {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #e94560;
-    color: #fff;
+    background-color: var(--bright-snow);
+    color: var(--carbon-black);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -130,14 +142,14 @@ nav {
 }
 
 .profile-pic:hover {
-    background-color: #ba374e;
+    background-color: var(--pale-slate-2);
 }
 
 .profile-menu {
     position: absolute;
     top: 60px;
     right: 70px;
-    background-color: #16213e;
+    background-color: var(--gunmetal);
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     padding: 10px 0;
@@ -153,13 +165,13 @@ nav {
 .profile-menu a {
     display: block;
     padding: 12px 20px;
-    color: #e0e0e0;
+    color: var(--platinum);
     text-decoration: none;
     transition: background-color 0.3s ease;
 }
 
 .profile-menu a:hover {
-    background-color: #0f3460;
+    background-color: var(--iron-grey);
 }
 
 nav ul {
@@ -171,7 +183,7 @@ nav ul {
     top: 60px;
     height: auto;
     max-height: calc(100vh - 60px);
-    background-color: #16213e;
+    background-color: var(--gunmetal);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -195,7 +207,7 @@ nav ul li {
 
 
 nav ul li a {
-    color: #e0e0e0;
+    color: var(--platinum);
     text-decoration: none;
     font-weight: 400;
     font-size: 1.28em;
@@ -203,7 +215,7 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-    color: #e0b50c; 
+    color: var(--bright-snow); 
     transform: translateY(-3px);
 
 }
@@ -222,7 +234,7 @@ nav ul li a:hover {
 .hamburger .line {
     width: 100%;
     height: 3px;
-    background-color: #e0e0e0;
+    background-color: var(--platinum);
     transition: all 0.3s ease-in-out;
 }
 
@@ -246,8 +258,8 @@ nav ul li a:hover {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: linear-gradient(135deg, #0f3460, #1a1a2e); 
-    color: #e0e0e0;
+    background: linear-gradient(135deg, var(--iron-grey), var(--carbon-black)); 
+    color: var(--platinum);
     padding-top: 80px; 
 }
 
@@ -267,20 +279,20 @@ nav ul li a:hover {
 .hero p {
     font-size: 1.28em;
     margin-bottom: 25.5px;
-    color: #b0b0b0;
+    color: var(--pale-slate-2);
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .highlight {
-    color: #e94560; 
+    color: var(--bright-snow); 
 }
 
 .btn {
     display: inline-block;
-    background-color: #e94560;
-    color: #fff;
+    background-color: var(--bright-snow);
+    color: var(--carbon-black);
     padding: 10px 21px;
     border-radius: 5px;
     text-decoration: none;
@@ -289,7 +301,7 @@ nav ul li a:hover {
 }
 
 .btn:hover {
-    background-color: #ba374e;
+    background-color: var(--pale-slate-2);
     transform: translateY(-3px);
     text-decoration: none;
 }
@@ -297,7 +309,7 @@ nav ul li a:hover {
 
 .cursor {
     display: inline-block;
-    background-color: #e94560;
+    background-color: var(--bright-snow);
     width: 3px;
     height: 1.2em; /* Adjust height to match text */
     margin-left: 5px;
@@ -312,13 +324,13 @@ section {
 }
 
 section:nth-of-type(even) {
-    background-color: #16213e; /* Alternate background for sections */
+    background-color: var(--gunmetal); /* Alternate background for sections */
 }
 
 section h2 {
     font-size: 2.13em;
     margin-bottom: 34px;
-    color: #e94560;
+    color: var(--bright-snow);
     position: relative;
     display: inline-block;
 }
@@ -331,7 +343,7 @@ section h2::after {
     transform: translateX(-50%);
     width: 60px;
     height: 3px;
-    background-color: #0f3460;
+    background-color: var(--slate-grey);
     border-radius: 5px;
 }
 
@@ -340,7 +352,7 @@ section h2::after {
     max-width: 680px;
     margin: 0 auto 17px auto;
     font-size: 0.94em;
-    color: #c0c0c0;
+    color: var(--pale-slate);
 }
 
 
@@ -355,19 +367,20 @@ section h2::after {
 }
 
 .skill-item {
-    background-color: #0f3460;
+    background-color: var(--iron-grey);
     padding: 17px;
     border-radius: 7px;
     font-size: 1.02em;
     font-weight: 600;
-    color: #e0e0e0;
+    color: var(--platinum);
     transition: transform 0.3s ease, background-color 0.3s ease;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .skill-item:hover {
     transform: translateY(-5px) scale(1.05);
-    background-color: #e94560;
+    background-color: var(--bright-snow);
+    color: var(--carbon-black);
 }
 
 
@@ -379,7 +392,7 @@ section h2::after {
 }
 
 .project-card {
-    background-color: #16213e;
+    background-color: var(--gunmetal);
     padding: 25.5px;
     border-radius: 7px;
     text-align: left;
@@ -394,21 +407,21 @@ section h2::after {
 }
 
 .project-card h3 {
-    color: #e94560;
+    color: var(--bright-snow);
     margin-top: 0;
     font-size: 1.53em;
 }
 
 .project-card p {
-    color: #c0c0c0;
+    color: var(--pale-slate);
     font-size: 0.85em;
     margin-bottom: 17px;
 }
 
 .project-link {
     display: inline-block;
-    color: #0f3460;
-    background-color: #e0e0e0;
+    color: var(--iron-grey);
+    background-color: var(--platinum);
     padding: 8px 15px;
     border-radius: 5px;
     text-decoration: none;
@@ -417,8 +430,8 @@ section h2::after {
 }
 
 .project-link:hover {
-    background-color: #e94560;
-    color: #fff;
+    background-color: var(--bright-snow);
+    color: var(--carbon-black);
     text-decoration: none;
 
 
@@ -426,8 +439,8 @@ section h2::after {
 
 .project-link.disabled,
 .project-link.disabled:hover {
-    background-color: #e0e0e0;
-    color: #777;
+    background-color: var(--platinum);
+    color: var(--slate-grey);
     cursor: default;
     opacity: 0.7;
 }
@@ -445,10 +458,10 @@ section h2::after {
 .contact-form input[type="email"],
 .contact-form textarea {
     padding: 12.75px;
-    border: 1px solid #0f3460;
+    border: 1px solid var(--iron-grey);
     border-radius: 5px;
-    background-color: #1a1a2e;
-    color: #e0e0e0;
+    background-color: var(--carbon-black);
+    color: var(--platinum);
     font-size: 0.85em;
     transition: border-color 0.3s ease;
 }
@@ -456,7 +469,7 @@ section h2::after {
 .contact-form input[type="text"]:focus,
 .contact-form input[type="email"]:focus,
 .contact-form textarea:focus {
-    border-color: #e94560;
+    border-color: var(--bright-snow);
     outline: none;
 }
 
@@ -474,7 +487,7 @@ section h2::after {
 }
 
 .social-links a {
-    color: #e0e0e0;
+    color: var(--platinum);
     text-decoration: none;
     font-size: 1.02em;
     margin: 0 12.75px;
@@ -482,14 +495,14 @@ section h2::after {
 }
 
 .social-links a:hover {
-    color: #e94560;
+    color: var(--bright-snow);
     transform: translateY(-3px);
 }
 
 
 footer {
-    background-color: #0f3460;
-    color: #e0e0e0;
+    background-color: var(--iron-grey);
+    color: var(--platinum);
     text-align: center;
     padding: 20px 0;
     font-size: 0.9em;
@@ -595,6 +608,6 @@ footer {
 }
 #typewriter-text {
     font-weight: 600;
-    color: #5e45e9;
+    color: var(--pale-slate);
     margin: 2%;
 }
