@@ -1,15 +1,4 @@
-// Replace these with your Supabase project credentials
-const SUPABASE_URL = 'https://pazutpfupsfoekknvjgb.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBhenV0cGZ1cHNmb2Vra252amdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyMjMwNjksImV4cCI6MjEwMzc5OTA2OX0.9eu4HYVmBI9mM-QRRtPpfGPlwr12Yxx4aIcK02s-ZTM';
-
-const { createClient } = supabase;
-const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-    }
-});
+// Requires supabase-config.js to be loaded first (provides supabaseClient and getProfile).
 
 // Prevent invalid characters in username field
 const usernameInput = document.getElementById('signupUsername');
@@ -44,6 +33,19 @@ if (signupForm) {
             return;
         }
 
+        if (!usernameRegex.test(username)) {
+            alert('Username can only contain lowercase letters, numbers, and underscores!');
+            return;
+        }
+
+        // Check the username is free (needs the profiles table from supabase/schema.sql;
+        // if the check itself fails, the database unique index still protects us)
+        const { data: isFree, error: checkError } = await supabaseClient.rpc('username_available', { p_username: username });
+        if (!checkError && isFree === false) {
+            alert('That username is already taken. Please choose another.');
+            return;
+        }
+
         const { data, error } = await supabaseClient.auth.signUp({
             email: email,
             password: password,
@@ -56,7 +58,11 @@ if (signupForm) {
         });
 
         if (error) {
-            alert('Error: ' + error.message);
+            if (/database error/i.test(error.message)) {
+                alert('Could not create the account. That username may have just been taken, so please try another.');
+            } else {
+                alert('Error: ' + error.message);
+            }
         } else {
             alert('Sign up successful! Check your email for verification.');
             window.location.href = 'login.html';
@@ -102,15 +108,16 @@ async function updateHeader() {
         loginBtn.style.display = 'none';
         
         // Create profile picture
+        const profile = await getProfile(user);
         const profilePic = document.createElement('div');
         profilePic.className = 'profile-pic';
-        
-        if (user.user_metadata?.profile_pic) {
-            profilePic.style.backgroundImage = `url(${user.user_metadata.profile_pic})`;
+
+        if (profile.avatar_url) {
+            profilePic.style.backgroundImage = 'url("' + profile.avatar_url.replace(/"/g, '%22') + '")';
             profilePic.style.backgroundSize = 'cover';
             profilePic.style.backgroundPosition = 'center';
         } else {
-            profilePic.textContent = user.user_metadata?.name?.charAt(0).toUpperCase() || user.email.charAt(0).toUpperCase();
+            profilePic.textContent = (profile.name || user.email).charAt(0).toUpperCase();
         }
         
         profilePic.onclick = toggleProfileMenu;

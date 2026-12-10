@@ -14,20 +14,21 @@
             <h2>Edit Profile</h2>
             <form id="profileForm">
                 <div style="text-align: center; margin-bottom: 20px;">
-                    <img id="profileImage" src="" alt="Profile" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; background: #e94560;">
+                    <img id="profileImage" src="" alt="Profile" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; background: var(--iron-grey);">
                     <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
                     <button type="button" onclick="document.getElementById('profilePicInput').click()" class="btn" style="margin-top: 10px; width: auto;">Change Picture</button>
                 </div>
                 <input type="text" id="profileName" placeholder="Full Name" required>
-                <small id="nameWarning" style="color: #e94560; display: none;"></small>
+                <small id="nameWarning" style="color: var(--pale-slate); display: none;"></small>
                 <input type="text" id="profileUsername" placeholder="Username" required>
-                <small id="usernameWarning" style="color: #e94560; display: none;"></small>
+                <small id="usernameWarning" style="color: var(--pale-slate); display: none;"></small>
                 <button type="submit" class="btn">Update Profile</button>
             </form>
             <p class="auth-switch"><a href="index.html">Back to Home</a></p>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="profile.js"></script>
 </body>
 </html>
