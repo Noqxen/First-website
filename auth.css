@@ -3,11 +3,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, var(--iron-grey), var(--carbon-black));
+    background:
+        radial-gradient(circle at 78% 22%, rgba(7, 190, 184, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(104, 216, 214, 0.14), transparent 40%),
+        linear-gradient(135deg, var(--deep-teal-700), var(--deep-teal-900));
 }
 
 .auth-box {
-    background-color: var(--gunmetal);
+    background-color: var(--deep-teal-800);
     padding: 40px;
     border-radius: 10px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
@@ -30,9 +33,9 @@
 
 .auth-box input {
     padding: 12px;
-    border: 1px solid var(--iron-grey);
+    border: 1px solid var(--deep-teal-700);
     border-radius: 5px;
-    background-color: var(--carbon-black);
+    background-color: var(--deep-teal-900);
     color: var(--platinum);
     font-size: 1em;
     transition: border-color 0.3s ease;
@@ -52,7 +55,7 @@
 .auth-switch {
     text-align: center;
     margin-top: 20px;
-    color: var(--pale-slate);
+    color: var(--mist-teal);
     font-size: 0.9em;
 }
 

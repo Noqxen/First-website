@@ -14,6 +14,12 @@
     --pearl-aqua: #68d8d6ff;
     --icy-aqua: #9ceaefff;
     --icy-aqua-2: #c4fff9ff;
+
+    /* Deep teal backgrounds, tuned to sit with the aqua accents */
+    --deep-teal-900: #062a2cff;
+    --deep-teal-800: #0a3b3fff;
+    --deep-teal-700: #0f5257ff;
+    --mist-teal: #b5d9d9ff;
 }
 
 /* Hide the scrollbar on the side (scrolling still works) */
@@ -31,7 +37,7 @@ body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    background-color: var(--carbon-black); 
+    background-color: var(--deep-teal-900); 
     color: var(--platinum); 
     line-height: 1.6;
     overflow-x: hidden;
@@ -55,7 +61,7 @@ a::after {
 }
 
 header {
-    background-color: var(--gunmetal); 
+    background-color: var(--deep-teal-800); 
     padding: 15px 0;
     position: fixed;
     width: 100%;
@@ -116,7 +122,7 @@ nav {
 .login-btn {
     font-size: 0.9em;
     font-weight: 500;
-    color: var(--carbon-black);
+    color: var(--deep-teal-900);
     background-color: var(--light-sea-green);
     padding: 8px 16px;
     border-radius: 5px;
@@ -134,7 +140,7 @@ nav {
     height: 40px;
     border-radius: 50%;
     background-color: var(--light-sea-green);
-    color: var(--carbon-black);
+    color: var(--deep-teal-900);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -155,7 +161,7 @@ nav {
     position: absolute;
     top: 60px;
     right: 70px;
-    background-color: var(--gunmetal);
+    background-color: var(--deep-teal-800);
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     padding: 10px 0;
@@ -177,7 +183,7 @@ nav {
 }
 
 .profile-menu a:hover {
-    background-color: var(--iron-grey);
+    background-color: var(--deep-teal-700);
 }
 
 nav ul {
@@ -189,7 +195,7 @@ nav ul {
     top: 60px;
     height: auto;
     max-height: calc(100vh - 60px);
-    background-color: var(--gunmetal);
+    background-color: var(--deep-teal-800);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -264,7 +270,10 @@ nav ul li a:hover {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: linear-gradient(135deg, var(--iron-grey), var(--carbon-black)); 
+    background:
+        radial-gradient(circle at 78% 22%, rgba(7, 190, 184, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(104, 216, 214, 0.14), transparent 40%),
+        linear-gradient(135deg, var(--deep-teal-700), var(--deep-teal-900)); 
     color: var(--platinum);
     padding-top: 80px; 
 }
@@ -285,7 +294,7 @@ nav ul li a:hover {
 .hero p {
     font-size: 1.28em;
     margin-bottom: 25.5px;
-    color: var(--pale-slate-2);
+    color: var(--mist-teal);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -298,7 +307,7 @@ nav ul li a:hover {
 .btn {
     display: inline-block;
     background-color: var(--light-sea-green);
-    color: var(--carbon-black);
+    color: var(--deep-teal-900);
     padding: 10px 21px;
     border-radius: 5px;
     text-decoration: none;
@@ -330,7 +339,7 @@ section {
 }
 
 section:nth-of-type(even) {
-    background-color: var(--gunmetal); /* Alternate background for sections */
+    background-color: var(--deep-teal-800); /* Alternate background for sections */
 }
 
 section h2 {
@@ -358,7 +367,7 @@ section h2::after {
     max-width: 680px;
     margin: 0 auto 17px auto;
     font-size: 0.94em;
-    color: var(--pale-slate);
+    color: var(--mist-teal);
 }
 
 
@@ -373,7 +382,7 @@ section h2::after {
 }
 
 .skill-item {
-    background-color: var(--iron-grey);
+    background-color: var(--deep-teal-700);
     padding: 17px;
     border-radius: 7px;
     font-size: 1.02em;
@@ -386,7 +395,7 @@ section h2::after {
 .skill-item:hover {
     transform: translateY(-5px) scale(1.05);
     background-color: var(--strong-cyan);
-    color: var(--carbon-black);
+    color: var(--deep-teal-900);
 }
 
 
@@ -398,7 +407,7 @@ section h2::after {
 }
 
 .project-card {
-    background-color: var(--gunmetal);
+    background-color: var(--deep-teal-800);
     padding: 25.5px;
     border-radius: 7px;
     text-align: left;
@@ -419,14 +428,14 @@ section h2::after {
 }
 
 .project-card p {
-    color: var(--pale-slate);
+    color: var(--mist-teal);
     font-size: 0.85em;
     margin-bottom: 17px;
 }
 
 .project-link {
     display: inline-block;
-    color: var(--iron-grey);
+    color: var(--deep-teal-700);
     background-color: var(--platinum);
     padding: 8px 15px;
     border-radius: 5px;
@@ -437,7 +446,7 @@ section h2::after {
 
 .project-link:hover {
     background-color: var(--light-sea-green);
-    color: var(--carbon-black);
+    color: var(--deep-teal-900);
     text-decoration: none;
 
 
@@ -464,9 +473,9 @@ section h2::after {
 .contact-form input[type="email"],
 .contact-form textarea {
     padding: 12.75px;
-    border: 1px solid var(--iron-grey);
+    border: 1px solid var(--deep-teal-700);
     border-radius: 5px;
-    background-color: var(--carbon-black);
+    background-color: var(--deep-teal-900);
     color: var(--platinum);
     font-size: 0.85em;
     transition: border-color 0.3s ease;
@@ -507,7 +516,7 @@ section h2::after {
 
 
 footer {
-    background-color: var(--iron-grey);
+    background-color: var(--deep-teal-700);
     color: var(--platinum);
     text-align: center;
     padding: 20px 0;
