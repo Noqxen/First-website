@@ -435,8 +435,8 @@ section h2::after {
 
 .project-link {
     display: inline-block;
-    color: var(--deep-teal-700);
-    background-color: var(--platinum);
+    color: var(--deep-teal-900);
+    background-color: var(--light-sea-green);
     padding: 8px 15px;
     border-radius: 5px;
     text-decoration: none;
@@ -445,19 +445,18 @@ section h2::after {
 }
 
 .project-link:hover {
-    background-color: var(--light-sea-green);
+    background-color: var(--strong-cyan);
     color: var(--deep-teal-900);
     text-decoration: none;
-
-
 }
 
+/* Not available yet: flat gray, no hover effect, not clickable */
 .project-link.disabled,
 .project-link.disabled:hover {
-    background-color: var(--platinum);
-    color: var(--slate-grey);
-    cursor: default;
-    opacity: 0.7;
+    background-color: var(--slate-grey);
+    color: var(--platinum);
+    cursor: not-allowed;
+    opacity: 0.85;
 }
 
 
