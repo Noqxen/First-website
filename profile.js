@@ -146,7 +146,7 @@ profileForm.addEventListener('submit', async (e) => {
             alert('Username can only contain lowercase letters, numbers, and underscores (max 30 characters)!');
             return;
         }
-        const { data: isFree, error: checkError } = await supabaseClient.rpc('username_available', { p_username: username });
+        const { data: isFree, error: checkError } = await supabaseClient.rpc('portfolio_username_available', { p_username: username });
         if (!checkError && isFree === false) {
             alert('That username is already taken. Please choose another.');
             return;
@@ -165,7 +165,7 @@ profileForm.addEventListener('submit', async (e) => {
 
     // The database enforces the cooldowns and unique usernames; see supabase/schema.sql
     const { data, error } = await supabaseClient
-        .from('profiles')
+        .from('portfolio_profiles')
         .update(updates)
         .eq('id', currentUser.id)
         .select();

@@ -1,8 +1,8 @@
 // Shared Supabase client. Load this before auth.js or profile.js.
 // The anon key is designed to be public; access is controlled by Row Level Security
 // (see supabase/schema.sql).
-const SUPABASE_URL = 'https://pazutpfupsfoekknvjgb.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBhenV0cGZ1cHNmb2Vra252amdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyMjMwNjksImV4cCI6MjEwMzc5OTA2OX0.9eu4HYVmBI9mM-QRRtPpfGPlwr12Yxx4aIcK02s-ZTM';
+const SUPABASE_URL = 'https://ljjpebfzlvfdljnpstxp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_n91Ru8E_RdHq2RivCze0Yw_MCs7R_1f';
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: {
@@ -46,7 +46,7 @@ async function getProfile(user) {
 
     try {
         const { data, error } = await supabaseClient
-            .from('profiles')
+            .from('portfolio_profiles')
             .select('name, username, avatar_url, name_updated_at, username_updated_at')
             .eq('id', user.id)
             .maybeSingle();
