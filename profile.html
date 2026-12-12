@@ -2,32 +2,33 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://pazutpfupsfoekknvjgb.supabase.co; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profile - Pukar Poudel</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="auth.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="auth-container">
         <div class="auth-box">
             <h2>Edit Profile</h2>
             <form id="profileForm">
-                <div style="text-align: center; margin-bottom: 20px;">
-                    <img id="profileImage" src="" alt="Profile" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; background: var(--deep-teal-700);">
-                    <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
-                    <button type="button" onclick="document.getElementById('profilePicInput').click()" class="btn" style="margin-top: 10px; width: auto;">Change Picture</button>
+                <div class="avatar-row">
+                    <img id="profileImage" class="avatar-preview" src="" alt="Profile">
+                    <input type="file" id="profilePicInput" class="visually-hidden-input" accept="image/jpeg,image/png,image/webp,image/gif">
+                    <button type="button" id="changePicBtn" class="btn btn-inline">Change Picture</button>
                 </div>
-                <input type="text" id="profileName" placeholder="Full Name" required>
-                <small id="nameWarning" style="color: var(--pearl-aqua); display: none;"></small>
-                <input type="text" id="profileUsername" placeholder="Username" required>
-                <small id="usernameWarning" style="color: var(--pearl-aqua); display: none;"></small>
+                <input type="text" id="profileName" placeholder="Full Name" required maxlength="100" autocomplete="name">
+                <small id="nameWarning" class="field-hint"></small>
+                <input type="text" id="profileUsername" placeholder="Username" required maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false">
+                <small id="usernameWarning" class="field-hint"></small>
                 <button type="submit" class="btn">Update Profile</button>
             </form>
             <p class="auth-switch"><a href="index.html">Back to Home</a></p>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="vendor/supabase-js.js"></script>
     <script src="supabase-config.js"></script>
     <script src="profile.js"></script>
 </body>

@@ -1,2 +1,16 @@
 # Local Netlify folder
 .netlify
+
+# Secrets and local files: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*service-account*.json
+*service_role*
+node_modules/
+supabase/.temp/
+supabase/.branches/
+.DS_Store
+*.log
