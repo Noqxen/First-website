@@ -2,29 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://pazutpfupsfoekknvjgb.supabase.co; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Pukar Poudel</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="auth.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="auth-container">
         <div class="auth-box">
             <h2>Sign Up</h2>
             <form id="signupForm">
-                <input type="text" id="signupName" placeholder="Full Name" required>
-                <input type="text" id="signupUsername" placeholder="Username" required>
-                <input type="email" id="signupEmail" placeholder="Email" required>
-                <input type="password" id="signupPassword" placeholder="Password (min 8 characters)" required>
-                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                <input type="text" id="signupName" placeholder="Full Name" required maxlength="100" autocomplete="name">
+                <input type="text" id="signupUsername" placeholder="Username" required maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false">
+                <input type="email" id="signupEmail" placeholder="Email" required maxlength="254" autocomplete="email">
+                <input type="password" id="signupPassword" placeholder="Password (min 10 characters)" required minlength="10" maxlength="72" autocomplete="new-password">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required minlength="10" maxlength="72" autocomplete="new-password">
                 <button type="submit" class="btn">Sign Up</button>
             </form>
             <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
             <p class="auth-switch"><a href="index.html">Back to Home</a></p>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="vendor/supabase-js.js"></script>
     <script src="supabase-config.js"></script>
     <script src="auth.js"></script>
 </body>

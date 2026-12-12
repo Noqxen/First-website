@@ -1,9 +1,11 @@
-// Requires supabase-config.js to be loaded first (provides supabaseClient and getProfile).
+// Requires supabase-config.js to be loaded first
+// (provides supabaseClient, getProfile, safeAvatarUrl and cleanText).
 
 const NAME_COOLDOWN_DAYS = 10;
 const USERNAME_COOLDOWN_DAYS = 60;
 const AVATAR_SIZE = 256;           // px, square
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
 let currentUser = null;
 let currentProfile = null;
@@ -30,8 +32,9 @@ async function loadProfile() {
 
     document.getElementById('profileName').value = currentProfile.name || '';
     document.getElementById('profileUsername').value = currentProfile.username || '';
-    if (currentProfile.avatar_url) {
-        document.getElementById('profileImage').src = currentProfile.avatar_url;
+    const avatar = safeAvatarUrl(currentProfile.avatar_url);
+    if (avatar) {
+        document.getElementById('profileImage').src = avatar;
     }
 
     applyUpdateLimits();
@@ -57,40 +60,46 @@ function applyUpdateLimits() {
     }
 }
 
-// Shrink and compress an image to a small square JPEG data URL
+// Shrink and compress an image to a small square JPEG data URL.
+// The file is read with FileReader (not a blob: URL) so the CSP can stay strict.
 function resizeImageToDataUrl(file, size) {
     return new Promise((resolve, reject) => {
-        const objectUrl = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-            const side = Math.min(img.width, img.height);
-            const sx = (img.width - side) / 2;
-            const sy = (img.height - side) / 2;
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read that image.'));
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                const side = Math.min(img.width, img.height);
+                const sx = (img.width - side) / 2;
+                const sy = (img.height - side) / 2;
 
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
 
-            URL.revokeObjectURL(objectUrl);
-            resolve(canvas.toDataURL('image/jpeg', 0.85));
+                resolve(canvas.toDataURL('image/jpeg', 0.85));
+            };
+            img.onerror = () => reject(new Error('Could not read that image.'));
+            img.src = reader.result;
         };
-        img.onerror = () => {
-            URL.revokeObjectURL(objectUrl);
-            reject(new Error('Could not read that image.'));
-        };
-        img.src = objectUrl;
+        reader.readAsDataURL(file);
     });
 }
+
+// "Change Picture" button opens the hidden file picker
+document.getElementById('changePicBtn').addEventListener('click', () => {
+    document.getElementById('profilePicInput').click();
+});
 
 // Handle profile picture upload
 document.getElementById('profilePicInput').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-        alert('Please choose an image file.');
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+        alert('Please choose a JPEG, PNG, WebP or GIF image.');
         return;
     }
     if (file.size > MAX_UPLOAD_BYTES) {
@@ -99,7 +108,12 @@ document.getElementById('profilePicInput').addEventListener('change', async (e) 
     }
 
     try {
-        newAvatarDataUrl = await resizeImageToDataUrl(file, AVATAR_SIZE);
+        // Re-encoding through a canvas also removes hidden metadata such as GPS location
+        const resized = await resizeImageToDataUrl(file, AVATAR_SIZE);
+        if (!safeAvatarUrl(resized)) {
+            throw new Error('Could not process that image.');
+        }
+        newAvatarDataUrl = resized;
         document.getElementById('profileImage').src = newAvatarDataUrl;
     } catch (err) {
         alert(err.message);
@@ -114,12 +128,16 @@ profileForm.addEventListener('submit', async (e) => {
 
     const nameInput = document.getElementById('profileName');
     const usernameInput = document.getElementById('profileUsername');
-    const name = nameInput.value.trim();
+    const name = cleanText(nameInput.value, 100);
     const username = usernameInput.value;
 
     const updates = {};
 
     if (!nameInput.disabled && name !== (currentProfile.name || '')) {
+        if (!name) {
+            alert('Please enter your name.');
+            return;
+        }
         updates.name = name;
     }
 
