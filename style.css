@@ -1,3 +1,29 @@
+/* Poppins is hosted on this site (fonts/), so no third-party font request is needed. License: fonts/LICENSE-OFL.txt */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300;
+    src: url(fonts/poppins-latin-300-normal.woff2) format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url(fonts/poppins-latin-400-normal.woff2) format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url(fonts/poppins-latin-600-normal.woff2) format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root {
     --bright-snow: #f8f9faff;
     --platinum: #e9ecefff;
@@ -624,4 +650,44 @@ footer {
     font-weight: 600;
     color: var(--icy-aqua);
     margin: 2%;
+}
+
+/* ---- Utility classes (these replace inline style="" attributes, which the CSP blocks) ---- */
+.avatar-row {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--deep-teal-700);
+}
+
+.visually-hidden-input {
+    display: none;
+}
+
+.auth-box .btn.btn-inline,
+.btn-inline {
+    margin-top: 10px;
+    width: auto;
+}
+
+.field-hint {
+    color: var(--pearl-aqua);
+    display: none;
+}
+
+/* Spam trap for the contact form: real visitors never see or fill it */
+input.honeypot,
+.contact-form .honeypot,
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
