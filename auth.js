@@ -137,7 +137,7 @@ if (signupForm) {
         try {
             // Check the username is free (needs the profiles table from supabase/schema.sql;
             // if the check itself fails, the database unique index still protects us)
-            const { data: isFree, error: checkError } = await supabaseClient.rpc('username_available', { p_username: username });
+            const { data: isFree, error: checkError } = await supabaseClient.rpc('portfolio_username_available', { p_username: username });
             if (!checkError && isFree === false) {
                 alert('That username is already taken. Please choose another.');
                 return;
