@@ -1,8 +1,8 @@
 // Shared Supabase client. Load this before auth.js or profile.js.
 // The anon key is designed to be public; access is controlled by Row Level Security
 // (see supabase/schema.sql).
-const SUPABASE_URL = 'https://ljjpebfzlvfdljnpstxp.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_n91Ru8E_RdHq2RivCze0Yw_MCs7R_1f';
+const SUPABASE_URL = 'https://rejarsuilmgalwtjnuto.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8fjhTPrYAAqy8DcGmXwDuA_g7zQCK0Q';
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: {
