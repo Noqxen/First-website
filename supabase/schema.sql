@@ -1,15 +1,14 @@
 -- Portfolio site setup. Run this once in the Supabase SQL editor.
 --
--- Every object here starts with "portfolio_" so it can live in the same Supabase project as
--- another app without touching that app's tables, functions or triggers.
+-- Project: pukar-portfolio. Every object here starts with "portfolio_" so it stays easy to tell apart
+-- if another app is ever added to the same project.
 --
 -- What it does:
 --   * portfolio_profiles table: name, username (unique), avatar, last-change timestamps
 --   * Row Level Security: users can read and update only their own row
 --   * Trigger: enforces the 10-day name and 60-day username cooldowns on the server
 --   * Trigger: creates a portfolio profile when someone signs up through the portfolio site.
---       Only sign-ups that carry a "username" in their metadata are handled, so accounts created
---       by any other app in the same project are ignored.
+--       Only sign-ups that carry a "username" in their metadata are handled.
 --   * portfolio_username_available(): lets the signup form check a username before creating the account
 
 create table if not exists public.portfolio_profiles (
@@ -82,8 +81,8 @@ create trigger portfolio_profiles_enforce_limits
     for each row execute function public.portfolio_enforce_limits();
 
 -- Create a portfolio profile when someone signs up on the portfolio site.
--- Accounts without a "username" in their metadata (created by other apps) are skipped,
--- so this can never interfere with their sign-ups.
+-- Accounts without a "username" in their metadata are skipped, so a sign-up that did not
+-- come from the portfolio form can never fail because of this trigger.
 create or replace function public.portfolio_handle_new_user()
 returns trigger
 language plpgsql
