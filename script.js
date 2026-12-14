@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   
     const typewriterTextElement = document.getElementById('typewriter-text');
-    const roles = [" Web Developer", "Coder", "Student", "Problem Solver"];
+    const roles = ["Web Developer", "Coder", "Student", "Problem Solver"];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
