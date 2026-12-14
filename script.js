@@ -56,9 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
             charIndex++;
         }
 
-        let typeSpeed = 150; // Typing speed
+        let typeSpeed = 100; // Typing speed
         if (isDeleting) {
-            typeSpeed /= 2; // Deleting faster
+            typeSpeed /= 3; // Deleting faster
         }
 
         if (!isDeleting && charIndex === currentRole.length) {
