@@ -235,6 +235,7 @@ nav ul {
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
     transition: transform 0.5s ease-in-out;
     overflow-y: auto;
+    border-radius: 0 0 0 20px;
 }
 
 nav ul.nav-active {
