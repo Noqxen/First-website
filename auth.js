@@ -1,32 +1,83 @@
-// Requires supabase-config.js to be loaded first
-// (provides supabaseClient, getProfile, safeAvatarUrl and cleanText).
+// Requires ui.js and supabase-config.js to be loaded first.
+//   ui.js:              showToast, flash
+//   supabase-config.js: supabaseClient, getProfile, safeAvatarUrl, cleanText
 
-// ---------- Helpers ----------
+// ---------- Rules shared by the signup form and the live checks (signup.js) ----------
 
-const USERNAME_PATTERN = /^[a-z0-9_]{1,30}$/;
+const USERNAME_PATTERN = /^[a-z0-9_]{3,30}$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const COMMON_PASSWORDS = new Set([
     'password123', 'password1234', 'qwerty12345', 'qwertyuiop1', '1234567890',
     '12345678910', 'iloveyou123', 'welcome1234', 'letmein1234', 'admin12345',
     'abc1234567', 'changeme123'
 ]);
 
+// Each rule has a short label (shown in the live checklist) and a message (shown if the
+// visitor submits anyway). test() gets the password plus { email, username }.
+const PASSWORD_RULES = [
+    {
+        id: 'length',
+        label: 'At least 10 characters',
+        message: 'Password must be at least 10 characters.',
+        test: (pw) => pw.length >= 10
+    },
+    {
+        id: 'letter',
+        label: 'Contains a letter',
+        message: 'Password must contain a letter.',
+        test: (pw) => /[A-Za-z]/.test(pw)
+    },
+    {
+        id: 'number',
+        label: 'Contains a number or symbol',
+        message: 'Password must contain a number or symbol.',
+        test: (pw) => /[0-9]|[^A-Za-z0-9]/.test(pw)
+    },
+    {
+        id: 'common',
+        label: 'Not a common or repeated password',
+        message: 'That password is too easy to guess. Please choose another.',
+        test: (pw) => !(/^(.)\1+$/.test(pw) || COMMON_PASSWORDS.has(pw.toLowerCase()))
+    },
+    {
+        id: 'personal',
+        label: 'Does not contain your email or username',
+        message: 'Password must not contain your email or username.',
+        test: (pw, ctx) => {
+            const lower = pw.toLowerCase();
+            const emailName = (ctx.email || '').split('@')[0].toLowerCase();
+            const username = (ctx.username || '').toLowerCase();
+            if (emailName.length >= 4 && lower.includes(emailName)) return false;
+            if (username.length >= 4 && lower.includes(username)) return false;
+            return true;
+        }
+    }
+];
+
+function evaluatePasswordRules(password, email, username) {
+    const ctx = { email: email, username: username };
+    return PASSWORD_RULES.map((rule) => ({
+        id: rule.id,
+        label: rule.label,
+        message: rule.message,
+        ok: rule.test(password, ctx)
+    }));
+}
+
 // Returns an error message, or null if the password is acceptable.
 function checkPassword(password, email, username) {
-    if (password.length < 10) return 'Password must be at least 10 characters.';
     if (password.length > 72) return 'Password must be 72 characters or fewer.';
-    if (!/[A-Za-z]/.test(password) || !/[0-9]|[^A-Za-z0-9]/.test(password)) {
-        return 'Password must contain a letter and at least one number or symbol.';
-    }
-    if (/^(.)\1+$/.test(password) || COMMON_PASSWORDS.has(password.toLowerCase())) {
-        return 'That password is too easy to guess. Please choose another.';
-    }
-    const lower = password.toLowerCase();
-    const emailName = (email || '').split('@')[0].toLowerCase();
-    if ((emailName.length >= 4 && lower.includes(emailName)) ||
-        (username && username.length >= 4 && lower.includes(username))) {
-        return 'Password must not contain your email or username.';
-    }
-    return null;
+    const failed = evaluatePasswordRules(password, email, username).find((rule) => !rule.ok);
+    return failed ? failed.message : null;
+}
+
+// ---------- Helpers ----------
+
+// Shows an error notification and moves the cursor to the field that needs attention.
+function showError(message, fieldId) {
+    showToast(message, 'error');
+    const field = fieldId ? document.getElementById(fieldId) : null;
+    if (field) field.focus();
 }
 
 // Login speed bump. This only slows down a person at the keyboard; the real
@@ -66,6 +117,12 @@ function clearLoginFailures() {
 function friendlyAuthError(error, fallback) {
     const msg = (error && error.message) || '';
     const status = error && error.status;
+    if (error) console.error('Auth error:', error.name, status, msg);
+
+    if (error && (error.name === 'AuthRetryableFetchError' || status === 0 ||
+                  /failed to fetch|networkerror|load failed/i.test(msg))) {
+        return "Can't reach the server. Check your internet connection and try again.";
+    }
     if (status === 429 || /rate limit|too many/i.test(msg)) {
         return 'Too many attempts. Please wait a few minutes and try again.';
     }
@@ -107,39 +164,39 @@ if (signupForm) {
         const password = document.getElementById('signupPassword').value;
         const confirmPassword = document.getElementById('confirmPassword').value;
 
-        if (!name) {
-            alert('Please enter your name.');
+        if (name.length < 2) {
+            showError('Please enter your full name.', 'signupName');
             return;
         }
 
         if (!USERNAME_PATTERN.test(username)) {
-            alert('Username can only contain lowercase letters, numbers, and underscores (max 30 characters)!');
+            showError('Username must be 3 to 30 characters: lowercase letters, numbers and underscores.', 'signupUsername');
             return;
         }
 
-        if (email.length > 254) {
-            alert('That email address is too long.');
-            return;
-        }
-
-        if (password !== confirmPassword) {
-            alert('Passwords do not match!');
+        if (email.length > 254 || !EMAIL_PATTERN.test(email)) {
+            showError('Please enter a valid email address.', 'signupEmail');
             return;
         }
 
         const passwordProblem = checkPassword(password, email, username);
         if (passwordProblem) {
-            alert(passwordProblem);
+            showError(passwordProblem, 'signupPassword');
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showError('Passwords do not match.', 'confirmPassword');
             return;
         }
 
         setBusy(signupForm, true);
         try {
-            // Check the username is free (needs the profiles table from supabase/schema.sql;
-            // if the check itself fails, the database unique index still protects us)
+            // Check the username is free (the database unique index still protects us
+            // if this check itself fails)
             const { data: isFree, error: checkError } = await supabaseClient.rpc('portfolio_username_available', { p_username: username });
             if (!checkError && isFree === false) {
-                alert('That username is already taken. Please choose another.');
+                showError('That username is already taken. Please choose another.', 'signupUsername');
                 return;
             }
 
@@ -156,12 +213,12 @@ if (signupForm) {
 
             if (error) {
                 if (/database error/i.test(error.message || '')) {
-                    alert('Could not create the account. That username may have just been taken, so please try another.');
+                    showError('Could not create the account. That username may have just been taken, so please try another.', 'signupUsername');
                 } else {
-                    alert(friendlyAuthError(error, 'Could not create the account. Please check your details and try again.'));
+                    showError(friendlyAuthError(error, 'Could not create the account. Please check your details and try again.'));
                 }
             } else {
-                alert('Sign up successful! Check your email for verification.');
+                flash('Account created! Check your email to verify it, then log in.', 'success', 10000);
                 window.location.href = 'login.html';
             }
         } finally {
@@ -179,12 +236,21 @@ if (loginForm) {
 
         const waitMs = loginLockRemainingMs();
         if (waitMs > 0) {
-            alert('Too many failed attempts. Please wait ' + Math.ceil(waitMs / 1000) + ' seconds and try again.');
+            showToast('Too many failed attempts. Please wait ' + Math.ceil(waitMs / 1000) + ' seconds and try again.', 'error');
             return;
         }
 
         const email = document.getElementById('loginEmail').value.trim();
         const password = document.getElementById('loginPassword').value;
+
+        if (!EMAIL_PATTERN.test(email)) {
+            showError('Please enter a valid email address.', 'loginEmail');
+            return;
+        }
+        if (!password) {
+            showError('Please enter your password.', 'loginPassword');
+            return;
+        }
 
         setBusy(loginForm, true);
         try {
@@ -194,11 +260,13 @@ if (loginForm) {
             });
 
             if (error) {
-                recordLoginFailure();
-                alert(friendlyAuthError(error, 'Could not log in. Please try again.'));
+                const message = friendlyAuthError(error, 'Could not log in. Please try again.');
+                // Only real "wrong password" answers count toward the lockout, not network problems
+                if (/incorrect email or password/i.test(message)) recordLoginFailure();
+                showToast(message, 'error');
             } else {
                 clearLoginFailures();
-                alert('Login successful!');
+                flash('Welcome back!', 'success');
                 window.location.href = 'index.html';
             }
         } finally {
@@ -283,7 +351,10 @@ if (document.querySelector('.login-btn')) {
 
 async function logout() {
     const { error } = await supabaseClient.auth.signOut();
-    if (!error) {
+    if (error) {
+        showToast('Could not log out. Please try again.', 'error');
+    } else {
+        flash('You have been logged out.', 'info');
         window.location.href = 'login.html';
     }
 }

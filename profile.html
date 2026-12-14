@@ -13,7 +13,7 @@
     <div class="auth-container">
         <div class="auth-box">
             <h2>Edit Profile</h2>
-            <form id="profileForm">
+            <form id="profileForm" novalidate>
                 <div class="avatar-row">
                     <img id="profileImage" class="avatar-preview" src="" alt="Profile">
                     <input type="file" id="profilePicInput" class="visually-hidden-input" accept="image/jpeg,image/png,image/webp,image/gif">
@@ -28,6 +28,7 @@
             <p class="auth-switch"><a href="index.html">Back to Home</a></p>
         </div>
     </div>
+    <script src="ui.js"></script>
     <script src="vendor/supabase-js.js"></script>
     <script src="supabase-config.js"></script>
     <script src="profile.js"></script>

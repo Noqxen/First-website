@@ -1,5 +1,6 @@
 // Requires supabase-config.js to be loaded first
 // (provides supabaseClient, getProfile, safeAvatarUrl and cleanText).
+// Also needs ui.js (showToast, flash).
 
 const NAME_COOLDOWN_DAYS = 10;
 const USERNAME_COOLDOWN_DAYS = 60;
@@ -99,11 +100,11 @@ document.getElementById('profilePicInput').addEventListener('change', async (e) 
     if (!file) return;
 
     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-        alert('Please choose a JPEG, PNG, WebP or GIF image.');
+        showToast('Please choose a JPEG, PNG, WebP or GIF image.', 'error');
         return;
     }
     if (file.size > MAX_UPLOAD_BYTES) {
-        alert('That image is too large. Please choose one under 5 MB.');
+        showToast('That image is too large. Please choose one under 5 MB.', 'error');
         return;
     }
 
@@ -116,7 +117,7 @@ document.getElementById('profilePicInput').addEventListener('change', async (e) 
         newAvatarDataUrl = resized;
         document.getElementById('profileImage').src = newAvatarDataUrl;
     } catch (err) {
-        alert(err.message);
+        showToast(err.message, 'error');
     }
 });
 
@@ -135,20 +136,23 @@ profileForm.addEventListener('submit', async (e) => {
 
     if (!nameInput.disabled && name !== (currentProfile.name || '')) {
         if (!name) {
-            alert('Please enter your name.');
+            showToast('Please enter your name.', 'error');
+            nameInput.focus();
             return;
         }
         updates.name = name;
     }
 
     if (!usernameInput.disabled && username !== (currentProfile.username || '')) {
-        if (!/^[a-z0-9_]{1,30}$/.test(username)) {
-            alert('Username can only contain lowercase letters, numbers, and underscores (max 30 characters)!');
+        if (!/^[a-z0-9_]{3,30}$/.test(username)) {
+            showToast('Username must be 3 to 30 characters: lowercase letters, numbers and underscores.', 'error');
+            usernameInput.focus();
             return;
         }
         const { data: isFree, error: checkError } = await supabaseClient.rpc('portfolio_username_available', { p_username: username });
         if (!checkError && isFree === false) {
-            alert('That username is already taken. Please choose another.');
+            showToast('That username is already taken. Please choose another.', 'error');
+            usernameInput.focus();
             return;
         }
         updates.username = username;
@@ -172,19 +176,23 @@ profileForm.addEventListener('submit', async (e) => {
 
     if (error) {
         if (error.code === '23505') {
-            alert('That username is already taken. Please choose another.');
+            showToast('That username is already taken. Please choose another.', 'error');
+        } else if (/once every \d+ days/.test(error.message || '')) {
+            // The database's own cooldown messages are written for visitors
+            showToast(error.message, 'error');
         } else {
-            alert('Error: ' + error.message);
+            console.error('Profile update failed:', error.code, error.message);
+            showToast('Could not update your profile. Please try again.', 'error');
         }
         return;
     }
 
     if (!data || data.length === 0) {
-        alert('Could not find your profile. The database setup in supabase/schema.sql may not have been run yet.');
+        showToast('Could not find your profile. Please log out and log in again.', 'error');
         return;
     }
 
-    alert('Profile updated successfully!');
+    flash('Profile updated successfully!', 'success');
     window.location.href = 'index.html';
 });
 
