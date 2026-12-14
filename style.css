@@ -224,7 +224,7 @@ nav ul {
     right: 0;
     top: 60px;
     height: auto;
-    max-height: calc(100vh - 60px);
+    max-height: calc(10vh - 60px);
     background-color: var(--deep-teal-800);
     display: flex;
     flex-direction: column;
