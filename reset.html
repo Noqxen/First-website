@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rejarsuilmgalwtjnuto.supabase.co; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose a new password - Pukar Poudel</title>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#0a3b3f">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <a href="index.html" class="auth-logo-link" aria-label="Back to home"><img src="icons/icon-192.png" class="auth-logo" width="64" height="64" alt=""></a>
+            <h2>New password</h2>
+            <p class="auth-sub" id="resetIntro">Checking your reset link…</p>
+            <form id="resetForm" novalidate hidden>
+                <div class="field">
+                    <input type="password" id="newPassword" placeholder="New password" required maxlength="72" autocomplete="new-password" aria-describedby="passwordRules" data-reveal>
+                    <ul id="passwordRules" class="pw-rules" aria-label="Password requirements"></ul>
+                </div>
+                <div class="field">
+                    <input type="password" id="newPasswordConfirm" placeholder="Confirm new password" required maxlength="72" autocomplete="new-password" aria-describedby="confirmHint" data-reveal>
+                    <small id="confirmHint" class="field-msg" aria-live="polite"></small>
+                </div>
+                <button type="submit" class="btn">Save new password</button>
+            </form>
+            <p class="auth-switch" id="resetExpired" hidden>This link is invalid or has expired. <a href="forgot.html">Request a new one</a></p>
+            <p class="auth-switch"><a href="login.html">Back to Login</a></p>
+        </div>
+    </div>
+    <script src="ui.js"></script>
+    <script src="vendor/supabase-js.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="recovery.js"></script>
+    <script src="password-toggle.js"></script>
+</body>
+</html>

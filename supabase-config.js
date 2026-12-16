@@ -1,6 +1,10 @@
 // Shared Supabase client. Load this before auth.js or profile.js.
 // The anon key is designed to be public; access is controlled by Row Level Security
 // (see supabase/schema.sql).
+// Remember how the page was opened (password-reset emails link here with a token in the address).
+// supabase-js removes that token from the address bar as soon as it has read it.
+const INITIAL_AUTH_URL = window.location.hash + '&' + window.location.search;
+
 const SUPABASE_URL = 'https://rejarsuilmgalwtjnuto.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8fjhTPrYAAqy8DcGmXwDuA_g7zQCK0Q';
 

@@ -6,13 +6,20 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Pukar Poudel</title>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#0a3b3f">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
     <div class="auth-container">
         <div class="auth-box">
-            <h2>Sign Up</h2>
+            <a href="index.html" class="auth-logo-link" aria-label="Back to home"><img src="icons/icon-192.png" class="auth-logo" width="64" height="64" alt=""></a>
+            <h2>Create account</h2>
+            <p class="auth-sub">It only takes a minute</p>
             <form id="signupForm" novalidate>
                 <div class="field">
                     <input type="text" id="signupName" placeholder="Full Name" required maxlength="100" autocomplete="name">
@@ -25,11 +32,11 @@
                     <input type="email" id="signupEmail" placeholder="Email" required maxlength="254" autocomplete="email">
                 </div>
                 <div class="field">
-                    <input type="password" id="signupPassword" placeholder="Password" required maxlength="72" autocomplete="new-password" aria-describedby="passwordRules">
+                    <input type="password" id="signupPassword" placeholder="Password" required maxlength="72" autocomplete="new-password" aria-describedby="passwordRules" data-reveal>
                     <ul id="passwordRules" class="pw-rules" aria-label="Password requirements"></ul>
                 </div>
                 <div class="field">
-                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required maxlength="72" autocomplete="new-password" aria-describedby="confirmHint">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required maxlength="72" autocomplete="new-password" aria-describedby="confirmHint" data-reveal>
                     <small id="confirmHint" class="field-msg" aria-live="polite"></small>
                 </div>
                 <button type="submit" class="btn">Sign Up</button>
@@ -43,5 +50,6 @@
     <script src="supabase-config.js"></script>
     <script src="auth.js"></script>
     <script src="signup.js"></script>
+    <script src="password-toggle.js"></script>
 </body>
 </html>
