@@ -6,18 +6,31 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Pukar Poudel</title>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#0a3b3f">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
     <div class="auth-container">
         <div class="auth-box">
-            <h2>Login</h2>
+            <a href="index.html" class="auth-logo-link" aria-label="Back to home"><img src="icons/icon-192.png" class="auth-logo" width="64" height="64" alt=""></a>
+            <h2>Welcome back</h2>
+            <p class="auth-sub">Log in to your account</p>
             <form id="loginForm" novalidate>
-                <input type="email" id="loginEmail" placeholder="Email" required maxlength="254" autocomplete="email">
-                <input type="password" id="loginPassword" placeholder="Password" required maxlength="128" autocomplete="current-password">
+                <div class="field">
+                    <input type="email" id="loginEmail" placeholder="Email" required maxlength="254" autocomplete="email">
+                </div>
+                <div class="field">
+                    <input type="password" id="loginPassword" placeholder="Password" required maxlength="128" autocomplete="current-password" data-reveal>
+                </div>
+                <a href="forgot.html" class="forgot-link">Forgot password?</a>
                 <button type="submit" class="btn">Login</button>
             </form>
+            <button type="button" id="resendBtn" class="btn-link" hidden>Resend verification email</button>
             <p class="auth-switch">Don't have an account? <a href="signup.html">Sign Up</a></p>
             <p class="auth-switch"><a href="index.html">Back to Home</a></p>
         </div>
@@ -26,5 +39,6 @@
     <script src="vendor/supabase-js.js"></script>
     <script src="supabase-config.js"></script>
     <script src="auth.js"></script>
+    <script src="password-toggle.js"></script>
 </body>
 </html>
