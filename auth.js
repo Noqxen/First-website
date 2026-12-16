@@ -138,9 +138,18 @@ function friendlyAuthError(error, fallback) {
     return fallback;
 }
 
+// Disables the submit button and shows a short "please wait" label while a request is running.
 function setBusy(form, busy) {
     const button = form.querySelector('button[type="submit"]');
-    if (button) button.disabled = busy;
+    if (!button) return;
+    if (busy) {
+        button.dataset.label = button.textContent;
+        button.textContent = form.id === 'loginForm' ? 'Logging in…' : 'Please wait…';
+    } else if (button.dataset.label) {
+        button.textContent = button.dataset.label;
+    }
+    button.disabled = busy;
+    button.classList.toggle('is-busy', busy);
 }
 
 // ---------- Username field: only allowed characters ----------
@@ -264,6 +273,9 @@ if (loginForm) {
                 // Only real "wrong password" answers count toward the lockout, not network problems
                 if (/incorrect email or password/i.test(message)) recordLoginFailure();
                 showToast(message, 'error');
+                // Unverified account: offer to send the verification email again
+                const resendBtn = document.getElementById('resendBtn');
+                if (resendBtn && /email not confirmed/i.test(error.message || '')) resendBtn.hidden = false;
             } else {
                 clearLoginFailures();
                 flash('Welcome back!', 'success');
@@ -273,6 +285,36 @@ if (loginForm) {
             setBusy(loginForm, false);
         }
     });
+}
+
+// ---------- Resend verification email ----------
+
+const resendButton = document.getElementById('resendBtn');
+if (resendButton) {
+    resendButton.addEventListener('click', async () => {
+        const email = document.getElementById('loginEmail').value.trim();
+        if (!EMAIL_PATTERN.test(email)) {
+            showError('Enter your email address above first.', 'loginEmail');
+            return;
+        }
+        resendButton.disabled = true;
+        const { error } = await supabaseClient.auth.resend({ type: 'signup', email: email });
+        if (error) {
+            showToast(friendlyAuthError(error, 'Could not send the email. Please try again in a minute.'), 'error');
+        } else {
+            showToast('Verification email sent. Please check your inbox (and spam folder).', 'success', 8000);
+        }
+        // Short cooldown so the button cannot be spammed
+        setTimeout(() => { resendButton.disabled = false; }, 60000);
+    });
+}
+
+// ---------- Already logged in? Skip the login and signup pages ----------
+
+if (loginForm || signupForm) {
+    supabaseClient.auth.getSession().then(({ data }) => {
+        if (data && data.session) window.location.replace('index.html');
+    }).catch(() => { /* ignore: stay on the page */ });
 }
 
 // ---------- Header (logged-in state) ----------

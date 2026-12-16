@@ -157,3 +157,36 @@
     .pw-rules li,
     .rule-icon { transition: none; }
 }
+
+/* ---------- Login upgrade: logo, subtitle, show/hide password, links ---------- */
+[hidden] { display: none !important; }
+
+.auth-logo-link { display: block; width: 64px; margin: 0 auto 14px; }
+.auth-logo { display: block; width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+.auth-box h2 { margin-bottom: 8px; }
+.auth-sub { text-align: center; color: var(--mist-teal); font-size: 0.92em; margin: 0 0 26px; }
+
+.input-wrap { position: relative; display: block; }
+.input-wrap input { width: 100%; box-sizing: border-box; padding-right: 72px; }
+.input-wrap input.is-valid, .input-wrap input.is-invalid { padding-right: 110px; }
+.reveal-btn {
+    position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; padding: 6px 8px;
+    color: var(--icy-aqua); font-size: 0.8em; font-family: inherit; border-radius: 4px;
+}
+.input-wrap input.is-valid ~ .reveal-btn, .input-wrap input.is-invalid ~ .reveal-btn { right: 40px; }
+.reveal-btn:hover { color: var(--icy-aqua-2); text-decoration: underline; }
+.reveal-btn:focus-visible { outline: 2px solid var(--light-sea-green); }
+
+.caps-warning { color: #ffd166; font-size: 0.8em; }
+
+.forgot-link { align-self: flex-end; margin-top: -8px; color: var(--strong-cyan); font-size: 0.85em; text-decoration: none; }
+.forgot-link:hover { text-decoration: underline; }
+
+.btn-link {
+    display: block; margin: 14px auto 0; background: none; border: none; cursor: pointer;
+    color: var(--strong-cyan); font-family: inherit; font-size: 0.9em; text-decoration: underline;
+}
+.btn-link:disabled { opacity: 0.5; cursor: default; }
+
+.auth-box .btn.is-busy { opacity: 0.7; cursor: progress; }
