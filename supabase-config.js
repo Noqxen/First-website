@@ -8,8 +8,42 @@ const INITIAL_AUTH_URL = window.location.hash + '&' + window.location.search;
 const SUPABASE_URL = 'https://rejarsuilmgalwtjnuto.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8fjhTPrYAAqy8DcGmXwDuA_g7zQCK0Q';
 
+// Where the login is kept. By default it lives in localStorage, so the visitor stays logged in
+// after closing the browser. If they untick "Keep me logged in", it lives in sessionStorage
+// instead and disappears when the tab or browser is closed.
+const SESSION_ONLY_KEY = 'portfolio-session-only';
+
+function authStore() {
+    try {
+        return localStorage.getItem(SESSION_ONLY_KEY) === '1' ? sessionStorage : localStorage;
+    } catch (e) {
+        return sessionStorage;
+    }
+}
+
+const authStorage = {
+    getItem: (key) => { try { return authStore().getItem(key); } catch (e) { return null; } },
+    setItem: (key, value) => { try { authStore().setItem(key, value); } catch (e) { /* storage blocked */ } },
+    removeItem: (key) => {
+        try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+        try { sessionStorage.removeItem(key); } catch (e) { /* ignore */ }
+    }
+};
+
+// Call this just before logging in.
+function setRememberMe(remember) {
+    try {
+        if (remember) localStorage.removeItem(SESSION_ONLY_KEY);
+        else localStorage.setItem(SESSION_ONLY_KEY, '1');
+        // Drop any old login kept in the other place
+        const other = remember ? sessionStorage : localStorage;
+        Object.keys(other).filter((k) => k.indexOf('sb-') === 0).forEach((k) => other.removeItem(k));
+    } catch (e) { /* storage blocked: nothing to do */ }
+}
+
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: {
+        storage: authStorage,
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true

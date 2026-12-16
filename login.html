@@ -27,7 +27,10 @@
                 <div class="field">
                     <input type="password" id="loginPassword" placeholder="Password" required maxlength="128" autocomplete="current-password" data-reveal>
                 </div>
-                <a href="forgot.html" class="forgot-link">Forgot password?</a>
+                <div class="login-options">
+                    <label class="remember"><input type="checkbox" id="rememberMe" checked> Keep me logged in</label>
+                    <a href="forgot.html" class="forgot-link">Forgot password?</a>
+                </div>
                 <button type="submit" class="btn">Login</button>
             </form>
             <button type="button" id="resendBtn" class="btn-link" hidden>Resend verification email</button>
