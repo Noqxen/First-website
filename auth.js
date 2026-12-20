@@ -263,6 +263,8 @@ if (loginForm) {
 
         setBusy(loginForm, true);
         try {
+            const keep = document.getElementById('rememberMe');
+            setRememberMe(!keep || keep.checked);
             const { error } = await supabaseClient.auth.signInWithPassword({
                 email: email,
                 password: password,

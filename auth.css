@@ -190,3 +190,8 @@
 .btn-link:disabled { opacity: 0.5; cursor: default; }
 
 .auth-box .btn.is-busy { opacity: 0.7; cursor: progress; }
+
+.login-options { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: -6px; flex-wrap: wrap; }
+.login-options .forgot-link { align-self: auto; margin-top: 0; }
+.remember { display: flex; align-items: center; gap: 8px; color: var(--mist-teal); font-size: 0.85em; cursor: pointer; }
+.auth-box .remember input { width: 16px; height: 16px; padding: 0; accent-color: var(--light-sea-green); cursor: pointer; }
