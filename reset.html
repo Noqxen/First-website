@@ -29,13 +29,14 @@
                     <input type="password" id="newPasswordConfirm" placeholder="Confirm new password" required maxlength="72" autocomplete="new-password" aria-describedby="confirmHint" data-reveal>
                     <small id="confirmHint" class="field-msg" aria-live="polite"></small>
                 </div>
-                <button type="submit" class="btn">Save new password</button>
+                <button type="submit" class="btn" data-magnetic>Save new password</button>
             </form>
             <p class="auth-switch" id="resetExpired" hidden>This link is invalid or has expired. <a href="forgot.html">Request a new one</a></p>
             <p class="auth-switch"><a href="login.html">Back to Login</a></p>
         </div>
     </div>
     <script src="ui.js"></script>
+<script src="magnetic.js"></script>
     <script src="vendor/supabase-js.js"></script>
     <script src="supabase-config.js"></script>
     <script src="auth.js"></script>

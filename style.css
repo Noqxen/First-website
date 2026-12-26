@@ -773,3 +773,34 @@ input.honeypot,
     white-space: nowrap;
     border: 0;
 }
+
+/* Magnetic CTA buttons (see magnetic.js) */
+[data-magnetic] {
+    --mag-x: 0px;
+    --mag-y: 0px;
+    will-change: transform;
+    transform: translate3d(var(--mag-x), var(--mag-y), 0);
+}
+
+.btn[data-magnetic]:hover,
+.project-link[data-magnetic]:hover,
+.social-links a[data-magnetic]:hover {
+    transform: translate3d(var(--mag-x), var(--mag-y), 0);
+}
+
+[data-magnetic].magnetic-pull {
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.12s ease-out;
+}
+
+[data-magnetic].magnetic-release {
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.45s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-magnetic] {
+        --mag-x: 0px !important;
+        --mag-y: 0px !important;
+        will-change: auto;
+        transition: none !important;
+    }
+}
