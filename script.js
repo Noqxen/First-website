@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     document.querySelectorAll('nav ul li a').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -10,13 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-   
     const sections = document.querySelectorAll('section');
 
     const observerOptions = {
         root: null, // viewport
         rootMargin: '0px',
-        threshold: 0.1 
+        threshold: 0.1
     };
 
     const sectionObserver = new IntersectionObserver((entries, observer) => {
@@ -25,13 +24,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 entry.target.style.opacity = 1;
                 entry.target.style.transform = 'translateY(0)';
                 entry.target.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-                observer.unobserve(entry.target); 
+                observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
     sections.forEach(section => {
-        
+
         if (section.id !== 'home') {
             section.style.opacity = 0;
             section.style.transform = 'translateY(20px)';
@@ -39,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-  
     const typewriterTextElement = document.getElementById('typewriter-text');
     const roles = ["Web Developer", "Coder", "Student", "Problem Solver"];
     let roleIndex = 0;
@@ -62,25 +60,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (!isDeleting && charIndex === currentRole.length) {
-            typeSpeed = 1500; 
+            typeSpeed = 1500;
             isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length; 
-            typeSpeed = 500; 
+            roleIndex = (roleIndex + 1) % roles.length;
+            typeSpeed = 500;
         }
 
         setTimeout(typeWriter, typeSpeed);
     }
 
- 
     if (typewriterTextElement) {
         setTimeout(typeWriter, 1000);
     }
 
-
-
-  
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
 
@@ -89,7 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.classList.toggle('nav-active');
             hamburger.classList.toggle('active');
         });
-
 
         document.addEventListener('click', (e) => {
             if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
@@ -100,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-       
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 if (navLinks.classList.contains('nav-active')) {
@@ -111,7 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Scroll progress bar, and header that hides on scroll down / returns on scroll up
     const header = document.querySelector('header');
     const progressBar = document.querySelector('.scroll-progress');
     let lastScrollY = window.scrollY;

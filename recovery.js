@@ -1,7 +1,4 @@
-// Password recovery: "Forgot password?" (forgot.html) and "Choose a new password" (reset.html).
-// Needs ui.js, supabase-js, supabase-config.js and auth.js to be loaded first.
-
-// ---------- forgot.html: send the reset email ----------
+// Forgot password (forgot.html) and set new password (reset.html). Needs auth.js.
 
 (function () {
     const form = document.getElementById('forgotForm');
@@ -42,8 +39,6 @@
     });
 })();
 
-// ---------- reset.html: choose the new password ----------
-
 (function () {
     const form = document.getElementById('resetForm');
     if (!form) return;
@@ -55,7 +50,6 @@
     const confirmHint = document.getElementById('confirmHint');
     const rulesList = document.getElementById('passwordRules');
 
-    // Remember now whether this page was opened from a reset email (supabase-js tidies the URL)
     const fromEmailLink = /type=recovery/.test(INITIAL_AUTH_URL) || /[?&]code=/.test(INITIAL_AUTH_URL);
     const linkFailed = /[#&?]error(_code)?=/.test(INITIAL_AUTH_URL);
 
@@ -63,7 +57,6 @@
     let ready = false;
     let touchedConfirm = false;
 
-    // Password checklist (same rules as signup)
     const ruleItems = PASSWORD_RULES.map((rule) => {
         const item = document.createElement('li');
         const icon = document.createElement('span');
@@ -161,7 +154,6 @@
         }
     });
 
-    // Wait for supabase-js to read the link in the address bar
     supabaseClient.auth.onAuthStateChange((event, session) => {
         if (session && (event === 'PASSWORD_RECOVERY' || (fromEmailLink && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')))) {
             showForm(session);

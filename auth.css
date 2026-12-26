@@ -31,7 +31,6 @@
     gap: 20px;
 }
 
-/* One form field plus its small helper text */
 .auth-box .field {
     display: flex;
     flex-direction: column;
@@ -76,7 +75,6 @@
     color: var(--icy-aqua);
 }
 
-/* ---- Live field feedback (signup page) ---- */
 .auth-box input.is-valid,
 .auth-box input.is-valid:focus {
     border-color: var(--ok-green);
@@ -108,7 +106,6 @@
 .field-msg.ok { color: var(--ok-green); }
 .field-msg.bad { color: var(--error-red); }
 
-/* Password requirements: a small checklist that ticks off live */
 .pw-rules {
     list-style: none;
     margin: 0;
@@ -158,7 +155,6 @@
     .rule-icon { transition: none; }
 }
 
-/* ---------- Login upgrade: logo, subtitle, show/hide password, links ---------- */
 [hidden] { display: none !important; }
 
 .auth-logo-link { display: block; width: 64px; margin: 0 auto 14px; }

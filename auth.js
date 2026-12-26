@@ -1,8 +1,4 @@
-// Requires ui.js and supabase-config.js to be loaded first.
-//   ui.js:              showToast, flash
-//   supabase-config.js: supabaseClient, getProfile, safeAvatarUrl, cleanText
-
-// ---------- Rules shared by the signup form and the live checks (signup.js) ----------
+// Login, signup, logout and the header avatar menu. Needs ui.js and supabase-config.js.
 
 const USERNAME_PATTERN = /^[a-z0-9_]{3,30}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -12,8 +8,6 @@ const COMMON_PASSWORDS = new Set([
     'abc1234567', 'changeme123'
 ]);
 
-// Each rule has a short label (shown in the live checklist) and a message (shown if the
-// visitor submits anyway). test() gets the password plus { email, username }.
 const PASSWORD_RULES = [
     {
         id: 'length',
@@ -64,16 +58,12 @@ function evaluatePasswordRules(password, email, username) {
     }));
 }
 
-// Returns an error message, or null if the password is acceptable.
 function checkPassword(password, email, username) {
     if (password.length > 72) return 'Password must be 72 characters or fewer.';
     const failed = evaluatePasswordRules(password, email, username).find((rule) => !rule.ok);
     return failed ? failed.message : null;
 }
 
-// ---------- Helpers ----------
-
-// Shows an error notification and moves the cursor to the field that needs attention.
 function showError(message, fieldId) {
     showToast(message, 'error');
     const field = fieldId ? document.getElementById(fieldId) : null;
@@ -138,7 +128,6 @@ function friendlyAuthError(error, fallback) {
     return fallback;
 }
 
-// Disables the submit button and shows a short "please wait" label while a request is running.
 function setBusy(form, busy) {
     const button = form.querySelector('button[type="submit"]');
     if (!button) return;
@@ -152,16 +141,12 @@ function setBusy(form, busy) {
     button.classList.toggle('is-busy', busy);
 }
 
-// ---------- Username field: only allowed characters ----------
-
 const usernameInput = document.getElementById('signupUsername');
 if (usernameInput) {
     usernameInput.addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/[^a-z0-9_]/g, '');
     });
 }
-
-// ---------- Sign Up ----------
 
 const signupForm = document.getElementById('signupForm');
 if (signupForm) {
@@ -236,8 +221,6 @@ if (signupForm) {
     });
 }
 
-// ---------- Login ----------
-
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
@@ -275,7 +258,6 @@ if (loginForm) {
                 // Only real "wrong password" answers count toward the lockout, not network problems
                 if (/incorrect email or password/i.test(message)) recordLoginFailure();
                 showToast(message, 'error');
-                // Unverified account: offer to send the verification email again
                 const resendBtn = document.getElementById('resendBtn');
                 if (resendBtn && /email not confirmed/i.test(error.message || '')) resendBtn.hidden = false;
             } else {
@@ -288,8 +270,6 @@ if (loginForm) {
         }
     });
 }
-
-// ---------- Resend verification email ----------
 
 const resendButton = document.getElementById('resendBtn');
 if (resendButton) {
@@ -306,20 +286,15 @@ if (resendButton) {
         } else {
             showToast('Verification email sent. Please check your inbox (and spam folder).', 'success', 8000);
         }
-        // Short cooldown so the button cannot be spammed
         setTimeout(() => { resendButton.disabled = false; }, 60000);
     });
 }
-
-// ---------- Already logged in? Skip the login and signup pages ----------
 
 if (loginForm || signupForm) {
     supabaseClient.auth.getSession().then(({ data }) => {
         if (data && data.session) window.location.replace('index.html');
     }).catch(() => { /* ignore: stay on the page */ });
 }
-
-// ---------- Header (logged-in state) ----------
 
 async function checkAuth() {
     const { data: { user } } = await supabaseClient.auth.getUser();
@@ -349,7 +324,6 @@ async function updateHeader() {
 
         profilePic.addEventListener('click', toggleProfileMenu);
 
-        // Built with DOM calls (no innerHTML and no inline handlers)
         const profileMenu = document.createElement('div');
         profileMenu.className = 'profile-menu';
 
@@ -380,7 +354,6 @@ function toggleProfileMenu() {
     }
 }
 
-// Close menu when clicking outside
 document.addEventListener('click', (e) => {
     const menu = document.querySelector('.profile-menu');
     const profilePic = document.querySelector('.profile-pic');

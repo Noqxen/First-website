@@ -41,18 +41,15 @@
     --icy-aqua: #9ceaefff;
     --icy-aqua-2: #c4fff9ff;
 
-    /* Deep teal backgrounds, tuned to sit with the aqua accents */
     --deep-teal-900: #062a2cff;
     --deep-teal-800: #0a3b3fff;
     --deep-teal-700: #0f5257ff;
     --mist-teal: #b5d9d9ff;
 
-    /* Feedback colors */
     --ok-green: #3ddc97ff;
     --error-red: #ff6b6bff;
 }
 
-/* Hide the scrollbar on the side (scrolling still works) */
 html {
     scrollbar-width: none;
 }
@@ -61,18 +58,16 @@ html::-webkit-scrollbar {
     display: none;
 }
 
-/* General Body Styles */
 body {
     font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    background-color: var(--deep-teal-900); 
-    color: var(--platinum); 
+    background-color: var(--deep-teal-900);
+    color: var(--platinum);
     line-height: 1.6;
     overflow-x: hidden;
 }
-
 
 a {
     pointer-events: auto;
@@ -83,7 +78,6 @@ a::after {
     display: none;
 }
 
-
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -91,7 +85,7 @@ a::after {
 }
 
 header {
-    background-color: var(--deep-teal-800); 
+    background-color: var(--deep-teal-800);
     padding: 15px 0;
     position: fixed;
     width: 100%;
@@ -105,13 +99,11 @@ header {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Slides up out of view while scrolling down, comes back on scroll up */
 header.hide {
     transform: translateY(-100%);
     box-shadow: none;
 }
 
-/* Logo in the left corner, Login and menu button in the right corner */
 nav {
     display: flex;
     justify-content: space-between;
@@ -120,7 +112,6 @@ nav {
     padding: 0 20px;
 }
 
-/* Scroll progress bar */
 .scroll-progress {
     position: fixed;
     top: 0;
@@ -247,8 +238,6 @@ nav ul li {
     margin: 15px 0;
 }
 
-
-
 nav ul li a {
     color: var(--platinum);
     text-decoration: none;
@@ -258,11 +247,10 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-    color: var(--icy-aqua-2); 
+    color: var(--icy-aqua-2);
     transform: translateY(-3px);
 
 }
-
 
 .hamburger {
     display: flex;
@@ -281,7 +269,6 @@ nav ul li a:hover {
     transition: all 0.3s ease-in-out;
 }
 
-/* Active state for hamburger animation */
 .hamburger.active .line:nth-child(1) {
     transform: translateY(11px) rotate(45deg);
 }
@@ -294,7 +281,6 @@ nav ul li a:hover {
     transform: translateY(-11px) rotate(-45deg);
 }
 
-
 .hero {
     height: 100vh;
     display: flex;
@@ -304,14 +290,14 @@ nav ul li a:hover {
     background:
         radial-gradient(circle at 78% 22%, rgba(7, 190, 184, 0.28), transparent 45%),
         radial-gradient(circle at 15% 85%, rgba(104, 216, 214, 0.14), transparent 40%),
-        linear-gradient(135deg, var(--deep-teal-700), var(--deep-teal-900)); 
+        linear-gradient(135deg, var(--deep-teal-700), var(--deep-teal-900));
     color: var(--platinum);
-    padding-top: 80px; 
+    padding-top: 80px;
 }
 
 .hero-content {
-    opacity: 0; 
-    transform: translateY(20px); 
+    opacity: 0;
+    transform: translateY(20px);
     animation: fadeInSlideUp 1s forwards;
     animation-delay: 0.5s;
 }
@@ -332,7 +318,7 @@ nav ul li a:hover {
 }
 
 .highlight {
-    color: var(--strong-cyan); 
+    color: var(--strong-cyan);
 }
 
 .btn {
@@ -352,17 +338,15 @@ nav ul li a:hover {
     text-decoration: none;
 }
 
-
 .cursor {
     display: inline-block;
     background-color: var(--light-sea-green);
     width: 3px;
-    height: 1.2em; /* Adjust height to match text */
+    height: 1.2em;
     margin-left: 5px;
     animation: blink 0.7s infinite;
 }
 
-/* Sections General Styling */
 section {
     padding: 68px 0;
     text-align: center;
@@ -370,7 +354,7 @@ section {
 }
 
 section:nth-of-type(even) {
-    background-color: var(--deep-teal-800); /* Alternate background for sections */
+    background-color: var(--deep-teal-800);
 }
 
 section h2 {
@@ -393,14 +377,12 @@ section h2::after {
     border-radius: 5px;
 }
 
-
 .about-me p {
     max-width: 680px;
     margin: 0 auto 17px auto;
     font-size: 0.94em;
     color: var(--mist-teal);
 }
-
 
 .skills-grid {
     display: grid;
@@ -428,7 +410,6 @@ section h2::after {
     background-color: var(--strong-cyan);
     color: var(--deep-teal-900);
 }
-
 
 .project-grid {
     display: grid;
@@ -490,7 +471,6 @@ section h2::after {
     opacity: 0.85;
 }
 
-
 .contact-form {
     max-width: 510px;
     margin: 34px auto 17px auto;
@@ -544,7 +524,6 @@ section h2::after {
     transform: translateY(-3px);
 }
 
-
 footer {
     background-color: var(--deep-teal-700);
     color: var(--platinum);
@@ -553,7 +532,6 @@ footer {
     font-size: 0.9em;
     margin-top: 50px;
 }
-
 
 @keyframes fadeInSlideUp {
     from {
@@ -571,7 +549,6 @@ footer {
     50% { opacity: 0; }
 }
 
-
 @keyframes navLinkFade {
     from {
         opacity: 0;
@@ -582,7 +559,6 @@ footer {
         transform: translateX(0);
     }
 }
-
 
 @media (max-width: 768px) {
     .logo {
@@ -643,7 +619,7 @@ footer {
     .project-card h3 {
         font-size: 1.5em;
         text-decoration: none;
-        
+
     }
 
     .social-links a {
@@ -657,7 +633,6 @@ footer {
     margin: 2%;
 }
 
-/* ---- Utility classes (these replace inline style="" attributes, which the CSP blocks) ---- */
 .avatar-row {
     text-align: center;
     margin-bottom: 20px;
@@ -697,7 +672,6 @@ input.honeypot,
     overflow: hidden;
 }
 
-/* ---- On-page notifications (ui.js) ---- */
 .toast-region {
     position: fixed;
     top: 16px;

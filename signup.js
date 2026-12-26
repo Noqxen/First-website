@@ -1,10 +1,4 @@
-// Live feedback on the signup form.
-// Needs ui.js, supabase-config.js and auth.js to be loaded first.
-//
-//  - a field glows green as soon as it is complete and correct
-//  - a field turns red only after the visitor leaves it with something wrong in it
-//  - the username is checked for availability while typing
-//  - the password requirements tick off one by one, live
+// Live validation on the signup form (green glow, password checklist, username check).
 
 (function () {
     const form = document.getElementById('signupForm');
@@ -25,7 +19,6 @@
     let availabilityTimer = null;
     let availabilityRun = 0;             // lets us ignore answers that arrive too late
 
-    // Build the checklist once
     const ruleItems = PASSWORD_RULES.map((rule) => {
         const item = document.createElement('li');
 
@@ -46,8 +39,6 @@
         return { id: rule.id, item: item, status: status };
     });
 
-    // ----- Is each field correct? -----
-
     const nameOk = () => cleanText(nameInput.value, 100).length >= 2;
     const usernameFormatOk = () => USERNAME_PATTERN.test(usernameField.value);
     const emailOk = () => {
@@ -63,9 +54,6 @@
     };
     const confirmOk = () => confirmInput.value !== '' && confirmInput.value === passwordInput.value;
 
-    // ----- Showing the result -----
-
-    // valid -> green glow. invalid -> red, but only once the visitor has left the field.
     function applyState(input, ok, forceInvalid) {
         const hasValue = input.value !== '';
         const invalid = !ok && hasValue && (forceInvalid || touched.has(input.id));
@@ -84,7 +72,6 @@
         applyState(nameInput, nameOk(), false);
         applyState(emailInput, emailOk(), false);
 
-        // Username: format first, then whether somebody already has it
         const formatOk = usernameFormatOk();
         const taken = formatOk && availability === 'taken';
         const usernameOk = formatOk && (availability === 'available' || availability === 'unknown');
@@ -103,7 +90,6 @@
             setHint(usernameHint, '', '');
         }
 
-        // Password checklist: stays neutral until the visitor starts typing
         const typed = passwordInput.value.length > 0;
         const results = passwordResults();
         // "Does not contain..." rules only earn a tick once the password is long enough to mean something
@@ -116,7 +102,6 @@
         });
         applyState(passwordInput, passwordOk(), false);
 
-        // Confirm password
         applyState(confirmInput, confirmOk(), false);
         if (confirmInput.value === '') {
             setHint(confirmHint, '', '');
@@ -126,8 +111,6 @@
             setHint(confirmHint, 'Passwords do not match yet.', touched.has('confirmPassword') ? 'bad' : '');
         }
     }
-
-    // ----- Username availability (checked a moment after the visitor stops typing) -----
 
     function scheduleAvailabilityCheck() {
         clearTimeout(availabilityTimer);
@@ -161,8 +144,6 @@
         }, 450);
     }
 
-    // ----- Wire it up -----
-
     [nameInput, usernameField, emailInput, passwordInput, confirmInput].forEach((input) => {
         input.addEventListener('input', () => {
             if (input === usernameField) scheduleAvailabilityCheck();
@@ -174,7 +155,6 @@
         });
     });
 
-    // A failed submit marks every field, so mistakes are easy to spot
     form.addEventListener('submit', () => {
         [nameInput, usernameField, emailInput, passwordInput, confirmInput].forEach((input) => touched.add(input.id));
         render();

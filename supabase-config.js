@@ -1,16 +1,13 @@
-// Shared Supabase client. Load this before auth.js or profile.js.
-// The anon key is designed to be public; access is controlled by Row Level Security
-// (see supabase/schema.sql).
-// Remember how the page was opened (password-reset emails link here with a token in the address).
-// supabase-js removes that token from the address bar as soon as it has read it.
+// Shared Supabase client. The publishable key is public by design; access is controlled
+// by Row Level Security (see supabase/schema.sql).
+// The reset-email token in the address is removed by supabase-js once read, so remember it first.
 const INITIAL_AUTH_URL = window.location.hash + '&' + window.location.search;
 
 const SUPABASE_URL = 'https://rejarsuilmgalwtjnuto.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8fjhTPrYAAqy8DcGmXwDuA_g7zQCK0Q';
 
-// Where the login is kept. By default it lives in localStorage, so the visitor stays logged in
-// after closing the browser. If they untick "Keep me logged in", it lives in sessionStorage
-// instead and disappears when the tab or browser is closed.
+// Login lives in localStorage (stays after closing the browser), or in sessionStorage
+// when "Keep me logged in" is unticked.
 const SESSION_ONLY_KEY = 'portfolio-session-only';
 
 function authStore() {
@@ -30,12 +27,10 @@ const authStorage = {
     }
 };
 
-// Call this just before logging in.
 function setRememberMe(remember) {
     try {
         if (remember) localStorage.removeItem(SESSION_ONLY_KEY);
         else localStorage.setItem(SESSION_ONLY_KEY, '1');
-        // Drop any old login kept in the other place
         const other = remember ? sessionStorage : localStorage;
         Object.keys(other).filter((k) => k.indexOf('sb-') === 0).forEach((k) => other.removeItem(k));
     } catch (e) { /* storage blocked: nothing to do */ }
@@ -60,7 +55,6 @@ function safeAvatarUrl(url) {
     return AVATAR_PATTERN.test(url) ? url : null;
 }
 
-// Trim, remove control characters, collapse whitespace and cap the length.
 function cleanText(value, maxLen) {
     return String(value || '')
         .replace(/[\u0000-\u001f\u007f-\u009f]/g, '')

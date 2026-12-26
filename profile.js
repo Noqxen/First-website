@@ -1,6 +1,4 @@
-// Requires supabase-config.js to be loaded first
-// (provides supabaseClient, getProfile, safeAvatarUrl and cleanText).
-// Also needs ui.js (showToast, flash).
+// Edit-profile page. Needs ui.js and supabase-config.js.
 
 const NAME_COOLDOWN_DAYS = 10;
 const USERNAME_COOLDOWN_DAYS = 60;
@@ -12,7 +10,6 @@ let currentUser = null;
 let currentProfile = null;
 let newAvatarDataUrl = null;
 
-// Days left before a field can change again (0 = can change now).
 function daysRemaining(lastUpdatedIso, cooldownDays) {
     if (!lastUpdatedIso) return 0;
     const elapsedMs = Date.now() - new Date(lastUpdatedIso).getTime();
@@ -20,7 +17,6 @@ function daysRemaining(lastUpdatedIso, cooldownDays) {
     return remainingMs > 0 ? Math.ceil(remainingMs / (24 * 60 * 60 * 1000)) : 0;
 }
 
-// Load current user data
 async function loadProfile() {
     const { data: { user } } = await supabaseClient.auth.getUser();
     if (!user) {
@@ -41,7 +37,6 @@ async function loadProfile() {
     applyUpdateLimits();
 }
 
-// Lock fields that are still in their cooldown period
 function applyUpdateLimits() {
     const nameDays = daysRemaining(currentProfile.name_updated_at, NAME_COOLDOWN_DAYS);
     const usernameDays = daysRemaining(currentProfile.username_updated_at, USERNAME_COOLDOWN_DAYS);
@@ -89,12 +84,10 @@ function resizeImageToDataUrl(file, size) {
     });
 }
 
-// "Change Picture" button opens the hidden file picker
 document.getElementById('changePicBtn').addEventListener('click', () => {
     document.getElementById('profilePicInput').click();
 });
 
-// Handle profile picture upload
 document.getElementById('profilePicInput').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -121,7 +114,6 @@ document.getElementById('profilePicInput').addEventListener('change', async (e) 
     }
 });
 
-// Update profile
 const profileForm = document.getElementById('profileForm');
 profileForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -196,7 +188,6 @@ profileForm.addEventListener('submit', async (e) => {
     window.location.href = 'index.html';
 });
 
-// Prevent invalid characters in username
 document.getElementById('profileUsername').addEventListener('input', (e) => {
     e.target.value = e.target.value.replace(/[^a-z0-9_]/g, '');
 });

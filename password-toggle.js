@@ -1,9 +1,7 @@
-// Adds a "Show / Hide" button and a Caps Lock warning to every password field marked data-reveal.
 // No dependencies. Works with the strict CSP (no inline code or styles).
 
 (function () {
     document.querySelectorAll('input[type="password"][data-reveal]').forEach(function (input) {
-        // Wrap the input so the button can sit inside it
         const wrap = document.createElement('div');
         wrap.className = 'input-wrap';
         input.parentNode.insertBefore(wrap, input);
@@ -26,7 +24,6 @@
             input.focus();
         });
 
-        // Caps Lock warning
         const warning = document.createElement('small');
         warning.className = 'caps-warning';
         warning.textContent = 'Caps Lock is on';

@@ -1,9 +1,5 @@
-// On-page notifications. These replace the browser's built-in alert() boxes.
-//
-//   showToast('Saved!', 'success');            // 'success' | 'error' | 'info'
-//   flash('Welcome back!', 'success');         // shows on the NEXT page (use right before redirecting)
-//
-// Messages are inserted with textContent, never as HTML, so they cannot inject markup.
+// On-page notifications. showToast(text, 'success'|'error'|'info') shows one now;
+// flash(...) shows one on the next page. Text is inserted with textContent, never as HTML.
 
 const TOAST_ICONS = { success: '✓', error: '!', info: 'i' };
 const TOAST_MAX_VISIBLE = 4;
@@ -66,7 +62,6 @@ function showToast(message, type, duration) {
     }
 
     close.addEventListener('click', dismiss);
-    // Keep the message on screen while the pointer is over it
     toast.addEventListener('mouseenter', () => clearTimeout(timer));
     toast.addEventListener('mouseleave', startTimer);
 
@@ -75,7 +70,6 @@ function showToast(message, type, duration) {
     return dismiss;
 }
 
-// Remember a message so the next page can show it (for example "Welcome back!" after login).
 function flash(message, type, duration) {
     try {
         sessionStorage.setItem(FLASH_KEY, JSON.stringify({ message: message, type: type, duration: duration }));
