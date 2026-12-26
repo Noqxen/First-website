@@ -630,7 +630,10 @@ footer {
 #typewriter-text {
     font-weight: 600;
     color: var(--icy-aqua);
-    margin: 2%;
+    margin: 0 0.2em;
+    min-height: 1.6em;
+    line-height: 1.6;
+    white-space: nowrap;
 }
 
 .avatar-row {
