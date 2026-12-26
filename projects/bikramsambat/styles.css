@@ -593,3 +593,9 @@ body[data-script="ne"] .detail-bs-date { font-family: var(--font-ui); }
   .calendar-legend { padding: 8px 12px; font-size: 11px; }
   .site-footer { padding: 0 12px 16px; }
 }
+
+/* Magnetic buttons (see ../../magnetic.js) */
+.magnetic-label {
+    display: inline-block;
+    will-change: translate;
+}
