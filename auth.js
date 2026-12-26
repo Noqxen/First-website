@@ -329,10 +329,9 @@ async function checkAuth() {
 async function updateHeader() {
     const user = await checkAuth();
     const loginBtn = document.querySelector('.login-btn');
-    const slot = document.getElementById('authSlot') || document.querySelector('nav');
+    const nav = document.querySelector('nav');
 
     if (user && loginBtn) {
-        loginBtn.hidden = true;
         loginBtn.style.display = 'none';
 
         const profile = await getProfile(user);
@@ -341,10 +340,9 @@ async function updateHeader() {
 
         const avatar = safeAvatarUrl(profile.avatar_url);
         if (avatar) {
-            const img = document.createElement('img');
-            img.src = avatar;
-            img.alt = '';
-            profilePic.appendChild(img);
+            profilePic.style.backgroundImage = 'url("' + avatar + '")';
+            profilePic.style.backgroundSize = 'cover';
+            profilePic.style.backgroundPosition = 'center';
         } else {
             profilePic.textContent = (profile.name || user.email || '?').charAt(0).toUpperCase();
         }
@@ -370,8 +368,8 @@ async function updateHeader() {
         profileMenu.appendChild(editLink);
         profileMenu.appendChild(logoutLink);
 
-        slot.appendChild(profilePic);
-        slot.appendChild(profileMenu);
+        nav.appendChild(profilePic);
+        nav.appendChild(profileMenu);
     }
 }
 
