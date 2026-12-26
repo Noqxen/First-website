@@ -7,15 +7,15 @@ Content-Security-Policy (`script-src 'self'`) and nobody else can change the cod
 | --- | --- | --- | --- |
 | `supabase-js.js` | `@supabase/supabase-js` (`dist/umd/supabase.js`) | 2.119.2 | `8816af04d9915dbba1882d6f84f0b402dc40268063a63d9c66d24f52f371c263` |
 
-The fonts in `../fonts/` come from `@fontsource/poppins` 5.3.1 (SIL Open Font License, see `../fonts/LICENSE-OFL.txt`).
+The fonts in `../../assets/fonts/` (Outfit, Hanken Grotesk, JetBrains Mono) come from the `@fontsource/*` packages (SIL Open Font License, see `../../assets/fonts/LICENSE-OFL.txt`).
 
 ## Updating supabase-js
 
 ```
 npm pack @supabase/supabase-js@<new version>
 tar -xzf supabase-supabase-js-<new version>.tgz
-cp package/dist/umd/supabase.js vendor/supabase-js.js
-sha256sum vendor/supabase-js.js     # update the table above
+cp package/dist/umd/supabase.js js/vendor/supabase-js.js
+sha256sum js/vendor/supabase-js.js     # update the table above
 ```
 
 Then test sign up, login and the profile page before deploying. Check the Supabase release notes

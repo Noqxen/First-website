@@ -14,3 +14,7 @@ supabase/.temp/
 supabase/.branches/
 .DS_Store
 *.log
+
+# Test output
+tests/output/
+__pycache__/

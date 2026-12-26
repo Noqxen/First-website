@@ -1,6 +1,6 @@
-/** Build the home-page stylesheet with:  npx tailwindcss@3 -i src/input.css -o site.css --minify
+/** Build the home-page stylesheet with:  npx tailwindcss@3 -i src/input.css -o css/site.css --minify
  *  (site.css is committed, so the site itself needs no build step or third-party scripts.)
- *  Colours point at the CSS variables in style.css, which is how light and dark mode switch. */
+ *  Colours point at the CSS variables in css/base.css, which is how light and dark mode switch. */
 const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 module.exports = {

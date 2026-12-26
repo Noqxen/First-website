@@ -1,14 +1,14 @@
-/* Fonts (Outfit, Hanken Grotesk, JetBrains Mono) are hosted on this site in fonts/ — no third-party requests. Licenses: fonts/LICENSE-OFL.txt */
-@font-face { font-family: 'Outfit'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/outfit-latin-500-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Outfit'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/outfit-latin-600-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Outfit'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/outfit-latin-700-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2'); }
+/* Fonts (Outfit, Hanken Grotesk, JetBrains Mono) are hosted on this site in fonts/ — no third-party requests. Licenses: assets/fonts/LICENSE-OFL.txt */
+@font-face { font-family: 'Outfit'; font-style: normal; font-display: swap; font-weight: 500; src: url(../assets/fonts/outfit-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-display: swap; font-weight: 600; src: url(../assets/fonts/outfit-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-display: swap; font-weight: 700; src: url(../assets/fonts/outfit-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 400; src: url(../assets/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 500; src: url(../assets/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 600; src: url(../assets/fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 700; src: url(../assets/fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 400; src: url(../assets/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 500; src: url(../assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 600; src: url(../assets/fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2'); }
 
 /* ---------- Design tokens (RGB triplets so Tailwind can add opacity) ---------- */
 :root {
@@ -99,8 +99,6 @@ body {
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
-a { pointer-events: auto; }
-a::after { content: attr(href); display: none; }
 :focus-visible { outline: 2px solid rgb(var(--c-primary)); outline-offset: 2px; }
 
 /* Buttons used on the login, signup, profile and reset pages */
