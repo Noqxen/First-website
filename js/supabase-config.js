@@ -53,7 +53,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, 
 // Only accept small base64 images (the kind the profile page creates). Anything else,
 // such as a URL or a data URI of another type, is ignored. This keeps odd values out
 // of CSS url(...) and <img src>.
-const AVATAR_PATTERN = /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
+const AVATAR_PATTERN = /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 const AVATAR_MAX_CHARS = 1000000;
 function safeAvatarUrl(url) {
     if (typeof url !== 'string' || url.length > AVATAR_MAX_CHARS) return null;
@@ -63,6 +63,8 @@ function safeAvatarUrl(url) {
 // Trim, remove control characters, collapse whitespace and cap the length.
 function cleanText(value, maxLen) {
     return String(value || '')
+        // Strips control characters on purpose
+        // eslint-disable-next-line no-control-regex
         .replace(/[\u0000-\u001f\u007f-\u009f]/g, '')
         .replace(/\s+/g, ' ')
         .trim()
