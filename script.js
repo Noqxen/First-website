@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         charIndex += deleting ? -1 : 1;
         typewriter.textContent = role.substring(0, charIndex);
 
-        let delay = deleting ? 60 : 110;
+        let delay = deleting ? 33 : 100; // typing 100 ms, deleting 3x faster
         if (!deleting && charIndex === role.length) {
             delay = 1500;
             deleting = true;
