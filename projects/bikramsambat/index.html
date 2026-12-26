@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ne" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bikram Sambat — Nepali BS calendar with Gregorian dates, tithis, and color-coded Nepal public holidays.">
+  <title>Bikram Sambat — Nepali Calendar</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-script="ne">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 32 32" width="28" height="28" fill="none" role="img" aria-label="Bikram Sambat logo">
+            <rect x="3" y="5" width="26" height="24" rx="6" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M3 12h26" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M10 3v4M22 3v4" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="8" y="16" width="7" height="7" rx="2" fill="var(--today-accent)"/>
+            <rect x="18" y="17" width="7" height="2" rx="1" fill="var(--primary)" opacity="0.45"/>
+            <rect x="18" y="21" width="5" height="2" rx="1" fill="var(--primary)" opacity="0.45"/>
+          </svg>
+          <span id="brand-name" class="brand-name">बिक्रम सम्वत</span>
+        </div>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="month-heading">
+          <h1 id="header-month-title" class="month-title tabular-nums">पौष २०८३</h1>
+          <p id="header-ad-range" class="month-sub">December 2026 – January 2027</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="nav-group">
+          <button id="btn-prev-month" class="btn-icon" type="button" aria-label="Previous month" title="Previous month (←)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="btn-today" class="btn-primary" type="button" title="Go to today (T)">आज</button>
+          <button id="btn-next-month" class="btn-icon" type="button" aria-label="Next month" title="Next month (→)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="month-picker">
+          <label for="month-select" class="sr-only" hidden>Select month</label>
+          <select id="month-select" aria-label="Jump to Bikram Sambat month"></select>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="switch-group">
+          <span id="label-en" class="switch-label">EN</span>
+          <button id="script-toggle" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Toggle Devanagari and English script">
+            <span class="switch-thumb" aria-hidden="true"></span>
+          </button>
+          <span id="label-ne" class="switch-label active">नेपाली</span>
+        </div>
+
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg id="icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section aria-label="Monthly Bikram Sambat calendar" class="calendar-card">
+      <div id="weekday-headers" class="weekday-row"></div>
+      <div id="calendar-grid" class="day-grid" role="grid" aria-label="Calendar days"></div>
+      <footer class="calendar-legend">
+        <div class="legend-items">
+          <span class="legend-item"><span class="legend-dot holiday" aria-hidden="true"></span><span id="legend-holiday">आइतबार, शनिबार र सार्वजनिक बिदा</span></span>
+          <span class="legend-item"><span class="legend-dot today" aria-hidden="true"></span><span id="legend-today">आजको मिति</span></span>
+        </div>
+        <span id="legend-ad-note" class="legend-note">माथि दायाँ: अंग्रेजी मिति (AD)</span>
+      </footer>
+    </section>
+
+    <aside class="sidebar" aria-label="Selected day and holidays">
+      <article class="card" aria-label="Selected day details">
+        <header class="card-header">
+          <div>
+            <span id="detail-weekday" class="detail-weekday">शनिबार</span>
+            <h2 id="detail-bs-date" class="detail-bs-date tabular-nums">११ पौष २०८३</h2>
+            <p id="detail-ad-date" class="detail-ad-date">December 26, 2026</p>
+          </div>
+          <span id="detail-status-badge" class="status-badge holiday">बिदा</span>
+        </header>
+
+        <div class="info-rows">
+          <div class="info-row">
+            <span id="detail-tithi-label" class="info-label">तिथि</span>
+            <span class="info-value"><span id="detail-tithi-value">कृष्ण पक्ष द्वितीया</span> <span class="tithi-note" id="tithi-note">(अनुमानित)</span></span>
+          </div>
+          <div class="info-row">
+            <span id="detail-nepali-era-label" class="info-label">नेपाल संवत्</span>
+            <span id="detail-nepali-era-value" class="info-value tabular-nums">११४७</span>
+          </div>
+          <div class="info-row">
+            <span id="detail-ad-weekday-label" class="info-label">अंग्रेजी मिति</span>
+            <span id="detail-ad-weekday-value" class="info-value">Saturday, December 26, 2026</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 id="detail-occasions-heading" class="section-label" style="margin-bottom:8px">पर्व तथा अवसरहरू</h3>
+          <div id="detail-occasions-list" class="occasion-list"></div>
+        </div>
+      </article>
+
+      <article class="card events-card" aria-label="Holidays and festivals this month">
+        <header class="card-header">
+          <h3 id="month-events-heading" class="section-title">महिनाका प्रमुख पर्वहरू</h3>
+          <span id="month-events-count" class="events-count tabular-nums">८</span>
+        </header>
+        <ul id="month-events-list" class="events-list"></ul>
+      </article>
+
+      <article class="card converter-card" aria-label="Date converter">
+        <h3 id="converter-heading" class="section-label">मिति रूपान्तरण · Date converter</h3>
+        <div class="converter-grid">
+          <div class="field">
+            <label for="conv-bs-year">वि.सं. BS year</label>
+            <input id="conv-bs-year" type="number" min="1970" max="2100" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="conv-bs-month">BS month</label>
+            <select id="conv-bs-month"></select>
+          </div>
+          <div class="field">
+            <label for="conv-bs-day">BS day</label>
+            <input id="conv-bs-day" type="number" min="1" max="32" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="conv-ad-date">English date (AD)</label>
+            <input id="conv-ad-date" type="date" min="1913-04-13" max="2044-04-12">
+          </div>
+        </div>
+        <div id="converter-result" class="converter-result" aria-live="polite"></div>
+      </article>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    बिक्रम सम्वत १९७०–२१०० · सार्वजनिक बिदा: नेपाल सरकार (गृह मन्त्रालय) २०८३ · तिथि अनुमानित · २०८४ पछिको पात्रो प्रक्षेपित
+  </footer>
+
+  <script src="bs-data.js"></script>
+  <script src="calendar-engine.js"></script>
+  <script src="holidays.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
