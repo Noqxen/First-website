@@ -1,152 +1,69 @@
+// Home page behaviour: typewriter line, mobile menu and light/dark switch.
 document.addEventListener('DOMContentLoaded', () => {
-    
-    document.querySelectorAll('nav ul li a').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
 
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    });
-
-   
-    const sections = document.querySelectorAll('section');
-
-    const observerOptions = {
-        root: null, // viewport
-        rootMargin: '0px',
-        threshold: 0.1 
-    };
-
-    const sectionObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = 1;
-                entry.target.style.transform = 'translateY(0)';
-                entry.target.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-                observer.unobserve(entry.target); 
-            }
-        });
-    }, observerOptions);
-
-    sections.forEach(section => {
-        
-        if (section.id !== 'home') {
-            section.style.opacity = 0;
-            section.style.transform = 'translateY(20px)';
-            sectionObserver.observe(section);
-        }
-    });
-
-  
-    const typewriterTextElement = document.getElementById('typewriter-text');
-    const roles = [" Web Developer", "Coder", "Student", "Problem Solver"];
+    // ---------- Typewriter ----------
+    const typewriter = document.getElementById('typewriter-text');
+    const roles = ['Web Developer', 'Coder', 'Student', 'Problem Solver'];
     let roleIndex = 0;
     let charIndex = 0;
-    let isDeleting = false;
+    let deleting = false;
 
-    function typeWriter() {
-        const currentRole = roles[roleIndex];
-        if (isDeleting) {
-            typewriterTextElement.textContent = currentRole.substring(0, charIndex - 1);
-            charIndex--;
-        } else {
-            typewriterTextElement.textContent = currentRole.substring(0, charIndex + 1);
-            charIndex++;
+    function type() {
+        const role = roles[roleIndex];
+        charIndex += deleting ? -1 : 1;
+        typewriter.textContent = role.substring(0, charIndex);
+
+        let delay = deleting ? 60 : 110;
+        if (!deleting && charIndex === role.length) {
+            delay = 1500;
+            deleting = true;
+        } else if (deleting && charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            delay = 400;
         }
+        setTimeout(type, delay);
+    }
+    if (typewriter) setTimeout(type, 600);
 
-        let typeSpeed = 150; // Typing speed
-        if (isDeleting) {
-            typeSpeed /= 2; // Deleting faster
-        }
+    // ---------- Mobile menu ----------
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
 
-        if (!isDeleting && charIndex === currentRole.length) {
-            typeSpeed = 1500; 
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length; 
-            typeSpeed = 500; 
-        }
-
-        setTimeout(typeWriter, typeSpeed);
+    function setMenu(open) {
+        mobileNav.hidden = !open;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', () => setMenu(mobileNav.hidden));
+        mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     }
 
- 
-    if (typewriterTextElement) {
-        setTimeout(typeWriter, 1000);
+    // ---------- Light / dark switch ----------
+    const themeToggle = document.getElementById('themeToggle');
+    const moon = document.getElementById('iconMoon');
+    const sun = document.getElementById('iconSun');
+
+    function isDark() {
+        const set = document.documentElement.getAttribute('data-theme');
+        if (set) return set === 'dark';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
-
-
-
-  
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-
-    if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('nav-active');
-            hamburger.classList.toggle('active');
-        });
-
-
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-                if (navLinks.classList.contains('nav-active')) {
-                    navLinks.classList.remove('nav-active');
-                    hamburger.classList.remove('active');
-                }
-            }
-        });
-
-       
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (navLinks.classList.contains('nav-active')) {
-                    navLinks.classList.remove('nav-active');
-                    hamburger.classList.remove('active');
-                }
-            });
+    function paintToggle() {
+        const dark = isDark();
+        moon.hidden = dark;
+        sun.hidden = !dark;
+        themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    if (themeToggle && moon && sun) {
+        paintToggle();
+        themeToggle.addEventListener('click', () => {
+            const next = isDark() ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+            paintToggle();
         });
     }
-
-    // Scroll progress bar, and header that hides on scroll down / returns on scroll up
-    const header = document.querySelector('header');
-    const progressBar = document.querySelector('.scroll-progress');
-    let lastScrollY = window.scrollY;
-    let scrollTicking = false;
-
-    function onScroll() {
-        const y = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-
-        if (progressBar) {
-            progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
-        }
-
-        if (header) {
-            if (y > lastScrollY && y > 80) {
-                header.classList.add('hide');
-                if (navLinks && hamburger) {
-                    navLinks.classList.remove('nav-active');
-                    hamburger.classList.remove('active');
-                }
-            } else if (y < lastScrollY) {
-                header.classList.remove('hide');
-            }
-        }
-
-        lastScrollY = y;
-        scrollTicking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!scrollTicking) {
-            requestAnimationFrame(onScroll);
-            scrollTicking = true;
-        }
-    }, { passive: true });
-
-    onScroll();
 });
