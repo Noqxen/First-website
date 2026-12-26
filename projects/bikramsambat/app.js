@@ -471,6 +471,8 @@
     else if (e.key === 't' || e.key === 'T') { e.preventDefault(); $('btn-today').click(); }
   });
 
+  if (window.location.protocol === 'file:') $('btn-back').hidden = true;
+
   applyTheme();
   populateMonthPicker();
   populateConverterMonths();
