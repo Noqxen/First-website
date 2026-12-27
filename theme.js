@@ -1,10 +1,11 @@
-// System-default theme with optional manual light/dark override.
+// System-default theme with a center-out circular reveal on manual switching.
 // Runs from <head> so the correct theme is applied before paint.
 (function () {
     'use strict';
 
     var STORAGE_KEY = 'site-theme';
     var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (saved !== 'light' && saved !== 'dark') saved = null;
@@ -28,20 +29,46 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        document.addEventListener('click', function (event) {
-            var toggle = event.target.closest('[data-theme-toggle]');
-            if (!toggle) return;
-            saved = resolve() === 'dark' ? 'light' : 'dark';
+    function switchTheme() {
+        var next = resolve() === 'dark' ? 'light' : 'dark';
+
+        if (!document.startViewTransition || reducedMotion.matches) {
+            saved = next;
             try { localStorage.setItem(STORAGE_KEY, saved); } catch (e) {}
             apply();
-            toggle.classList.remove('is-squishing');
-            void toggle.offsetWidth; // restart the animation on rapid clicks
-            toggle.classList.add('is-squishing');
-            clearTimeout(toggle._squishTimer);
-            toggle._squishTimer = setTimeout(function () {
-                toggle.classList.remove('is-squishing');
-            }, 460);
+            return;
+        }
+
+        var x = window.innerWidth / 2;
+        var y = window.innerHeight / 2;
+        var radius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+        );
+
+        var transition = document.startViewTransition(function () {
+            saved = next;
+            try { localStorage.setItem(STORAGE_KEY, saved); } catch (e) {}
+            apply();
+        });
+
+        transition.ready.then(function () {
+            document.documentElement.animate({
+                clipPath: [
+                    'circle(0px at ' + x + 'px ' + y + 'px)',
+                    'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
+                ]
+            }, {
+                duration: 650,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)'
+            });
+        }).catch(function () {});
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('click', function (event) {
+            if (event.target.closest('[data-theme-toggle]')) switchTheme();
         });
         apply();
     });

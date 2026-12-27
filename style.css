@@ -327,38 +327,16 @@ nav ul li a:hover { color: var(--accent); }
 .theme-toggle:not([data-dark="true"]) .t-sun { color: var(--on-accent); }
 .theme-toggle[data-dark="true"] .t-moon { color: var(--on-accent); }
 
-/* Squish / jelly animation during a switch */
-.theme-toggle.is-squishing .theme-track {
-    animation: track-squish 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.theme-toggle.is-squishing .theme-knob {
-    animation: knob-squish 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.theme-toggle.is-squishing .t-sun,
-.theme-toggle.is-squishing .t-moon {
-    animation: icon-pop 0.45s ease;
-}
-@keyframes track-squish {
-    0%   { scale: 1 1; }
-    22%  { scale: 0.9 1.14; }
-    52%  { scale: 1.07 0.94; }
-    78%  { scale: 0.98 1.03; }
-    100% { scale: 1 1; }
-}
-@keyframes knob-squish {
-    0%   { scale: 1 1; }
-    28%  { scale: 1.38 0.76; }
-    58%  { scale: 0.84 1.2; }
-    82%  { scale: 1.06 0.95; }
-    100% { scale: 1 1; }
-}
-@keyframes icon-pop {
-    0%   { scale: 0.8; }
-    40%  { scale: 1.2; }
-    100% { scale: 1; }
-}
-
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+
+/* Center-out circular theme transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
 
 .hamburger {
     display: flex;
@@ -900,8 +878,4 @@ input.honeypot {
     }
     .hero-content { opacity: 1; }
     .magnetic-label { will-change: auto; }
-    .theme-toggle.is-squishing .theme-track,
-    .theme-toggle.is-squishing .theme-knob,
-    .theme-toggle.is-squishing .t-sun,
-    .theme-toggle.is-squishing .t-moon { animation: none; }
 }

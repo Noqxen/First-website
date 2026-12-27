@@ -416,9 +416,31 @@
     render();
   });
   $('theme-toggle').addEventListener('click', function () {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    savePref(STORAGE_THEME, state.theme);
-    applyTheme();
+    var next = state.theme === 'dark' ? 'light' : 'dark';
+    function commit() {
+      state.theme = next;
+      savePref(STORAGE_THEME, state.theme);
+      applyTheme();
+    }
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      commit();
+      return;
+    }
+    var x = innerWidth / 2, y = innerHeight / 2;
+    var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var transition = document.startViewTransition(commit);
+    transition.ready.then(function () {
+      document.documentElement.animate({
+        clipPath: [
+          'circle(0px at ' + x + 'px ' + y + 'px)',
+          'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
+        ]
+      }, {
+        duration: 650,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        pseudoElement: '::view-transition-new(root)'
+      });
+    }).catch(function () {});
   });
 
   // Converter inputs

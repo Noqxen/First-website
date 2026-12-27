@@ -607,3 +607,12 @@ body[data-script="ne"] .detail-bs-date { font-family: var(--font-ui); }
 .btn-install .icon { width: 17px; height: 17px; }
 .btn-install:hover { background: var(--primary-container); }
 .btn-install.install-attention { box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.7); }
+
+/* Center-out circular theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
