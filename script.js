@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sectionObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
                 entry.target.style.opacity = 1;
                 entry.target.style.transform = 'translateY(0)';
                 entry.target.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';

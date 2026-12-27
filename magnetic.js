@@ -1,6 +1,6 @@
-// Two-layer magnetic buttons: the control and its inner label both follow the
-// cursor when it comes near. No opt-in needed — every button and button-like
-// link is detected automatically, including ones created later (toasts, etc.).
+// Magnetic buttons: spring physics + 3D tilt (ported from Framer's MagneticButton)
+// plus inner-label parallax so the text follows the cursor too.
+// Auto-detects every button and button-like link; no opt-in needed.
 
 (function () {
     'use strict';
@@ -10,13 +10,16 @@
     const NO_LABEL_WRAP = '.hamburger, .switch-btn';
     const LABEL_CLASS = 'magnetic-label';
 
-    const OUTER_STRENGTH = 0.3;   // Button follows 30% of cursor distance
-    const OUTER_MAX = 22;         // Keep the button inside its hit area
-    const INNER_STRENGTH = 0.22;  // Label adds extra parallax on top
-    const INNER_MAX = 12;
-    const RADIUS = 90;            // Start pulling 90px outside the button edge
-    const STIFFNESS = 0.18;
-    const DAMPING = 0.72;
+    // Framer MagneticButton defaults
+    const MAGNET_STRENGTH = 20;  // px of pull at full engagement
+    const STIFFNESS = 150;
+    const DAMPING = 15;
+    const TILT = 10;             // degrees of rotateX / rotateY
+    const HOVER_SCALE = 1.06;
+    const TAP_SCALE = 0.95;
+    const RADIUS = 70;           // activation padding outside the resting box
+    const LABEL_PARALLAX = 0.25; // inner text moves a bit extra
+    const DT = 1 / 60;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -39,7 +42,6 @@
         const existing = el.querySelector('.' + LABEL_CLASS);
         if (existing) return existing;
         if (el.matches(NO_LABEL_WRAP)) return null;
-
         const span = document.createElement('span');
         span.className = LABEL_CLASS;
         while (el.firstChild) span.appendChild(el.firstChild);
@@ -48,11 +50,14 @@
     }
 
     function makeItem(el) {
+        const computed = window.getComputedStyle(el).transform;
         return {
             el: el,
             label: wrapLabel(el),
+            baseTransform: computed && computed !== 'none' ? computed : '',
             x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0,
-            ix: 0, iy: 0, ivx: 0, ivy: 0, tix: 0, tiy: 0
+            scale: 1, vScale: 0, tScale: 1,
+            hovering: false, pressed: false
         };
     }
 
@@ -63,7 +68,6 @@
         const nodeSet = new Set(nodes);
         const next = [];
         for (const el of nodes) {
-            // Avoid double offsets on nested interactive elements.
             if (el.parentElement && nodeSet.has(el.parentElement)) continue;
             let item = tracked.get(el);
             if (!item) {
@@ -77,10 +81,11 @@
 
     function clearOffsets() {
         for (const item of items) {
-            item.tx = item.ty = item.tix = item.tiy = 0;
-            item.x = item.y = item.ix = item.iy = 0;
-            item.vx = item.vy = item.ivx = item.ivy = 0;
-            item.el.style.removeProperty('translate');
+            item.x = item.y = item.vx = item.vy = item.tx = item.ty = 0;
+            item.scale = item.tScale = 1;
+            item.vScale = 0;
+            item.hovering = item.pressed = false;
+            item.el.style.removeProperty('transform');
             if (item.label) item.label.style.removeProperty('translate');
         }
         if (rafId) {
@@ -97,35 +102,40 @@
         const p = pointer;
         for (const item of items) {
             if (!p) {
-                item.tx = item.ty = item.tix = item.tiy = 0;
+                item.tx = item.ty = 0;
+                item.tScale = 1;
+                item.hovering = item.pressed = false;
                 continue;
             }
             const rect = item.el.getBoundingClientRect();
-            // Resting box = current box minus the offset we applied ourselves.
-            const cx = rect.left - item.x + rect.width / 2;
-            const cy = rect.top - item.y + rect.height / 2;
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
             const dx = p.x - cx;
             const dy = p.y - cy;
             const outsideX = Math.max(0, Math.abs(dx) - rect.width / 2);
             const outsideY = Math.max(0, Math.abs(dy) - rect.height / 2);
             const outside = Math.hypot(outsideX, outsideY);
+            const inside = outside === 0;
+            const falloff = Math.pow(Math.max(0, 1 - outside / RADIUS), 1.5);
 
             if (outside <= RADIUS) {
-                const falloff = Math.pow(1 - outside / RADIUS, 1.5);
-                item.tx = clamp(dx * OUTER_STRENGTH * falloff, OUTER_MAX);
-                item.ty = clamp(dy * OUTER_STRENGTH * falloff, OUTER_MAX);
-                item.tix = clamp(dx * INNER_STRENGTH * falloff, INNER_MAX);
-                item.tiy = clamp(dy * INNER_STRENGTH * falloff, INNER_MAX);
+                item.tx = clamp(dx * falloff, MAGNET_STRENGTH);
+                item.ty = clamp(dy * falloff, MAGNET_STRENGTH);
+                item.hovering = inside;
+                item.tScale = item.pressed && inside ? TAP_SCALE : (inside ? HOVER_SCALE : 1);
             } else {
-                item.tx = item.ty = item.tix = item.tiy = 0;
+                item.tx = item.ty = 0;
+                item.tScale = 1;
+                item.hovering = item.pressed = false;
             }
         }
         startLoop();
     }
 
     function spring(pos, vel, target) {
-        vel = (vel + (target - pos) * STIFFNESS) * DAMPING;
-        return [pos + vel, vel];
+        const acceleration = (target - pos) * STIFFNESS - vel * DAMPING;
+        vel += acceleration * DT;
+        return [pos + vel * DT, vel];
     }
 
     function step() {
@@ -133,22 +143,33 @@
         for (const item of items) {
             [item.x, item.vx] = spring(item.x, item.vx, item.tx);
             [item.y, item.vy] = spring(item.y, item.vy, item.ty);
-            [item.ix, item.ivx] = spring(item.ix, item.ivx, item.tix);
-            [item.iy, item.ivy] = spring(item.iy, item.ivy, item.tiy);
+            [item.scale, item.vScale] = spring(item.scale, item.vScale, item.tScale);
 
             const moving =
-                Math.abs(item.tx) + Math.abs(item.ty) + Math.abs(item.tix) + Math.abs(item.tiy) > 0.01 ||
-                Math.abs(item.x) + Math.abs(item.y) + Math.abs(item.ix) + Math.abs(item.iy) > 0.01 ||
-                Math.abs(item.vx) + Math.abs(item.vy) + Math.abs(item.ivx) + Math.abs(item.ivy) > 0.01;
+                Math.abs(item.tx) + Math.abs(item.ty) + Math.abs(item.tScale - 1) > 0.001 ||
+                Math.abs(item.x) + Math.abs(item.y) + Math.abs(item.scale - 1) > 0.001 ||
+                Math.abs(item.vx) + Math.abs(item.vy) + Math.abs(item.vScale) > 0.001;
 
             if (moving) {
-                item.el.style.translate = item.x.toFixed(2) + 'px ' + item.y.toFixed(2) + 'px';
-                if (item.label) item.label.style.translate = item.ix.toFixed(2) + 'px ' + item.iy.toFixed(2) + 'px';
+                const rx = -(item.y / MAGNET_STRENGTH) * TILT;
+                const ry = (item.x / MAGNET_STRENGTH) * TILT;
+                const lift = item.hovering ? -2 : 0;
+                const base = item.baseTransform ? ' ' + item.baseTransform : '';
+                item.el.style.transform =
+                    'perspective(700px) translate3d(' + item.x.toFixed(2) + 'px, ' +
+                    (item.y + lift).toFixed(2) + 'px, 0) rotateX(' + rx.toFixed(2) + 'deg) ' +
+                    'rotateY(' + ry.toFixed(2) + 'deg) scale(' + item.scale.toFixed(3) + ')' + base;
+                if (item.label) {
+                    item.label.style.translate =
+                        (item.x * LABEL_PARALLAX).toFixed(2) + 'px ' +
+                        (item.y * LABEL_PARALLAX).toFixed(2) + 'px';
+                }
                 active = true;
             } else {
-                item.x = item.y = item.ix = item.iy = 0;
-                item.vx = item.vy = item.ivx = item.ivy = 0;
-                item.el.style.removeProperty('translate');
+                item.x = item.y = item.vx = item.vy = 0;
+                item.scale = item.tScale = 1;
+                item.vScale = 0;
+                item.el.style.removeProperty('transform');
                 if (item.label) item.label.style.removeProperty('translate');
             }
         }
@@ -189,6 +210,16 @@
         window.addEventListener('resize', () => { if (pointer) updateTargets(); });
         reducedMotion.addEventListener('change', updateTargets);
         finePointer.addEventListener('change', updateTargets);
+
+        document.addEventListener('pointerdown', (event) => {
+            const el = event.target.closest(SELECTOR);
+            const item = el && tracked.get(el);
+            if (item) { item.pressed = true; updateTargets(); }
+        }, { passive: true });
+        document.addEventListener('pointerup', () => {
+            items.forEach(item => { item.pressed = false; });
+            updateTargets();
+        }, { passive: true });
 
         const observer = new MutationObserver(scheduleRefresh);
         observer.observe(document.body, { childList: true, subtree: true });
