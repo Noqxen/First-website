@@ -1,0 +1,67 @@
+// Service worker for the portfolio and Bikram Sambat calendar PWA.
+const CACHE = 'first-website-pwa-v1';
+
+const PRECACHE = [
+  './', './index.html', './style.css', './ui.js', './script.js', './magnetic.js',
+  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+  './icons/apple-touch-icon.png',
+  './login.html', './signup.html', './forgot.html', './reset.html', './profile.html',
+  './auth.css', './auth.js', './signup.js', './profile.js', './recovery.js',
+  './password-toggle.js', './supabase-config.js',
+  './projects/bikramsambat/', './projects/bikramsambat/index.html',
+  './projects/bikramsambat/manifest.webmanifest', './projects/bikramsambat/styles.css',
+  './projects/bikramsambat/app.js', './projects/bikramsambat/bs-data.js',
+  './projects/bikramsambat/calendar-engine.js', './projects/bikramsambat/holidays.js',
+  './projects/bikramsambat/logo.svg',
+  './projects/bikramsambat/icons/icon-192.png',
+  './projects/bikramsambat/icons/icon-512.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(PRECACHE.map(url => cache.add(url).catch(() => {})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(req);
+        if (response.ok) {
+          const cache = await caches.open(CACHE);
+          cache.put(req, response.clone());
+        }
+        return response;
+      } catch (err) {
+        const cache = await caches.open(CACHE);
+        return (await cache.match(req)) || (await cache.match('./index.html'));
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(req);
+    if (cached) return cached;
+    const response = await fetch(req);
+    if (response.ok) cache.put(req, response.clone());
+    return response;
+  })());
+});

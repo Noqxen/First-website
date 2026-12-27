@@ -599,3 +599,24 @@ body[data-script="ne"] .detail-bs-date { font-family: var(--font-ui); }
     display: inline-block;
     will-change: translate;
 }
+
+/* PWA install button */
+.btn-install {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 20px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-install .icon { width: 17px; height: 17px; }
+.btn-install:hover { background: var(--primary-container); }
+.btn-install.install-attention { box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.7); }

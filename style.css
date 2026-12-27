@@ -786,3 +786,21 @@ input.honeypot,
 @media (prefers-reduced-motion: reduce) {
     .magnetic-label { will-change: auto; }
 }
+
+/* PWA install controls */
+.btn-install-main {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    background-color: var(--strong-cyan);
+}
+.calendar-install {
+    display: block;
+    margin: 8px 0 0;
+    background-color: transparent;
+    color: var(--light-sea-green);
+    border: 1px solid var(--strong-cyan);
+}
+.calendar-install:hover {
+    background-color: var(--strong-cyan);
+    color: var(--deep-teal-900);
+}
