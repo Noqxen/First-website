@@ -10,15 +10,26 @@ create table if not exists public.portfolio_visits (
   language text check (char_length(language) <= 20),
   timezone text check (char_length(timezone) <= 60),
   screen text check (char_length(screen) <= 20),
-  user_agent text check (char_length(user_agent) <= 300)
+  user_agent text check (char_length(user_agent) <= 300),
+  ip text,
+  device text check (device in ('phone','tablet','desktop')),
+  browser text check (char_length(browser) <= 40),
+  os text check (char_length(os) <= 40)
 );
+
+-- The database fills in the IP from the request headers, so visitors cannot fake it.
+alter table public.portfolio_visits alter column ip set default
+  nullif(trim(split_part(coalesce(
+    current_setting('request.headers', true)::json->>'cf-connecting-ip',
+    current_setting('request.headers', true)::json->>'x-forwarded-for', ''), ',', 1)), '');
 
 create index if not exists portfolio_visits_created_at_idx on public.portfolio_visits (created_at desc);
 create index if not exists portfolio_visits_visitor_id_idx on public.portfolio_visits (visitor_id);
 
 alter table public.portfolio_visits enable row level security;
 revoke all on public.portfolio_visits from anon, authenticated;
-grant insert on public.portfolio_visits to anon;
+grant insert (visitor_id, page, referrer, language, timezone, screen, user_agent, device, browser, os)
+  on public.portfolio_visits to anon;
 
 create policy "website can log a visit" on public.portfolio_visits
   for insert to anon with check (true);
@@ -37,6 +48,7 @@ revoke all on public.portfolio_visit_summary from anon, authenticated;
 -- select * from portfolio_visit_summary;
 -- select page, count(*) from portfolio_visits group by page order by 2 desc;
 -- select coalesce(nullif(referrer, ''), 'direct') as source, count(*) from portfolio_visits group by 1 order by 2 desc;
--- select * from portfolio_visits order by created_at desc limit 50;
+-- select created_at, ip, device, browser, os, page from portfolio_visits order by created_at desc limit 50;
+-- select device, count(distinct visitor_id) from portfolio_visits group by 1;
 -- Delete one visitor's data on request:
 -- delete from portfolio_visits where visitor_id = '<their id>';

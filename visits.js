@@ -1,6 +1,7 @@
 // Cookie banner and visit counter.
 // Nothing is saved or sent until the visitor presses Accept. Declining (or a browser privacy
-// signal) means no tracking cookie and no data. Rows go to the portfolio_visits table in
+// signal) means no tracking cookie and no data. The IP address is added by the database from
+// the request headers, never by this script. Rows go to the portfolio_visits table in
 // Supabase, which the public key can only add to, never read (see supabase/visits.sql).
 (() => {
     const API = 'https://rejarsuilmgalwtjnuto.supabase.co/rest/v1/portfolio_visits';
@@ -48,6 +49,32 @@
         }
     }
 
+    // Rough device, browser and OS from the user-agent string (order matters: Edge/Opera also say Chrome)
+    function describeDevice() {
+        const ua = navigator.userAgent;
+        const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+        let device = 'desktop';
+        if (/iPad|Tablet/i.test(ua) || touchMac || (/Android/i.test(ua) && !/Mobile/i.test(ua))) device = 'tablet';
+        else if (/Mobi|iPhone|iPod|Android/i.test(ua)) device = 'phone';
+
+        let browser = 'Other';
+        if (/Edg\//.test(ua)) browser = 'Edge';
+        else if (/OPR\/|Opera/.test(ua)) browser = 'Opera';
+        else if (/SamsungBrowser/.test(ua)) browser = 'Samsung Internet';
+        else if (/Firefox|FxiOS/.test(ua)) browser = 'Firefox';
+        else if (/Chrome|CriOS/.test(ua)) browser = 'Chrome';
+        else if (/Safari/.test(ua)) browser = 'Safari';
+
+        let os = 'Other';
+        if (/Windows/.test(ua)) os = 'Windows';
+        else if (/Android/.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iPod/.test(ua) || touchMac) os = 'iOS';
+        else if (/Mac OS X/.test(ua)) os = 'macOS';
+        else if (/CrOS/.test(ua)) os = 'ChromeOS';
+        else if (/Linux/.test(ua)) os = 'Linux';
+        return { device: device, browser: browser, os: os };
+    }
+
     function logVisit() {
         let id = getCookie(VISITOR);
         if (!/^[0-9a-f-]{36}$/i.test(id)) {
@@ -66,6 +93,8 @@
         let timezone = '';
         try { timezone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
 
+        const info = describeDevice();
+
         fetch(API, {
             method: 'POST',
             headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
@@ -76,7 +105,10 @@
                 language: cut(navigator.language, 20),
                 timezone: cut(timezone, 60),
                 screen: cut(screen.width + 'x' + screen.height, 20),
-                user_agent: cut(navigator.userAgent, 300)
+                user_agent: cut(navigator.userAgent, 300),
+                device: info.device,
+                browser: info.browser,
+                os: info.os
             }),
             keepalive: true
         }).catch(() => { /* a failed count must never affect the visitor */ });
