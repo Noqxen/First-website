@@ -701,6 +701,12 @@ input.honeypot {
 .cookie-banner h2 { margin: 0 0 6px; font-size: 1rem; }
 .cookie-banner p { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.5; color: var(--ink-muted); }
 .cookie-banner a { color: var(--accent); }
+.cookie-name { display: block; margin: 0 0 4px; font-size: 0.8rem; color: var(--ink-muted); }
+.cookie-name-input {
+    width: 100%; margin: 0 0 14px; padding: 9px 12px; font: inherit; font-size: 0.9rem;
+    color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.cookie-name-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .cookie-actions .btn { padding: 9px 20px; font-size: 0.88rem; }
 .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); box-shadow: none; }
