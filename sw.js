@@ -1,10 +1,9 @@
 // Service worker for the portfolio and Bikram Sambat calendar PWA.
-const CACHE = 'first-website-pwa-v1';
+const CACHE = 'first-website-pwa-v2';
 
 const PRECACHE = [
   './', './index.html', './style.css', './ui.js', './script.js', './magnetic.js',
-  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
-  './icons/apple-touch-icon.png',
+  './icons/icon-192.png', './icons/apple-touch-icon.png',
   './login.html', './signup.html', './forgot.html', './reset.html', './profile.html',
   './auth.css', './auth.js', './signup.js', './profile.js', './recovery.js',
   './password-toggle.js', './supabase-config.js',

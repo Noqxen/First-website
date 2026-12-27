@@ -787,20 +787,47 @@ input.honeypot,
     .magnetic-label { will-change: auto; }
 }
 
-/* PWA install controls */
-.btn-install-main {
-    padding: 7px 14px;
-    font-size: 0.82rem;
-    background-color: var(--strong-cyan);
+/* Compact calendar install chip beside Open Calendar */
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
-.calendar-install {
-    display: block;
-    margin: 8px 0 0;
-    background-color: transparent;
-    color: var(--light-sea-green);
-    border: 1px solid var(--strong-cyan);
+.install-chip {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 5px;
+    min-height: 32px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(94, 240, 200, 0.55);
+    background-color: rgba(94, 240, 200, 0.09);
+    color: var(--strong-cyan);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.calendar-install:hover {
+.install-chip svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+.install-chip:hover {
     background-color: var(--strong-cyan);
+    border-color: var(--strong-cyan);
     color: var(--deep-teal-900);
+    box-shadow: 0 4px 14px rgba(94, 240, 200, 0.28);
+    text-decoration: none;
+}
+.install-chip:focus-visible {
+    outline: 2px solid var(--light-sea-green);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .install-chip { transition: none; }
 }

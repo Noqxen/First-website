@@ -11,7 +11,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0a3b3f">
-    <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -20,7 +19,6 @@
     <header>
         <nav>
             <a href="#home" class="logo">Pukar Poudel</a>
-            <button type="button" class="btn btn-install-main" data-install-app data-install-label="Install App" hidden>Install App</button>
             <a href="login.html" class="login-btn">Login</a>
             <div class="hamburger">
                 <div class="line"></div>
@@ -80,8 +78,13 @@
                 <div class="project-card">
                     <h3>Bikram Sambat</h3>
                     <p>A minimalistic app just to see today's date in the Nepali calendar (Bikram Sambat).</p>
-                    <a href="projects/bikramsambat/" class="project-link">Open Calendar</a>
-                    <a href="projects/bikramsambat/index.html?install=1" class="project-link calendar-install">Install Calendar App</a>
+                    <div class="project-actions">
+                        <a href="projects/bikramsambat/" class="project-link">Open Calendar</a>
+                        <a href="projects/bikramsambat/index.html?install=1" class="install-chip" aria-label="Install Bikram Sambat calendar app" title="Install calendar app">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                            <span>Install</span>
+                        </a>
+                    </div>
                 </div>
                 <div class="project-card">
                     <h3>Project Two</h3>
@@ -123,7 +126,6 @@
 
     <script src="ui.js"></script>
     <script src="magnetic.js"></script>
-    <script src="pwa.js"></script>
     <script src="vendor/supabase-js.js"></script>
     <script src="supabase-config.js"></script>
     <script src="auth.js"></script>
