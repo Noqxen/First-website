@@ -609,6 +609,7 @@ body[data-script="ne"] .detail-bs-date { font-family: var(--font-ui); }
 .btn-install.install-attention { box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.7); }
 
 /* Center-out circular theme reveal */
+::view-transition-group(root),
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;

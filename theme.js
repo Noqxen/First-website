@@ -57,10 +57,11 @@
                 clipPath: [
                     'circle(0px at ' + x + 'px ' + y + 'px)',
                     'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
-                ]
+                ],
+                opacity: [0.92, 1]
             }, {
-                duration: reducedMotion.matches ? 220 : 650,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                duration: reducedMotion.matches ? 420 : 1100,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                 pseudoElement: '::view-transition-new(root)'
             });
         }).catch(function () {});

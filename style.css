@@ -117,6 +117,7 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.6s ease, color 0.6s ease;
 }
 
 a { pointer-events: auto; }
@@ -143,7 +144,7 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: transform 0.35s var(--ease), background-color 0.3s ease;
+    transition: transform 0.35s var(--ease), background-color 0.6s ease, border-color 0.6s ease;
 }
 header.hide { transform: translateY(-100%); }
 
@@ -304,6 +305,7 @@ nav ul li a:hover { color: var(--accent); }
 :root[data-theme="dark"] .theme-btn .t-moon { display: none; }
 
 /* Center-out circular theme transition */
+::view-transition-group(root),
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
