@@ -342,8 +342,9 @@ async function updateHeader() {
         profileMenu.appendChild(editLink);
         profileMenu.appendChild(logoutLink);
 
-        nav.appendChild(profilePic);
-        nav.appendChild(profileMenu);
+        const actions = nav.querySelector('.nav-actions') || nav;
+        actions.appendChild(profilePic);
+        actions.appendChild(profileMenu);
     }
 }
 

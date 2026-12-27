@@ -422,10 +422,11 @@
       savePref(STORAGE_THEME, state.theme);
       applyTheme();
     }
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!document.startViewTransition) {
       commit();
       return;
     }
+    var quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var x = innerWidth / 2, y = innerHeight / 2;
     var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     var transition = document.startViewTransition(commit);
@@ -436,7 +437,7 @@
           'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
         ]
       }, {
-        duration: 650,
+        duration: quick ? 220 : 650,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         pseudoElement: '::view-transition-new(root)'
       });

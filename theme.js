@@ -32,7 +32,7 @@
     function switchTheme() {
         var next = resolve() === 'dark' ? 'light' : 'dark';
 
-        if (!document.startViewTransition || reducedMotion.matches) {
+        if (!document.startViewTransition) {
             saved = next;
             try { localStorage.setItem(STORAGE_KEY, saved); } catch (e) {}
             apply();
@@ -59,7 +59,7 @@
                     'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
                 ]
             }, {
-                duration: 650,
+                duration: reducedMotion.matches ? 220 : 650,
                 easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 pseudoElement: '::view-transition-new(root)'
             });
