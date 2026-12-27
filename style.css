@@ -446,26 +446,42 @@ section h2::after {
 }
 
 .project-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
     color: var(--deep-teal-900);
-    background-color: var(--light-sea-green);
-    padding: 8px 15px;
-    border-radius: 5px;
+    background: linear-gradient(135deg, var(--light-sea-green), var(--strong-cyan));
+    box-shadow: 0 4px 14px rgba(94, 240, 200, 0.22);
     text-decoration: none;
-    font-weight: 600;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.project-link svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
 }
 
 .project-link:hover {
-    background-color: var(--strong-cyan);
-    color: var(--deep-teal-900);
+    background: linear-gradient(135deg, var(--strong-cyan), #8bf7dd);
+    box-shadow: 0 8px 20px rgba(94, 240, 200, 0.35);
+    transform: translateY(-2px);
     text-decoration: none;
 }
 
 /* Not available yet: flat gray, no hover effect, not clickable */
 .project-link.disabled,
 .project-link.disabled:hover {
-    background-color: var(--slate-grey);
+    background: var(--slate-grey);
+    box-shadow: none;
+    transform: none;
     color: var(--platinum);
     cursor: not-allowed;
     opacity: 0.85;
@@ -787,30 +803,35 @@ input.honeypot,
     .magnetic-label { will-change: auto; }
 }
 
-/* Compact calendar install chip beside Open Calendar */
+/* Project card actions pinned to opposite bottom corners */
+.project-card.has-actions {
+    display: flex;
+    flex-direction: column;
+}
 .project-actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
 }
 .install-chip {
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
-    gap: 5px;
-    min-height: 32px;
-    padding: 5px 10px;
-    border-radius: 6px;
+    gap: 6px;
+    min-height: 36px;
+    padding: 7px 14px;
+    border-radius: 999px;
     border: 1px solid rgba(94, 240, 200, 0.55);
-    background-color: rgba(94, 240, 200, 0.09);
+    background-color: rgba(94, 240, 200, 0.07);
     color: var(--strong-cyan);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
+    font-size: 0.82rem;
+    font-weight: 700;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: inset 0 0 0 1px rgba(94, 240, 200, 0.05);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 .install-chip svg {
     width: 15px;
@@ -821,13 +842,16 @@ input.honeypot,
     background-color: var(--strong-cyan);
     border-color: var(--strong-cyan);
     color: var(--deep-teal-900);
-    box-shadow: 0 4px 14px rgba(94, 240, 200, 0.28);
+    box-shadow: 0 8px 20px rgba(94, 240, 200, 0.3);
+    transform: translateY(-2px);
     text-decoration: none;
 }
-.install-chip:focus-visible {
+.install-chip:focus-visible,
+.project-link:focus-visible {
     outline: 2px solid var(--light-sea-green);
     outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-    .install-chip { transition: none; }
+    .install-chip, .project-link { transition: none; }
+    .install-chip:hover, .project-link:hover { transform: none; }
 }
