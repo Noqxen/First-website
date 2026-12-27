@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0a3b3f">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <div class="scroll-progress"></div>
@@ -26,7 +26,6 @@
                 <svg class="t-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                 <svg class="t-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
-            <a href="login.html" class="login-btn">Login</a>
             <div class="hamburger">
                 <div class="line"></div>
                 <div class="line"></div>
@@ -134,13 +133,20 @@
 
     <footer>
         <p>&copy; 2026 Pukar Poudel. All rights reserved.</p>
+        <p class="footer-links"><a href="privacy.html">Privacy</a> &middot; <button type="button" class="link-button" id="cookieSettings">Cookie settings</button></p>
     </footer>
 
-    <script src="ui.js"></script>
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-labelledby="cookieTitle" hidden>
+        <h2 id="cookieTitle">Cookies</h2>
+        <p>I'd like to count visits to this site. If you accept, a random ID is saved in a cookie and I record which page you opened, your browser, screen size and language. I do not store your name, email or IP address. <a href="privacy.html">Details</a></p>
+        <div class="cookie-actions">
+            <button type="button" class="btn" id="cookieAccept">Accept</button>
+            <button type="button" class="btn btn-ghost" id="cookieDecline">Decline</button>
+        </div>
+    </div>
+
     <script src="magnetic.js"></script>
-    <script src="vendor/supabase-js.js"></script>
-    <script src="supabase-config.js"></script>
-    <script src="auth.js?v=2"></script>
+    <script src="visits.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
