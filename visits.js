@@ -8,6 +8,7 @@
     const KEY = 'sb_publishable_8fjhTPrYAAqy8DcGmXwDuA_g7zQCK0Q';
     const CONSENT = 'cookie_consent';
     const VISITOR = 'visitor_id';
+    const NAME = 'visitor_name';
     const CONSENT_DAYS = 180;
     const VISITOR_DAYS = 365;
 
@@ -108,7 +109,8 @@
                 user_agent: cut(navigator.userAgent, 300),
                 device: info.device,
                 browser: info.browser,
-                os: info.os
+                os: info.os,
+                visitor_name: cut(getCookie(NAME), 60) || null
             }),
             keepalive: true
         }).catch(() => { /* a failed count must never affect the visitor */ });
@@ -119,15 +121,19 @@
     function choose(choice) {
         setCookie(CONSENT, choice, CONSENT_DAYS);
         if (choice === 'accepted') {
+            const typed = nameInput ? nameInput.value.trim().slice(0, 60) : '';
+            if (typed) setCookie(NAME, typed, VISITOR_DAYS);
             logVisit();
         } else {
             deleteCookie(VISITOR);
+            deleteCookie(NAME);
         }
         banner.hidden = true;
     }
 
     const banner = document.getElementById('cookieBanner');
     if (!banner) return;
+    const nameInput = document.getElementById('cookieName');
 
     document.getElementById('cookieAccept').addEventListener('click', () => choose('accepted'));
     document.getElementById('cookieDecline').addEventListener('click', () => choose('declined'));
@@ -138,6 +144,7 @@
     if (privacySignal) {
         if (saved !== 'declined') setCookie(CONSENT, 'declined', CONSENT_DAYS);
         deleteCookie(VISITOR);
+        deleteCookie(NAME);
     } else if (saved === 'accepted') {
         logVisit();
     } else if (saved !== 'declined') {
