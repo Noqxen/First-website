@@ -444,6 +444,18 @@ nav ul li a:hover { color: var(--accent); }
     box-shadow: 0 8px 20px var(--accent-soft);
 }
 .btn:active { transform: translateY(0); }
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.btn:disabled:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-ink);
+    transform: none;
+    box-shadow: none;
+}
 .btn:focus-visible,
 .login-btn:focus-visible,
 .project-link:focus-visible,

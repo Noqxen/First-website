@@ -104,6 +104,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const contactForm = document.querySelector('.contact-form');
+    const sendButton = contactForm && contactForm.querySelector('button[type="submit"]');
+
+    if (contactForm && sendButton) {
+        const contactFields = Array.from(contactForm.querySelectorAll('input[required], textarea[required]'));
+
+        const updateSendButton = () => {
+            const allFilled = contactFields.every(field => field.value.trim() !== '');
+            sendButton.disabled = !allFilled || !contactForm.checkValidity();
+        };
+
+        contactFields.forEach(field => {
+            field.addEventListener('input', updateSendButton);
+            field.addEventListener('change', updateSendButton);
+        });
+        updateSendButton();
+    }
+
     const header = document.querySelector('header');
     const progressBar = document.querySelector('.scroll-progress');
     let lastScrollY = window.scrollY;

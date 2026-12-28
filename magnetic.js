@@ -1,11 +1,11 @@
 // Magnetic buttons: spring physics + 3D tilt (ported from Framer's MagneticButton)
 // plus inner-label parallax so the text follows the cursor too.
-// Auto-detects every button and button-like link; no opt-in needed.
+// Opt-in only: CTA buttons, never text links, nav items, or icons.
 
 (function () {
     'use strict';
 
-    const SELECTOR = 'button:not(:disabled), a[href], .hamburger, [role="button"], [role="switch"]';
+    const SELECTOR = '.btn:not(:disabled), .btn-primary:not(:disabled), .btn-icon:not(:disabled), .btn-install:not(:disabled)';
     const EXCLUDE = '.project-link.disabled, .day-grid button, .day-grid a, .events-list button, [hidden], [aria-disabled="true"]';
     const NO_LABEL_WRAP = '.hamburger, .switch-btn';
     const LABEL_CLASS = 'magnetic-label';
@@ -75,6 +75,13 @@
                 tracked.set(el, item);
             }
             next.push(item);
+        }
+        const activeEls = new Set(next.map(item => item.el));
+        for (const [el, item] of tracked) {
+            if (activeEls.has(el)) continue;
+            el.style.removeProperty('transform');
+            if (item.label) item.label.style.removeProperty('translate');
+            tracked.delete(el);
         }
         items = next;
     }
@@ -222,7 +229,12 @@
         }, { passive: true });
 
         const observer = new MutationObserver(scheduleRefresh);
-        observer.observe(document.body, { childList: true, subtree: true });
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['disabled', 'aria-disabled', 'hidden']
+        });
 
         updateTargets();
     }
