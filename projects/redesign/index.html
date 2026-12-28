@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f1ea">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
+    <title>Pukar Poudel — Index of Work</title>
+    <meta name="description" content="A quiet index of small web tools and projects by Pukar Poudel, student web developer.">
+    <link rel="icon" href="../../icons/icon-32.png" sizes="32x32">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+    <header class="masthead">
+        <div class="masthead__inner shell">
+            <a class="wordmark" href="#top">Pukar Poudel<span class="wordmark__mark" aria-hidden="true">.</span></a>
+            <nav class="masthead__nav" aria-label="Primary">
+                <a href="#works">Works</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="masthead__tools">
+                <a class="back-link" href="../../index.html">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+                    <span>Main site</span>
+                </a>
+                <button type="button" class="ink-toggle" id="themeToggle" aria-label="Switch to ink theme" aria-pressed="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+            <a href="#works">Works</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main" class="shell" tabindex="-1">
+        <section class="hero" aria-labelledby="heroTitle">
+            <div class="hero__main">
+                <p class="kicker"><span class="kicker__num">00</span> Portfolio / Edition 2026</p>
+                <h1 id="heroTitle">Small tools,<br><em>carefully</em> made.</h1>
+                <p class="hero__dek">I'm Pukar Poudel, a student learning to build for the web. I like small, useful things — clear interfaces, working code, and the quiet satisfaction of solving a problem.</p>
+                <div class="hero__actions">
+                    <a class="action action--primary" href="#works">
+                        <span>Browse the work</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+                    </a>
+                    <a class="action action--quiet" href="#contact">Send a note</a>
+                </div>
+            </div>
+
+            <aside class="specimen" aria-label="At a glance">
+                <div class="specimen__top">
+                    <span class="mono-label">Specimen / 01</span>
+                    <span class="status"><span class="status__dot" aria-hidden="true"></span>Open to opportunities</span>
+                </div>
+                <p class="specimen__statement">"My journey in programming started with a simple 'Hello World' in Python, and I've been hooked ever since."</p>
+                <dl class="specimen__facts">
+                    <div><dt>Focus</dt><dd>JavaScript, React, backend</dd></div>
+                    <div><dt>Nepal time</dt><dd><time id="nepalClock" datetime="">--:-- NPT</time></dd></div>
+                    <div><dt>Edition</dt><dd>02 / Redesign</dd></div>
+                </dl>
+            </aside>
+        </section>
+
+        <section class="section" id="works" aria-labelledby="worksTitle">
+            <div class="section__head reveal">
+                <p class="kicker"><span class="kicker__num">01</span> Selected work</p>
+                <h2 id="worksTitle">An index of things built</h2>
+            </div>
+
+            <ol class="works">
+                <li class="work reveal">
+                    <a class="work__link" href="../bikramsambat/">
+                        <span class="work__num mono-label">01</span>
+                        <span class="work__body">
+                            <span class="work__title">Bikram Sambat</span>
+                            <span class="work__desc">A minimalistic app to see today's date in the Nepali calendar, with holidays, events, and offline support.</span>
+                            <span class="work__tags mono-label">HTML · CSS · JavaScript · PWA</span>
+                        </span>
+                        <span class="work__state mono-label">Live</span>
+                        <svg class="work__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </li>
+                <li class="work reveal">
+                    <a class="work__link" href="./" aria-current="page">
+                        <span class="work__num mono-label">02</span>
+                        <span class="work__body">
+                            <span class="work__title">Portfolio Redesign</span>
+                            <span class="work__desc">A typographic rework of this portfolio — paper, ink, and hairline rules, built without external dependencies.</span>
+                            <span class="work__tags mono-label">HTML · CSS · Vanilla JS · A11y</span>
+                        </span>
+                        <span class="work__state mono-label">This page</span>
+                        <svg class="work__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </li>
+                <li class="work work--pending reveal">
+                    <div class="work__link">
+                        <span class="work__num mono-label">03</span>
+                        <span class="work__body">
+                            <span class="work__title">Next project</span>
+                            <span class="work__desc">Still taking shape. Check back when there's something worth showing.</span>
+                        </span>
+                        <span class="work__state mono-label">In progress</span>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="section about" id="about" aria-labelledby="aboutTitle">
+            <div class="section__head reveal">
+                <p class="kicker"><span class="kicker__num">02</span> About &amp; approach</p>
+                <h2 id="aboutTitle">Learn, make, refine</h2>
+            </div>
+
+            <div class="about__grid">
+                <div class="prose reveal">
+                    <p>I'm a student with a keen interest in web development and problem-solving. I love learning new technologies and building things that make a difference.</p>
+                    <p>Currently I'm focusing on JavaScript, React, and backend development, and constantly looking for opportunities to grow and contribute. I'd rather ship one small, well-made tool than start five unfinished ones.</p>
+                </div>
+                <div class="toolkit reveal">
+                    <h3 class="mono-label">Toolkit</h3>
+                    <ul class="toolkit__list">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>Python</li>
+                        <li>C++</li>
+                        <li>Data Structures</li>
+                        <li>Git &amp; GitHub</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+            </div>
+
+            <details class="notes" id="notes">
+                <summary>
+                    <span class="mono-label">Marginalia</span>
+                    <span>Design notes for this edition</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="notes__body">
+                    <p>Set as a printed index rather than a dashboard: one neutral paper-and-ink ramp, a single terracotta accent, serif headlines with monospace marginalia, and hairline rules in place of cards or shadows.</p>
+                    <p>No external fonts, libraries, or tracking. Motion is limited to a reading progress rule and short scroll reveals, all disabled when reduced motion is preferred. Both paper and ink themes use the same contrast-tested roles.</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="section contact" id="contact" aria-labelledby="contactTitle">
+            <div class="section__head reveal">
+                <p class="kicker"><span class="kicker__num">03</span> Correspondence</p>
+                <h2 id="contactTitle">Get in touch</h2>
+            </div>
+
+            <div class="contact__grid">
+                <div class="contact__intro reveal">
+                    <p>I'm always open to new opportunities and collaborations. Feel free to reach out with a project, a question, or just to say hello.</p>
+                    <div class="socials">
+                        <span class="mono-label">Elsewhere</span>
+                        <ul>
+                            <li><a href="https://www.linkedin.com/in/pukar-poudel-702850254/" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://github.com/Noqxen" target="_blank" rel="noopener noreferrer">GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://twitter.com/Noqxen" target="_blank" rel="noopener noreferrer">Twitter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <form class="letter" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="18cef367-f09a-4901-8380-30d7c4785954">
+                    <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="field">
+                        <label for="letterName" class="mono-label">Your name</label>
+                        <input id="letterName" name="name" type="text" placeholder="What should I call you?" required maxlength="100" autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <label for="letterEmail" class="mono-label">Your email</label>
+                        <input id="letterEmail" name="email" type="email" placeholder="you@example.com" required maxlength="254" autocomplete="email">
+                    </div>
+                    <div class="field">
+                        <label for="letterMessage" class="mono-label">Your message</label>
+                        <textarea id="letterMessage" name="message" rows="5" placeholder="Write a few lines..." required maxlength="2000"></textarea>
+                    </div>
+                    <p class="letter__hint mono-label" id="letterHint" aria-live="polite">Complete all fields to enable sending</p>
+                    <button type="submit" class="action action--primary" disabled>Send message <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="colophon">
+        <div class="shell colophon__inner">
+            <p>&copy; 2026 Pukar Poudel</p>
+            <p class="mono-label">Set in system serif &amp; mono · No external assets</p>
+            <a href="../../index.html">Back to main site</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

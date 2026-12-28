@@ -6,7 +6,7 @@
     'use strict';
 
     const SELECTOR = '.btn:not(:disabled), .btn-primary:not(:disabled), .btn-icon:not(:disabled), .btn-install:not(:disabled)';
-    const EXCLUDE = '.project-link.disabled, .day-grid button, .day-grid a, .events-list button, [hidden], [aria-disabled="true"]';
+    const EXCLUDE = '.project-link.disabled, .day-grid button, .day-grid a, .events-list button, .cookie-actions, [hidden], [aria-disabled="true"]';
     const NO_LABEL_WRAP = '.hamburger, .switch-btn';
     const LABEL_CLASS = 'magnetic-label';
 
