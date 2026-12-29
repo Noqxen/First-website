@@ -1,5 +1,5 @@
 // Service worker for the portfolio and Bikram Sambat calendar PWA.
-const CACHE = 'first-website-pwa-v7';
+const CACHE = 'first-website-pwa-v8';
 
 const PRECACHE = [
   './', './index.html', './style.css', './script.js', './magnetic.js',
