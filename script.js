@@ -44,8 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
+    let typewriterStopped = false;
 
     function typeWriter() {
+        if (document.body.classList.contains('owner-mode')) {
+            typewriterStopped = true;
+            return;
+        }
         const currentRole = roles[roleIndex];
         if (isDeleting) {
             typewriterTextElement.textContent = currentRole.substring(0, charIndex - 1);
@@ -72,7 +77,17 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeWriter, typeSpeed);
     }
 
-    if (typewriterTextElement) {
+    window.restartTypewriter = () => {
+        if (typewriterStopped && typewriterTextElement) {
+            typewriterStopped = false;
+            roleIndex = 0;
+            charIndex = 0;
+            isDeleting = false;
+            setTimeout(typeWriter, 300);
+        }
+    };
+
+    if (typewriterTextElement && !document.body.classList.contains('owner-mode')) {
         setTimeout(typeWriter, 1000);
     }
 

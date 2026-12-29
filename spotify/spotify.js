@@ -7,10 +7,12 @@
 
     // Swap this for your own public playlist URI or open.spotify.com URL.
     const SPOTIFY_ENTITY = 'spotify:playlist:37i9dQZF1DXcBWIGoYBM5M';
+    const OWNER_TRACK_URI = 'spotify:track:2rXfg1yLOb8tKgSM7Xj5UH';
 
     // The Spotify Embed iframe has no native "next track" command, so the compact
     // Next button loads these public tracks one by one.
     const TRACK_QUEUE = [
+        { uri: OWNER_TRACK_URI, title: 'Kasari' },
         { uri: 'spotify:track:4cOdK2wGLETKBW3PvgPWqT', title: 'Never Gonna Give You Up' },
         { uri: 'spotify:track:0VjIjW4GlUZAMYd2vXMi3b', title: 'Blinding Lights' },
         { uri: 'spotify:track:3KkXRkHbMCARz0aVfEt68P', title: 'Sunflower' },
@@ -38,6 +40,7 @@
     const knownTitles = new Map(TRACK_QUEUE.map(t => [t.uri, t.title]));
     const titleCache = new Map();
 
+    let initialEntity = SPOTIFY_ENTITY;
     let iframe = null;
     let iframeReady = false;
     let pendingPlay = false;
@@ -199,19 +202,23 @@
         iframe.src = entityToEmbedUrl(uri);
         clearTimeout(readyFallbackTimer);
         readyFallbackTimer = setTimeout(() => {
-            if (!iframeReady) onIframeReady();
+            if (!iframeReady && iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage({ command: 'load_complete_ack' }, SPOTIFY_ORIGIN);
+                if (pendingPlay) {
+                    iframe.contentWindow.postMessage({ command: 'play_from_start' }, SPOTIFY_ORIGIN);
+                }
+            }
         }, 1500);
     }
 
-    function ensureEmbed() {
+    function ensureEmbed(entity, autoplay) {
         if (iframe) return;
         panelHint.textContent = 'Press play — the player tucks into the icon';
         iframe = document.createElement('iframe');
         iframe.title = 'Spotify player';
         iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
-        iframe.setAttribute('loading', 'lazy');
         embedHost.replaceChildren(iframe);
-        loadEntity(SPOTIFY_ENTITY, false);
+        loadEntity(entity || initialEntity, !!autoplay);
     }
 
     function nextTrack() {
@@ -226,6 +233,18 @@
         setPlaying(true);
         loadEntity(next.uri, true);
     }
+
+    // Owner name entered: load and start the owner's song.
+    window.addEventListener('owner-mode-change', (e) => {
+        if (!e.detail || !e.detail.active) return;
+        const autoplay = !!e.detail.animate;
+        initialEntity = OWNER_TRACK_URI;
+        if (!iframe) {
+            ensureEmbed(OWNER_TRACK_URI, autoplay);
+        } else if (playingURI !== OWNER_TRACK_URI || autoplay) {
+            loadEntity(OWNER_TRACK_URI, autoplay);
+        }
+    });
 
     icon.addEventListener('click', () => {
         if (widget.classList.contains('is-open')) closePanel();

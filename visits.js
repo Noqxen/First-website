@@ -50,6 +50,12 @@
         return Array.from(String(value || '')).slice(0, max).join('');
     }
 
+    function centerOf(el) {
+        if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
     // Query strings and #fragments can carry private data, so only origin + path are kept.
     function cleanReferrer() {
         try {
@@ -132,7 +138,50 @@
         return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    async function applySignature(name) {
+    // Hero copy swaps when the owner's name is entered; only static markup, never user text.
+    const ORIGINAL_H1 = 'Hi, I\'m <span class="highlight">Pukar Poudel</span>';
+    const OWNER_H1 = 'I am <span class="highlight">your pukar</span>';
+    const ORIGINAL_P = 'I am a <span id="typewriter-text"></span><span class="cursor"></span>';
+    const OWNER_P = 'I am yours';
+    let ownerActive = null;
+
+    function setOwnerCopy(active) {
+        const h1 = document.getElementById('heroTitle');
+        const p = document.getElementById('heroSubtitle');
+        if (h1) h1.innerHTML = active ? OWNER_H1 : ORIGINAL_H1;
+        if (p) p.innerHTML = active ? OWNER_P : ORIGINAL_P;
+        if (!active && window.restartTypewriter) window.restartTypewriter();
+    }
+
+    function applyOwnerMode(active, origin, animate) {
+        const changed = ownerActive !== active;
+        ownerActive = active;
+        document.body.classList.toggle('signature-visitor', active);
+        document.body.classList.toggle('owner-mode', active);
+
+        const applyChange = () => {
+            setOwnerCopy(active);
+            if (active) {
+                document.documentElement.setAttribute('data-theme', 'pink');
+                document.documentElement.style.colorScheme = 'light';
+            } else if (window.applyBaseTheme) {
+                window.applyBaseTheme();
+            }
+        };
+
+        if (animate && window.startHeartTransition) {
+            window.startHeartTransition(applyChange, origin);
+            if (active && window.burstHearts) window.burstHearts(origin.x, origin.y);
+        } else {
+            applyChange();
+        }
+
+        if (changed || animate) {
+            window.dispatchEvent(new CustomEvent('owner-mode-change', { detail: { active, animate: !!animate } }));
+        }
+    }
+
+    async function applySignature(name, origin, animate) {
         const normalized = String(name || '').toLowerCase().replace(/\s+/g, ' ').trim();
         let special = false;
         if (normalized) {
@@ -140,7 +189,7 @@
             const first = await sha256(normalized.split(' ')[0]);
             special = SIGNATURE_HASHES.has(full) || SIGNATURE_HASHES.has(first);
         }
-        document.body.classList.toggle('signature-visitor', special);
+        applyOwnerMode(special, origin, animate);
     }
 
     // The name shown in the hamburger menu is this visitor's own cookie only.
@@ -183,7 +232,7 @@
         if (name) setCookie(NAME, name, VISITOR_DAYS);
         else deleteCookie(NAME);
         updateMenuName();
-        applySignature(getCookie(NAME));
+        applySignature(getCookie(NAME), centerOf(editBtn), true);
         closeInlineEditor();
     }
 
@@ -215,7 +264,7 @@
         else deleteCookie(NAME);
         banner.hidden = true;
         updateMenuName();
-        applySignature(getCookie(NAME));
+        applySignature(getCookie(NAME), centerOf(cookieAccept), true);
         logVisit();
     }
 

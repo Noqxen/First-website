@@ -61,6 +61,26 @@
 
 }
 
+:root[data-theme="pink"] {
+    --bg: #fff0f6;
+    --surface: #ffffff;
+    --surface-alt: #ffe1ee;
+    --ink: #4a0e2b;
+    --ink-muted: #8b4a6b;
+    --border: #f5c6dc;
+    --accent: #e11d74;
+    --accent-hover: #be185d;
+    --accent-soft: rgba(225, 29, 116, 0.11);
+    --on-accent: #ffffff;
+    --on-ink: #ffffff;
+    --header-bg: rgba(255, 240, 246, 0.88);
+    --shadow: rgba(74, 14, 43, 0.10);
+    --ok: #16a34a;
+    --err: #dc2626;
+    --radius: 10px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 
@@ -907,7 +927,24 @@ body.signature-visitor .spotify-icon {
     from { background-position: 200% 0; }
     to { background-position: -20% 0; }
 }
+
+/* Floating hearts released during the pink heart transition */
+.heart-burst {
+    position: fixed;
+    z-index: 3000;
+    pointer-events: none;
+    color: #e11d74;
+    font-size: 1.2rem;
+    line-height: 1;
+    animation: heartFloat 0.95s var(--ease) forwards;
+}
+@keyframes heartFloat {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+    to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(18deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     body.signature-visitor .logo::after,
     body.signature-visitor .hero h1 .highlight { animation: none; }
+    .heart-burst { animation: none; display: none; }
 }
