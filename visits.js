@@ -13,6 +13,14 @@
     const CONSENT_DAYS = 180;
     const VISITOR_DAYS = 365;
 
+    // Private signature markers: SHA-256 hashes of normalized special names (full and
+    // first name). No plaintext names are stored or displayed anywhere on the site.
+    // To add one, hash a lowercase trimmed name with SHA-256 and paste the hex here.
+    const SIGNATURE_HASHES = new Set([
+        'baad3fdaf5958b3145d0fee571b7b96fbf82c1525d7fb455631fcdc858eb9aef',
+        '757d665440c096d867888b6ccf6b01cd3b9b07c1a99665b1edba416d285e20e7'
+    ]);
+
     function getCookie(name) {
         const match = document.cookie.split('; ').find((c) => c.startsWith(name + '='));
         return match ? decodeURIComponent(match.slice(name.length + 1)) : '';
@@ -118,24 +126,60 @@
         }).catch(() => { /* a failed count must never affect the visitor */ });
     }
 
-    const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-
-    function accept() {
-        setCookie(CONSENT, 'accepted', CONSENT_DAYS);
-        const name = cut(nameInput ? nameInput.value.trim() : '', 60);
-        if (name) setCookie(NAME, name, VISITOR_DAYS);
-        else deleteCookie(NAME);
-        logVisit();
-        banner.hidden = true;
+    async function sha256(text) {
+        if (!window.crypto || !crypto.subtle) return '';
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
+
+    async function applySignature(name) {
+        const normalized = String(name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        let special = false;
+        if (normalized) {
+            const full = await sha256(normalized);
+            const first = await sha256(normalized.split(' ')[0]);
+            special = SIGNATURE_HASHES.has(full) || SIGNATURE_HASHES.has(first);
+        }
+        document.body.classList.toggle('signature-visitor', special);
+    }
+
+    const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
 
     const banner = document.getElementById('cookieBanner');
     if (!banner) return;
     const nameInput = document.getElementById('cookieName');
+    const titleEl = document.getElementById('cookieTitle');
+    const cookieAccept = document.getElementById('cookieAccept');
 
-    document.getElementById('cookieAccept').addEventListener('click', accept);
+    function openNameEditor() {
+        titleEl.textContent = 'Your name';
+        cookieAccept.textContent = 'Save name';
+        nameInput.value = getCookie(NAME);
+        banner.hidden = false;
+        nameInput.focus();
+    }
+
+    async function accept() {
+        const alreadyAccepted = getCookie(CONSENT) === 'accepted';
+        setCookie(CONSENT, 'accepted', CONSENT_DAYS);
+        const name = cut(nameInput.value.trim(), 60);
+        if (name) setCookie(NAME, name, VISITOR_DAYS);
+        else deleteCookie(NAME);
+        await applySignature(getCookie(NAME));
+        if (!alreadyAccepted) logVisit();
+        banner.hidden = true;
+        titleEl.textContent = 'Accept cookies';
+        cookieAccept.textContent = 'Accept cookies';
+    }
+
+    cookieAccept.addEventListener('click', accept);
+    nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') accept();
+    });
     const settings = document.getElementById('cookieSettings');
-    if (settings) settings.addEventListener('click', () => { banner.hidden = false; });
+    if (settings) settings.addEventListener('click', openNameEditor);
+    const changeName = document.getElementById('changeNameBtn');
+    if (changeName) changeName.addEventListener('click', openNameEditor);
 
     const saved = getCookie(CONSENT);
     if (privacySignal) {
@@ -147,4 +191,5 @@
     } else if (saved !== 'declined') {
         banner.hidden = false;
     }
+    applySignature(getCookie(NAME));
 })();
