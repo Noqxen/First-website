@@ -166,8 +166,7 @@ nav ul {
 nav ul.nav-active { transform: translateX(0); }
 nav ul li { margin: 8px 0; }
 nav ul li { width: 100%; text-align: center; }
-nav ul li a,
-nav ul li .nav-name-btn {
+nav ul li a {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -202,33 +201,81 @@ nav ul li a:hover {
 }
 nav ul li a:hover::after { transform: scaleX(1); }
 
-nav ul li .nav-name-btn {
+nav ul li.name-item {
     width: calc(100% - 28px);
     margin: 8px 14px 2px;
-    justify-content: flex-start;
-    gap: 10px;
-    padding: 10px 13px;
+}
+.name-display,
+.name-edit {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 11px;
     border: 1px solid var(--border);
+    border-radius: 9px;
     background: var(--accent-soft);
     color: var(--accent);
     font-size: 0.9rem;
     font-weight: 600;
+    transition: border-color 0.2s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
 }
-nav ul li .nav-name-btn svg { flex: 0 0 15px; transition: transform 0.25s var(--ease); }
-nav ul li .nav-name-btn:hover {
-    background: var(--accent);
+.name-display:hover {
     border-color: var(--accent);
-    color: var(--on-accent);
     transform: translateX(-4px);
     box-shadow: 0 8px 20px var(--accent-soft);
 }
-nav ul li .nav-name-btn:hover svg { transform: rotate(-12deg) scale(1.1); }
-.nav-name-tag {
-    margin-left: auto;
-    font-size: 0.64rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.8;
+.name-user-icon { flex: 0 0 15px; }
+.name-value {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.name-value.is-empty { opacity: 0.75; font-weight: 500; }
+.name-pencil,
+.name-save {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+.name-pencil:hover,
+.name-save:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: rotate(-10deg) scale(1.08);
+}
+.name-pencil:focus-visible,
+.name-save:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.name-edit {
+    padding: 6px 8px;
+    background: var(--surface);
+    border-color: var(--accent);
+}
+.name-display[hidden],
+.name-edit[hidden] { display: none; }
+.name-edit-input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 6px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    outline: none;
 }
 nav ul.nav-active li {
     animation: navItemIn 0.38s var(--ease) backwards;
@@ -243,8 +290,7 @@ nav ul.nav-active li:nth-child(6) { animation-delay: 0.24s; }
     from { opacity: 0; transform: translateX(18px); }
     to { opacity: 1; transform: translateX(0); }
 }
-nav ul li a:focus-visible,
-nav ul li .nav-name-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+nav ul li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Corner-aligned header actions + single theme toggle */
 .nav-actions {

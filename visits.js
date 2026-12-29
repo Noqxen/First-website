@@ -143,43 +143,88 @@
         document.body.classList.toggle('signature-visitor', special);
     }
 
-    const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+    // The name shown in the hamburger menu is this visitor's own cookie only.
+    // No list of saved names is ever displayed or fetched.
+    const nameDisplay = document.getElementById('nameDisplay');
+    const nameEditForm = document.getElementById('nameEditForm');
+    const menuNameValue = document.getElementById('menuNameValue');
+    const menuNameInput = document.getElementById('menuNameInput');
 
-    const banner = document.getElementById('cookieBanner');
-    if (!banner) return;
-    const nameInput = document.getElementById('cookieName');
-    const titleEl = document.getElementById('cookieTitle');
-    const cookieAccept = document.getElementById('cookieAccept');
-
-    function openNameEditor() {
-        titleEl.textContent = 'Your name';
-        cookieAccept.textContent = 'Save name';
-        nameInput.value = getCookie(NAME);
-        banner.hidden = false;
-        nameInput.focus();
+    function updateMenuName() {
+        if (!menuNameValue) return;
+        const name = getCookie(NAME);
+        menuNameValue.textContent = name || 'Your name';
+        menuNameValue.classList.toggle('is-empty', !name);
     }
 
-    async function accept() {
-        const alreadyAccepted = getCookie(CONSENT) === 'accepted';
+    function openInlineEditor() {
+        if (!nameDisplay || !nameEditForm) return;
+        const nav = document.querySelector('.nav-links');
+        const burger = document.querySelector('.hamburger');
+        if (nav && burger && !nav.classList.contains('nav-active')) {
+            nav.classList.add('nav-active');
+            burger.classList.add('active');
+        }
+        menuNameInput.value = getCookie(NAME);
+        nameDisplay.hidden = true;
+        nameEditForm.hidden = false;
+        menuNameInput.focus();
+        menuNameInput.select();
+    }
+
+    function closeInlineEditor() {
+        if (!nameDisplay || !nameEditForm) return;
+        nameEditForm.hidden = true;
+        nameDisplay.hidden = false;
+    }
+
+    function saveInlineName() {
+        const name = cut(menuNameInput.value.trim(), 60);
+        if (name) setCookie(NAME, name, VISITOR_DAYS);
+        else deleteCookie(NAME);
+        updateMenuName();
+        applySignature(getCookie(NAME));
+        closeInlineEditor();
+    }
+
+    const editBtn = document.getElementById('editNameBtn');
+    if (editBtn) editBtn.addEventListener('click', openInlineEditor);
+    if (nameEditForm) nameEditForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveInlineName();
+    });
+    if (menuNameInput) menuNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeInlineEditor();
+    });
+    const settings = document.getElementById('cookieSettings');
+    if (settings) settings.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openInlineEditor();
+    });
+
+    // First-visit consent dialog: only shown until Accept cookies is pressed once.
+    const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+    const banner = document.getElementById('cookieBanner');
+    const nameInput = document.getElementById('cookieName');
+    const cookieAccept = document.getElementById('cookieAccept');
+
+    function accept() {
         setCookie(CONSENT, 'accepted', CONSENT_DAYS);
         const name = cut(nameInput.value.trim(), 60);
         if (name) setCookie(NAME, name, VISITOR_DAYS);
         else deleteCookie(NAME);
-        await applySignature(getCookie(NAME));
-        if (!alreadyAccepted) logVisit();
         banner.hidden = true;
-        titleEl.textContent = 'Accept cookies';
-        cookieAccept.textContent = 'Accept cookies';
+        updateMenuName();
+        applySignature(getCookie(NAME));
+        logVisit();
     }
 
-    cookieAccept.addEventListener('click', accept);
-    nameInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') accept();
-    });
-    const settings = document.getElementById('cookieSettings');
-    if (settings) settings.addEventListener('click', openNameEditor);
-    const changeName = document.getElementById('changeNameBtn');
-    if (changeName) changeName.addEventListener('click', openNameEditor);
+    if (banner && cookieAccept && nameInput) {
+        cookieAccept.addEventListener('click', accept);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') accept();
+        });
+    }
 
     const saved = getCookie(CONSENT);
     if (privacySignal) {
@@ -188,8 +233,9 @@
         deleteCookie(NAME);
     } else if (saved === 'accepted') {
         logVisit();
-    } else if (saved !== 'declined') {
+    } else if (saved !== 'declined' && banner) {
         banner.hidden = false;
     }
+    updateMenuName();
     applySignature(getCookie(NAME));
 })();
