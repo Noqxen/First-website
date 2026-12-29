@@ -1,8 +1,9 @@
 // Cookie banner and visit counter.
-// Nothing is saved or sent until the visitor presses Accept. Declining (or a browser privacy
-// signal) means no tracking cookie and no data. The IP address is added by the database from
-// the request headers, never by this script. Rows go to the portfolio_visits table in
-// Supabase, which the public key can only add to, never read (see supabase/visits.sql).
+// Nothing is saved or sent until the visitor presses Accept cookies. A browser privacy
+// signal (Do Not Track / Global Privacy Control) also prevents tracking. The IP address
+// is added by the database from the request headers, never by this script. Rows go to
+// the portfolio_visits table in Supabase, which the public key can only add to, never read
+// (see supabase/visits.sql).
 (() => {
     const API = 'https://rejarsuilmgalwtjnuto.supabase.co/rest/v1/portfolio_visits';
     const KEY = 'sb_publishable_8fjhTPrYAAqy8DcGmXwDuA_g7zQCK0Q';
@@ -37,7 +38,8 @@
     }
 
     function cut(value, max) {
-        return String(value || '').slice(0, max);
+        // Slice by Unicode code points so accents, symbols and emoji stay intact.
+        return Array.from(String(value || '')).slice(0, max).join('');
     }
 
     // Query strings and #fragments can carry private data, so only origin + path are kept.
@@ -118,16 +120,12 @@
 
     const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
 
-    function choose(choice) {
-        setCookie(CONSENT, choice, CONSENT_DAYS);
-        if (choice === 'accepted') {
-            const typed = nameInput ? nameInput.value.trim().slice(0, 60) : '';
-            if (typed) setCookie(NAME, typed, VISITOR_DAYS);
-            logVisit();
-        } else {
-            deleteCookie(VISITOR);
-            deleteCookie(NAME);
-        }
+    function accept() {
+        setCookie(CONSENT, 'accepted', CONSENT_DAYS);
+        const name = cut(nameInput ? nameInput.value.trim() : '', 60);
+        if (name) setCookie(NAME, name, VISITOR_DAYS);
+        else deleteCookie(NAME);
+        logVisit();
         banner.hidden = true;
     }
 
@@ -135,8 +133,7 @@
     if (!banner) return;
     const nameInput = document.getElementById('cookieName');
 
-    document.getElementById('cookieAccept').addEventListener('click', () => choose('accepted'));
-    document.getElementById('cookieDecline').addEventListener('click', () => choose('declined'));
+    document.getElementById('cookieAccept').addEventListener('click', accept);
     const settings = document.getElementById('cookieSettings');
     if (settings) settings.addEventListener('click', () => { banner.hidden = false; });
 

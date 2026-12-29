@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0a3b3f">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
     <link rel="stylesheet" href="spotify/spotify.css?v=4">
 </head>
 <body>
@@ -137,14 +137,12 @@
         <p class="footer-links"><a href="privacy.html">Privacy</a> &middot; <button type="button" class="link-button" id="cookieSettings">Cookie settings</button></p>
     </footer>
 
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-labelledby="cookieTitle" hidden>
-        <h2 id="cookieTitle">Cookies</h2>
-        <p>I'd like to count visits to this site. If you accept, a random ID is saved in a cookie and I record which page you opened, your IP address, browser, device type (phone or computer), screen size and language. You can also add your name if you want me to know who visited; it is optional. <a href="privacy.html">Details</a></p>
-        <label class="cookie-name" for="cookieName">Your name (optional, only saved if you accept)</label>
-        <input type="text" id="cookieName" class="cookie-name-input" maxlength="60" autocomplete="name" placeholder="e.g. Ram Sharma">
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="true" aria-labelledby="cookieTitle" hidden>
+        <h2 id="cookieTitle">Accept cookies</h2>
+        <label class="cookie-name" for="cookieName">Your name</label>
+        <input type="text" id="cookieName" class="cookie-name-input" maxlength="60" autocomplete="name" placeholder="Your name" spellcheck="false">
         <div class="cookie-actions">
-            <button type="button" class="btn" id="cookieAccept">Accept</button>
-            <button type="button" class="btn btn-ghost" id="cookieDecline">Decline</button>
+            <button type="button" class="btn" id="cookieAccept">Accept cookies</button>
         </div>
     </div>
 
