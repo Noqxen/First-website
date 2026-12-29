@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rejarsuilmgalwtjnuto.supabase.co; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rejarsuilmgalwtjnuto.supabase.co https://open.spotify.com; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src https://open.spotify.com; manifest-src 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
@@ -14,7 +14,8 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0a3b3f">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="spotify.css?v=3">
 </head>
 <body>
     <div class="scroll-progress"></div>
@@ -97,19 +98,10 @@
                         </a>
                     </div>
                 </div>
-                <div class="project-card has-actions">
-                    <h3>Portfolio Redesign</h3>
-                    <p>A quiet, typographic take on this portfolio — paper, ink, and hairline rules with no external assets.</p>
-                    <div class="project-actions">
-                        <a href="projects/redesign/" class="project-link">
-                            <span>Open Redesign</span>
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-                        </a>
-                        <a href="projects/redesign/#notes" class="install-chip" aria-label="Read design notes for the portfolio redesign" title="Read the design notes">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 12h8M8 16h6M16 4v4h3"/></svg>
-                            <span>Design notes</span>
-                        </a>
-                    </div>
+                <div class="project-card">
+                    <h3>Project Two</h3>
+                    <p>Project still loading...</p>
+                    <span class="project-link disabled" aria-disabled="true">Coming soon</span>
                 </div>
                 <div class="project-card">
                     <h3>Project Three</h3>
@@ -156,8 +148,44 @@
         </div>
     </div>
 
+    <!-- Floating Spotify player -->
+    <div class="spotify-widget" id="spotifyWidget">
+        <div class="spotify-now" id="spotifyNow" aria-live="polite" aria-atomic="true">
+            <span class="spotify-now-dot" aria-hidden="true"></span>
+            <span class="spotify-now-title" id="spotifyTrackName">Now playing</span>
+        </div>
+
+        <div class="spotify-panel" id="spotifyPanel" role="region" aria-label="Spotify player" aria-hidden="true" inert>
+            <div class="spotify-panel-head">
+                <div class="spotify-panel-brand">
+                    <svg class="spotify-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                    <span><strong>Spotify</strong><small id="spotifyPanelHint">Press play — the player tucks into the icon</small></span>
+                </div>
+                <button type="button" class="spotify-close" id="spotifyClose" aria-label="Close Spotify player">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <div class="spotify-embed" id="spotifyEmbed"></div>
+        </div>
+
+        <button type="button" class="spotify-icon" id="spotifyIcon" aria-label="Open Spotify player" aria-expanded="false" aria-controls="spotifyPanel" title="Listen on Spotify">
+            <svg class="spotify-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        </button>
+
+        <div class="spotify-controls" id="spotifyControls" aria-hidden="true">
+            <button type="button" class="spotify-ctrl spotify-play-pause" id="spotifyPlayPause" aria-label="Play" title="Play / Pause">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="6" y="5" width="4" height="14" rx="1"/><rect fill="currentColor" x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="spotify-ctrl" id="spotifyNext" aria-label="Next song" title="Next song">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5v14l9-7-9-7zm10 0h3v14h-3z"/></svg>
+            </button>
+        </div>
+    </div>
+
     <script src="magnetic.js"></script>
     <script src="visits.js"></script>
     <script src="script.js"></script>
+    <script src="spotify.js?v=3"></script>
 </body>
 </html>
