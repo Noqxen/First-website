@@ -1,8 +1,9 @@
 // Cookie banner and visit counter.
-// Nothing is saved or sent until the visitor presses Accept. Declining (or a browser privacy
-// signal) means no tracking cookie and no data. The IP address is added by the database from
-// the request headers, never by this script. Rows go to the portfolio_visits table in
-// Supabase, which the public key can only add to, never read (see supabase/visits.sql).
+// Nothing is saved or sent until the visitor presses Accept cookies. A browser privacy
+// signal (Do Not Track / Global Privacy Control) also prevents tracking. The IP address
+// is added by the database from the request headers, never by this script. Rows go to
+// the portfolio_visits table in Supabase, which the public key can only add to, never read
+// (see supabase/visits.sql).
 (() => {
     const API = 'https://rejarsuilmgalwtjnuto.supabase.co/rest/v1/portfolio_visits';
     const KEY = 'sb_publishable_8fjhTPrYAAqy8DcGmXwDuA_g7zQCK0Q';
@@ -11,6 +12,14 @@
     const NAME = 'visitor_name';
     const CONSENT_DAYS = 180;
     const VISITOR_DAYS = 365;
+
+    // Private signature markers: SHA-256 hashes of normalized special names (full and
+    // first name). No plaintext names are stored or displayed anywhere on the site.
+    // To add one, hash a lowercase trimmed name with SHA-256 and paste the hex here.
+    const SIGNATURE_HASHES = new Set([
+        'baad3fdaf5958b3145d0fee571b7b96fbf82c1525d7fb455631fcdc858eb9aef',
+        '757d665440c096d867888b6ccf6b01cd3b9b07c1a99665b1edba416d285e20e7'
+    ]);
 
     function getCookie(name) {
         const match = document.cookie.split('; ').find((c) => c.startsWith(name + '='));
@@ -37,7 +46,14 @@
     }
 
     function cut(value, max) {
-        return String(value || '').slice(0, max);
+        // Slice by Unicode code points so accents, symbols and emoji stay intact.
+        return Array.from(String(value || '')).slice(0, max).join('');
+    }
+
+    function centerOf(el) {
+        if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     }
 
     // Query strings and #fragments can carry private data, so only origin + path are kept.
@@ -116,29 +132,148 @@
         }).catch(() => { /* a failed count must never affect the visitor */ });
     }
 
-    const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-
-    function choose(choice) {
-        setCookie(CONSENT, choice, CONSENT_DAYS);
-        if (choice === 'accepted') {
-            const typed = nameInput ? nameInput.value.trim().slice(0, 60) : '';
-            if (typed) setCookie(NAME, typed, VISITOR_DAYS);
-            logVisit();
-        } else {
-            deleteCookie(VISITOR);
-            deleteCookie(NAME);
-        }
-        banner.hidden = true;
+    async function sha256(text) {
+        if (!window.crypto || !crypto.subtle) return '';
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    const banner = document.getElementById('cookieBanner');
-    if (!banner) return;
-    const nameInput = document.getElementById('cookieName');
+    // Hero copy swaps when the owner's name is entered; only static markup, never user text.
+    const ORIGINAL_H1 = 'Hi, I\'m <span class="highlight">Pukar Poudel</span>';
+    const OWNER_H1 = 'I am <span class="highlight">your pukar</span>';
+    const ORIGINAL_P = 'I am a <span id="typewriter-text"></span><span class="cursor"></span>';
+    const OWNER_P = 'I am yours';
+    let ownerActive = null;
 
-    document.getElementById('cookieAccept').addEventListener('click', () => choose('accepted'));
-    document.getElementById('cookieDecline').addEventListener('click', () => choose('declined'));
+    function setOwnerCopy(active) {
+        const h1 = document.getElementById('heroTitle');
+        const p = document.getElementById('heroSubtitle');
+        if (h1) h1.innerHTML = active ? OWNER_H1 : ORIGINAL_H1;
+        if (p) p.innerHTML = active ? OWNER_P : ORIGINAL_P;
+        if (!active && window.restartTypewriter) window.restartTypewriter();
+    }
+
+    function applyOwnerMode(active, origin, animate) {
+        const changed = ownerActive !== active;
+        ownerActive = active;
+        document.body.classList.toggle('signature-visitor', active);
+        document.body.classList.toggle('owner-mode', active);
+
+        const applyChange = () => {
+            setOwnerCopy(active);
+            if (active) {
+                document.documentElement.setAttribute('data-theme', 'pink');
+                document.documentElement.style.colorScheme = 'light';
+            } else if (window.applyBaseTheme) {
+                window.applyBaseTheme();
+            }
+        };
+
+        if (animate && window.startHeartTransition) {
+            window.startHeartTransition(applyChange, origin);
+            if (active && window.burstHearts) window.burstHearts(origin.x, origin.y);
+        } else {
+            applyChange();
+        }
+
+        if (changed || animate) {
+            window.dispatchEvent(new CustomEvent('owner-mode-change', { detail: { active, animate: !!animate } }));
+        }
+    }
+
+    async function applySignature(name, origin, animate) {
+        const normalized = String(name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        let special = false;
+        if (normalized) {
+            const full = await sha256(normalized);
+            const first = await sha256(normalized.split(' ')[0]);
+            special = SIGNATURE_HASHES.has(full) || SIGNATURE_HASHES.has(first);
+        }
+        applyOwnerMode(special, origin, animate);
+    }
+
+    // The name shown in the hamburger menu is this visitor's own cookie only.
+    // No list of saved names is ever displayed or fetched.
+    const nameDisplay = document.getElementById('nameDisplay');
+    const nameEditForm = document.getElementById('nameEditForm');
+    const menuNameValue = document.getElementById('menuNameValue');
+    const menuNameInput = document.getElementById('menuNameInput');
+
+    function updateMenuName() {
+        if (!menuNameValue) return;
+        const name = getCookie(NAME);
+        menuNameValue.textContent = name || 'Your name';
+        menuNameValue.classList.toggle('is-empty', !name);
+    }
+
+    function openInlineEditor() {
+        if (!nameDisplay || !nameEditForm) return;
+        const nav = document.querySelector('.nav-links');
+        const burger = document.querySelector('.hamburger');
+        if (nav && burger && !nav.classList.contains('nav-active')) {
+            nav.classList.add('nav-active');
+            burger.classList.add('active');
+        }
+        menuNameInput.value = getCookie(NAME);
+        nameDisplay.hidden = true;
+        nameEditForm.hidden = false;
+        menuNameInput.focus();
+        menuNameInput.select();
+    }
+
+    function closeInlineEditor() {
+        if (!nameDisplay || !nameEditForm) return;
+        nameEditForm.hidden = true;
+        nameDisplay.hidden = false;
+    }
+
+    function saveInlineName() {
+        const name = cut(menuNameInput.value.trim(), 60);
+        if (name) setCookie(NAME, name, VISITOR_DAYS);
+        else deleteCookie(NAME);
+        updateMenuName();
+        applySignature(getCookie(NAME), centerOf(editBtn), true);
+        closeInlineEditor();
+    }
+
+    const editBtn = document.getElementById('editNameBtn');
+    if (editBtn) editBtn.addEventListener('click', openInlineEditor);
+    if (nameEditForm) nameEditForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveInlineName();
+    });
+    if (menuNameInput) menuNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeInlineEditor();
+    });
     const settings = document.getElementById('cookieSettings');
-    if (settings) settings.addEventListener('click', () => { banner.hidden = false; });
+    if (settings) settings.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openInlineEditor();
+    });
+
+    // First-visit consent dialog: only shown until Accept cookies is pressed once.
+    const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+    const banner = document.getElementById('cookieBanner');
+    const nameInput = document.getElementById('cookieName');
+    const cookieAccept = document.getElementById('cookieAccept');
+
+    function accept() {
+        setCookie(CONSENT, 'accepted', CONSENT_DAYS);
+        const name = cut(nameInput.value.trim(), 60);
+        if (name) setCookie(NAME, name, VISITOR_DAYS);
+        else deleteCookie(NAME);
+        banner.hidden = true;
+        updateMenuName();
+        applySignature(getCookie(NAME), centerOf(cookieAccept), true);
+        logVisit();
+    }
+
+    if (banner && cookieAccept && nameInput) {
+        cookieAccept.addEventListener('click', accept);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') accept();
+        });
+    }
 
     const saved = getCookie(CONSENT);
     if (privacySignal) {
@@ -147,7 +282,9 @@
         deleteCookie(NAME);
     } else if (saved === 'accepted') {
         logVisit();
-    } else if (saved !== 'declined') {
+    } else if (saved !== 'declined' && banner) {
         banner.hidden = false;
     }
+    updateMenuName();
+    applySignature(getCookie(NAME));
 })();

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rejarsuilmgalwtjnuto.supabase.co; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rejarsuilmgalwtjnuto.supabase.co https://open.spotify.com; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src https://open.spotify.com; manifest-src 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <script src="theme.js?v=5"></script>
+    <script src="theme.js?v=6"></script>
     <title>Pukar Poudel - Developer Portfolio</title>
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
@@ -15,6 +15,8 @@
     <meta name="theme-color" content="#0a3b3f">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="spotify/spotify.css?v=4">
 </head>
 <body>
     <div class="scroll-progress"></div>
@@ -38,6 +40,21 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li class="name-item">
+                    <div class="name-display" id="nameDisplay">
+                        <svg class="name-user-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                        <span class="name-value" id="menuNameValue">Your name</span>
+                        <button type="button" class="name-pencil" id="editNameBtn" aria-label="Edit your name" title="Edit your name">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </button>
+                    </div>
+                    <form class="name-edit" id="nameEditForm" hidden>
+                        <input type="text" id="menuNameInput" class="name-edit-input" maxlength="60" autocomplete="name" placeholder="Your name" aria-label="Edit your name">
+                        <button type="submit" class="name-save" aria-label="Save name" title="Save name">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                        </button>
+                    </form>
+                </li>
             </ul>
         </nav>
     </header>
@@ -45,8 +62,8 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <span class="eyebrow">Developer · Portfolio</span>
-            <h1>Hi, I'm <span class="highlight">Pukar Poudel</span></h1>
-            <p>I am a <span id="typewriter-text"></span><span class="cursor"></span></p>
+            <h1 id="heroTitle">Hi, I'm <span class="highlight">Pukar Poudel</span></h1>
+            <p id="heroSubtitle">I am a <span id="typewriter-text"></span><span class="cursor"></span></p>
             <a href="#projects" class="btn">View My Work</a>
         </div>
     </section>
@@ -121,7 +138,7 @@
   <input type="text" name="name" placeholder="Your Name" required maxlength="100" autocomplete="name">
   <input type="email" name="email" placeholder="Your Email" required maxlength="254" autocomplete="email">
   <textarea name="message" placeholder="Your Message" rows="5" required maxlength="2000"></textarea>
-  <button type="submit" class="btn">Send Message</button>
+  <button type="submit" class="btn" disabled>Send Message</button>
 </form>
             <div class="social-links">
                 <a href="https://www.linkedin.com/in/pukar-poudel-702850254/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -136,19 +153,56 @@
         <p class="footer-links"><a href="privacy.html">Privacy</a> &middot; <button type="button" class="link-button" id="cookieSettings">Cookie settings</button></p>
     </footer>
 
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-labelledby="cookieTitle" hidden>
-        <h2 id="cookieTitle">Cookies</h2>
-        <p>I'd like to count visits to this site. If you accept, a random ID is saved in a cookie and I record which page you opened, your IP address, browser, device type (phone or computer), screen size and language. You can also add your name if you want me to know who visited; it is optional. <a href="privacy.html">Details</a></p>
-        <label class="cookie-name" for="cookieName">Your name (optional, only saved if you accept)</label>
-        <input type="text" id="cookieName" class="cookie-name-input" maxlength="60" autocomplete="name" placeholder="e.g. Ram Sharma">
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="true" aria-labelledby="cookieTitle" hidden>
+        <div class="cookie-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </div>
+        <h2 id="cookieTitle">Accept cookies</h2>
+        <label class="cookie-name" for="cookieName">Your name</label>
+        <input type="text" id="cookieName" class="cookie-name-input" maxlength="60" autocomplete="name" placeholder="Your name" spellcheck="false">
         <div class="cookie-actions">
-            <button type="button" class="btn" id="cookieAccept">Accept</button>
-            <button type="button" class="btn btn-ghost" id="cookieDecline">Decline</button>
+            <button type="button" class="btn" id="cookieAccept">Accept cookies</button>
+        </div>
+    </div>
+
+    <!-- Floating Spotify player -->
+    <div class="spotify-widget" id="spotifyWidget">
+        <div class="spotify-now" id="spotifyNow" aria-live="polite" aria-atomic="true">
+            <span class="spotify-now-dot" aria-hidden="true"></span>
+            <span class="spotify-now-title" id="spotifyTrackName">Now playing</span>
+        </div>
+
+        <div class="spotify-panel" id="spotifyPanel" role="region" aria-label="Spotify player" aria-hidden="true" inert>
+            <div class="spotify-panel-head">
+                <div class="spotify-panel-brand">
+                    <svg class="spotify-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                    <span><strong>Spotify</strong><small id="spotifyPanelHint">Press play — the player tucks into the icon</small></span>
+                </div>
+                <button type="button" class="spotify-close" id="spotifyClose" aria-label="Close Spotify player">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <div class="spotify-embed" id="spotifyEmbed"></div>
+        </div>
+
+        <button type="button" class="spotify-icon" id="spotifyIcon" aria-label="Open Spotify player" aria-expanded="false" aria-controls="spotifyPanel" title="Listen on Spotify">
+            <svg class="spotify-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        </button>
+
+        <div class="spotify-controls" id="spotifyControls" aria-hidden="true">
+            <button type="button" class="spotify-ctrl spotify-play-pause" id="spotifyPlayPause" aria-label="Play" title="Play / Pause">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="6" y="5" width="4" height="14" rx="1"/><rect fill="currentColor" x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="spotify-ctrl" id="spotifyNext" aria-label="Next song" title="Next song">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5v14l9-7-9-7zm10 0h3v14h-3z"/></svg>
+            </button>
         </div>
     </div>
 
     <script src="magnetic.js"></script>
-    <script src="visits.js"></script>
-    <script src="script.js"></script>
+    <script src="visits.js?v=5"></script>
+    <script src="script.js?v=2"></script>
+    <script src="spotify/spotify.js?v=6"></script>
 </body>
 </html>

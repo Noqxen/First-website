@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rejarsuilmgalwtjnuto.supabase.co; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rejarsuilmgalwtjnuto.supabase.co https://open.spotify.com; form-action 'self' https://api.web3forms.com https://web3forms.com; base-uri 'self'; object-src 'none'; frame-src https://open.spotify.com; manifest-src 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <script src="theme.js?v=5"></script>
+    <script src="theme.js?v=6"></script>
     <title>Privacy - Pukar Poudel</title>
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
@@ -14,6 +14,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0a3b3f">
     <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
     <main class="legal-page">
@@ -28,12 +29,12 @@
         <h2>What is not collected</h2>
         <p>No email or password, and nothing from the contact form. A name is saved only if you choose to enter one. Nothing is sold or shared with advertisers. The data is stored in a private database that only I can read.</p>
 
-        <h2>If you press Decline</h2>
-        <p>Only <code>cookie_consent</code> is saved and any name you typed is discarded. No ID cookie is set and no visit is recorded. A browser &ldquo;Do Not Track&rdquo; or Global Privacy Control signal is treated as Decline.</p>
+        <h2>Browser privacy signals</h2>
+        <p>A browser &ldquo;Do Not Track&rdquo; or Global Privacy Control signal is respected: no visitor ID or name cookie is set and no visit is recorded.</p>
 
         <h2>Change your mind</h2>
-        <p>Use &ldquo;Cookie settings&rdquo; at the bottom of the home page, or clear this site's cookies in your browser. To have your recorded visits deleted, send a message through the contact form on the home page and include your <code>visitor_id</code> cookie value.</p>
+        <p>Use &ldquo;Cookie settings&rdquo; at the bottom of the home page to enter or update your name, or clear this site's cookies in your browser. To have your recorded visits deleted, send a message through the contact form on the home page and include your <code>visitor_id</code> cookie value.</p>
     </main>
-    <script src="visits.js"></script>
+    <script src="visits.js?v=5"></script>
 </body>
 </html>
