@@ -50,12 +50,6 @@
         return Array.from(String(value || '')).slice(0, max).join('');
     }
 
-    function centerOf(el) {
-        if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-        const r = el.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    }
-
     // Query strings and #fragments can carry private data, so only origin + path are kept.
     function cleanReferrer() {
         try {
@@ -143,17 +137,29 @@
     const OWNER_H1 = 'I am <span class="highlight">your pukar</span>';
     const ORIGINAL_P = 'I am a <span id="typewriter-text"></span><span class="cursor"></span>';
     const OWNER_P = 'I am yours';
+    const ORIGINAL_CTA = 'View My Work';
+    const OWNER_CTA = 'A Little Note For You ♥';
     let ownerActive = null;
 
     function setOwnerCopy(active) {
+        const eyebrow = document.getElementById('heroEyebrow');
         const h1 = document.getElementById('heroTitle');
         const p = document.getElementById('heroSubtitle');
+        const cta = document.getElementById('heroCta');
+        if (eyebrow) eyebrow.textContent = active ? 'With love · Portfolio' : 'Developer · Portfolio';
         if (h1) h1.innerHTML = active ? OWNER_H1 : ORIGINAL_H1;
         if (p) p.innerHTML = active ? OWNER_P : ORIGINAL_P;
+        if (cta) {
+            const label = cta.querySelector('.magnetic-label');
+            const text = active ? OWNER_CTA : ORIGINAL_CTA;
+            if (label) label.textContent = text;
+            else cta.textContent = text;
+            cta.setAttribute('href', active ? '#about' : '#projects');
+        }
         if (!active && window.restartTypewriter) window.restartTypewriter();
     }
 
-    function applyOwnerMode(active, origin, animate) {
+    function applyOwnerMode(active, animate) {
         const changed = ownerActive !== active;
         ownerActive = active;
         document.body.classList.toggle('signature-visitor', active);
@@ -170,8 +176,9 @@
         };
 
         if (animate && window.startHeartTransition) {
-            window.startHeartTransition(applyChange, origin);
-            if (active && window.burstHearts) window.burstHearts(origin.x, origin.y);
+            // The heart pattern always blooms from the middle of the screen.
+            window.startHeartTransition(applyChange);
+            if (active && window.burstHearts) window.burstHearts();
         } else {
             applyChange();
         }
@@ -181,7 +188,7 @@
         }
     }
 
-    async function applySignature(name, origin, animate) {
+    async function applySignature(name, animate) {
         const normalized = String(name || '').toLowerCase().replace(/\s+/g, ' ').trim();
         let special = false;
         if (normalized) {
@@ -189,7 +196,7 @@
             const first = await sha256(normalized.split(' ')[0]);
             special = SIGNATURE_HASHES.has(full) || SIGNATURE_HASHES.has(first);
         }
-        applyOwnerMode(special, origin, animate);
+        applyOwnerMode(special, animate);
     }
 
     // The name shown in the hamburger menu is this visitor's own cookie only.
@@ -232,7 +239,7 @@
         if (name) setCookie(NAME, name, VISITOR_DAYS);
         else deleteCookie(NAME);
         updateMenuName();
-        applySignature(getCookie(NAME), centerOf(editBtn), true);
+        applySignature(getCookie(NAME), true);
         closeInlineEditor();
     }
 
@@ -264,7 +271,7 @@
         else deleteCookie(NAME);
         banner.hidden = true;
         updateMenuName();
-        applySignature(getCookie(NAME), centerOf(cookieAccept), true);
+        applySignature(getCookie(NAME), true);
         logVisit();
     }
 

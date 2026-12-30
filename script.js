@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    document.querySelectorAll('nav ul li a').forEach(anchor => {
+    document.querySelectorAll('nav ul li a, #heroCta').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
 

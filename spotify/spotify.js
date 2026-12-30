@@ -234,15 +234,14 @@
         loadEntity(next.uri, true);
     }
 
-    // Owner name entered: load and start the owner's song.
+    // Owner name entered: make the owner's song the default, but never start it
+    // at full volume. romance.js fades in its soft melody instead; Spotify is
+    // ready here for whenever the visitor chooses to press play.
     window.addEventListener('owner-mode-change', (e) => {
         if (!e.detail || !e.detail.active) return;
-        const autoplay = !!e.detail.animate;
         initialEntity = OWNER_TRACK_URI;
-        if (!iframe) {
-            ensureEmbed(OWNER_TRACK_URI, autoplay);
-        } else if (playingURI !== OWNER_TRACK_URI || autoplay) {
-            loadEntity(OWNER_TRACK_URI, autoplay);
+        if (iframe && playingURI !== OWNER_TRACK_URI) {
+            loadEntity(OWNER_TRACK_URI, false);
         }
     });
 
