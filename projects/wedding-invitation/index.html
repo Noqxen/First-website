@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शुभ विवाह · Nepali Wedding Invitation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="gold-dust" id="goldDust" aria-hidden="true"></div>
+
+    <main class="page">
+        <!-- Details prompt -->
+        <section class="panel form-panel" id="formPanel" aria-labelledby="formTitle">
+            <div class="mandala-top" id="formMandala" aria-hidden="true"></div>
+            <p class="devanagari">शुभ विवाह</p>
+            <h1 id="formTitle">Create Your Wedding Invitation</h1>
+            <p class="subtitle">Fill in the details of the couple and the ceremony</p>
+
+            <form id="inviteForm" autocomplete="off">
+                <div class="field-row">
+                    <label class="field">
+                        <span>Groom's Name <small>वरको नाम</small></span>
+                        <input type="text" id="groom" name="groom" placeholder="e.g. Pukar Poudel" maxlength="60" required>
+                    </label>
+                    <label class="field">
+                        <span>Bride's Name <small>वधुको नाम</small></span>
+                        <input type="text" id="bride" name="bride" placeholder="e.g. Aarushi Sharma" maxlength="60" required>
+                    </label>
+                </div>
+
+                <div class="field-row">
+                    <label class="field">
+                        <span>Date <small>मिति</small></span>
+                        <input type="text" id="date" name="date" placeholder="e.g. 2083/09/15  ·  Dec 30, 2026" maxlength="80" required>
+                    </label>
+                    <label class="field">
+                        <span>Time <small>समय</small></span>
+                        <input type="text" id="time" name="time" placeholder="e.g. 11:00 AM" maxlength="40" required>
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>Address / Venue <small>स्थान</small></span>
+                    <textarea id="address" name="address" rows="3" placeholder="e.g. Nepal Mandap, Lazimpat, Kathmandu" maxlength="240" required></textarea>
+                </label>
+
+                <button type="submit" class="gold-btn">Create Invitation <span aria-hidden="true">✦</span></button>
+            </form>
+        </section>
+
+        <!-- Envelope stage -->
+        <section class="panel stage-panel" id="stagePanel" hidden aria-label="Wedding invitation envelope">
+            <p class="stage-hint" id="stageHint">Click the envelope to open your invitation</p>
+
+            <div class="envelope-viewport">
+                <div class="envelope-scaler" id="envelopeScaler">
+                    <div class="envelope-scene">
+                        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation" aria-expanded="false">
+                            <div class="env-back">
+                                <div class="env-back-inner"></div>
+                            </div>
+
+                            <!-- The invitation card that rises out -->
+                            <article class="invite-card" id="inviteCard">
+                                <div class="card-border">
+                                    <span class="corner tl" aria-hidden="true"></span>
+                                    <span class="corner tr" aria-hidden="true"></span>
+                                    <span class="corner bl" aria-hidden="true"></span>
+                                    <span class="corner br" aria-hidden="true"></span>
+
+                                    <div class="card-mandala" id="cardMandala" aria-hidden="true"></div>
+                                    <p class="card-devanagari">शुभ विवाह</p>
+                                    <p class="card-kicker">SHUBH VIVAH</p>
+
+                                    <div class="ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
+
+                                    <p class="card-blessing">With the blessings of our families</p>
+                                    <h2 class="couple-names">
+                                        <span id="cardGroom">Groom</span>
+                                        <em class="ampersand">&amp;</em>
+                                        <span id="cardBride">Bride</span>
+                                    </h2>
+                                    <p class="card-request">request the honour of your presence<br>at their marriage ceremony</p>
+
+                                    <div class="card-details">
+                                        <div class="detail">
+                                            <span class="detail-label">मिति · DATE</span>
+                                            <strong id="cardDate">Date</strong>
+                                        </div>
+                                        <div class="detail">
+                                            <span class="detail-label">समय · TIME</span>
+                                            <strong id="cardTime">Time</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-venue">
+                                        <span class="detail-label">स्थान · VENUE</span>
+                                        <strong id="cardAddress">Address</strong>
+                                    </div>
+
+                                    <p class="card-footer">Your gracious presence is our greatest blessing</p>
+                                </div>
+                            </article>
+
+                            <div class="env-pocket"></div>
+                            <div class="env-flap">
+                                <div class="env-flap-inner">
+                                    <span class="env-seal" aria-hidden="true"><span id="sealMandala"></span>शुभ</span>
+                                </div>
+                            </div>
+                            <div class="env-front"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-actions" id="stageActions" hidden>
+                <button type="button" class="gold-btn small" id="replayBtn">Replay ✦</button>
+                <button type="button" class="gold-btn small ghost" id="editBtn">Edit Details</button>
+                <button type="button" class="gold-btn small ghost" id="printBtn">Print / Save PDF</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

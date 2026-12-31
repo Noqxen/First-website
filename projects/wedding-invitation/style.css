@@ -1,0 +1,495 @@
+/* Nepali wedding invitation — crimson & gold, shared background for prompt and card */
+:root {
+    --maroon-deep: #2d0610;
+    --maroon: #5c0d1f;
+    --maroon-bright: #87162c;
+    --gold: #e8c072;
+    --gold-light: #f9e3ac;
+    --gold-dim: #b88b45;
+    --cream: #fff5e4;
+    --env-w: 420px;
+    --env-h: 300px;
+    --card-w: 376px;
+    --card-h: 362px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--cream);
+    font-family: Georgia, "Times New Roman", "Noto Serif Devanagari", "Nirmala UI", serif;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(232, 192, 114, 0.16), transparent 46%),
+        radial-gradient(ellipse at 50% 45%, #7c1227 0%, #520b1c 52%, #2b0510 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Repeating gold mandala lattice over the same background everywhere */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e8c072' stroke-width='0.8' stroke-opacity='0.55'%3E%3Ccircle cx='48' cy='48' r='26'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 8v18m0 44v18M8 48h18m44 0h18M20 20l13 13m30 30l13 13M76 20L63 33M33 63L20 76'/%3E%3Cpath d='M48 28c6 6 6 14 0 20-6-6-6-14 0-20zm0 20c6 6 6 14 0 20-6-6-6-14 0-20zm-20-20c6 6 6 14 0 20-6-6-6-14 0-20zm40 0c6 6 6 14 0 20-6-6-6-14 0-20z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 96px 96px;
+    z-index: 0;
+}
+
+.gold-dust {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+.gold-dust i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    opacity: 0.5;
+    animation: dustFloat linear infinite;
+}
+@keyframes dustFloat {
+    from { transform: translateY(0) scale(0.7); opacity: 0; }
+    20% { opacity: 0.65; }
+    80% { opacity: 0.45; }
+    to { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+.page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px;
+}
+
+.panel {
+    width: min(620px, 100%);
+    position: relative;
+    padding: 38px 40px 40px;
+    text-align: center;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(232, 192, 114, 0.09), transparent 55%),
+        linear-gradient(165deg, rgba(84, 12, 28, 0.96), rgba(46, 6, 17, 0.97));
+    border: 1px solid var(--gold-dim);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 6px rgba(45, 6, 16, 0.9),
+        inset 0 0 0 7px rgba(232, 192, 114, 0.42);
+}
+.panel[hidden] { display: none; }
+
+.panel::before,
+.panel::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+.panel::before { top: 12px; left: 16px; }
+.panel::after { top: 12px; right: 16px; }
+
+/* ---------- Form ---------- */
+.mandala-top {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 10px;
+    color: var(--gold);
+}
+.mandala-top svg,
+.card-mandala svg,
+#sealMandala svg { display: block; width: 100%; height: 100%; }
+
+.devanagari {
+    font-family: "Noto Serif Devanagari", "Nirmala UI", "Mangal", serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    margin: 0 0 4px;
+}
+.panel h1 {
+    font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    color: var(--cream);
+}
+.subtitle {
+    margin: 0 0 26px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: rgba(249, 227, 172, 0.78);
+}
+
+#inviteForm { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field span {
+    font-size: 0.82rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+}
+.field small {
+    font-family: "Nirmala UI", "Mangal", serif;
+    color: rgba(232, 192, 114, 0.72);
+    margin-left: 6px;
+    font-size: 0.76rem;
+}
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid rgba(232, 192, 114, 0.4);
+    border-radius: 8px;
+    background: rgba(30, 4, 12, 0.6);
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 0.94rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field textarea { resize: vertical; min-height: 78px; }
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(255, 245, 228, 0.35); font-style: italic; }
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(232, 192, 114, 0.16);
+}
+
+.gold-btn {
+    appearance: none;
+    margin-top: 10px;
+    padding: 13px 28px;
+    border: 1px solid var(--gold-light);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f6d998, #d8a853 55%, #b98435);
+    color: #3d0a14;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s ease, filter 0.2s ease;
+}
+.gold-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+    box-shadow: 0 14px 32px rgba(232, 192, 114, 0.25);
+}
+.gold-btn:active { transform: translateY(0); }
+.gold-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.gold-btn.small { padding: 10px 20px; font-size: 0.84rem; margin-top: 0; }
+.gold-btn.ghost {
+    background: transparent;
+    color: var(--gold-light);
+    border-color: rgba(232, 192, 114, 0.55);
+}
+
+/* ---------- Envelope stage ---------- */
+.stage-panel {
+    width: min(680px, 100%);
+    padding: 26px 20px 32px;
+    background: radial-gradient(circle at 50% 40%, rgba(124, 18, 39, 0.5), rgba(46, 6, 17, 0.6));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42), inset 0 0 0 6px rgba(45, 6, 16, 0.65), inset 0 0 0 7px rgba(232, 192, 114, 0.28);
+}
+.stage-hint {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    font-style: italic;
+    color: var(--gold-light);
+    transition: opacity 0.4s ease;
+}
+.stage-hint.gone { opacity: 0; }
+
+.envelope-viewport {
+    height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+.envelope-scaler {
+    transform: scale(var(--env-scale, 1));
+    transform-origin: center center;
+    transition: transform 0.2s ease;
+}
+.envelope-scene {
+    width: var(--env-w);
+    height: var(--env-h);
+    perspective: 1200px;
+    position: relative;
+}
+
+.envelope {
+    width: var(--env-w);
+    height: var(--env-h);
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 1.25s var(--ease) 0.15s;
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.48));
+}
+.envelope:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 8px; border-radius: 6px; }
+.envelope.open { transform: translateY(140px); }
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 5px;
+    background: linear-gradient(160deg, #4b0919, #360611);
+    border: 2px solid var(--gold-dim);
+}
+.env-back-inner {
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(232, 192, 114, 0.35);
+    border-radius: 3px;
+}
+
+/* Invitation card tucked inside the envelope */
+.invite-card {
+    position: absolute;
+    left: calc((var(--env-w) - var(--card-w)) / 2);
+    top: 10px;
+    width: var(--card-w);
+    height: var(--card-h);
+    z-index: 3;
+    transform: translateY(0) scale(0.78);
+    transform-origin: top center;
+    transition: transform 1.9s var(--ease) 0.35s;
+    will-change: transform;
+}
+.envelope.open .invite-card { transform: translateY(-340px) scale(1); }
+
+.card-border {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 18px 24px 16px;
+    border-radius: 4px;
+    background:
+        radial-gradient(circle at 50% 22%, rgba(232, 192, 114, 0.14), transparent 50%),
+        linear-gradient(170deg, #8b152c 0%, #680e21 55%, #4a0817 100%);
+    border: 2px solid var(--gold);
+    box-shadow:
+        inset 0 0 0 6px rgba(74, 8, 23, 0.55),
+        inset 0 0 0 7px rgba(232, 192, 114, 0.55),
+        0 12px 30px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+.corner {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    opacity: 0.8;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23f9e3ac' stroke-width='1.4'%3E%3Cpath d='M2 42V14C2 7 7 2 14 2h28'/%3E%3Cpath d='M8 36V16c0-4 4-8 8-8h20'/%3E%3Cpath d='M14 14c4 0 8 4 8 8-4 0-8-4-8-8z'/%3E%3Ccircle cx='25' cy='7' r='1.6' fill='%23f9e3ac'/%3E%3Ccircle cx='7' cy='25' r='1.6' fill='%23f9e3ac'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+}
+.corner.tl { top: 5px; left: 5px; }
+.corner.tr { top: 5px; right: 5px; transform: scaleX(-1); }
+.corner.bl { bottom: 5px; left: 5px; transform: scaleY(-1); }
+.corner.br { bottom: 5px; right: 5px; transform: scale(-1); }
+
+.card-mandala {
+    width: 46px;
+    height: 46px;
+    color: var(--gold-light);
+    flex: 0 0 auto;
+}
+.card-devanagari {
+    font-family: "Noto Serif Devanagari", "Nirmala UI", "Mangal", serif;
+    font-size: 1.42rem;
+    color: var(--gold-light);
+    margin: 2px 0 0;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+}
+.card-kicker {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    margin: 2px 0 6px;
+}
+.ornament {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 0.7rem;
+    margin-bottom: 6px;
+}
+.ornament span { width: 42px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.ornament span:last-child { transform: scaleX(-1); }
+
+.card-blessing {
+    font-size: 0.66rem;
+    font-style: italic;
+    color: rgba(255, 245, 228, 0.78);
+    margin: 0 0 6px;
+}
+.couple-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 6px;
+    font-size: 1.38rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--gold-light);
+    text-shadow: 0 1px 12px rgba(232, 192, 114, 0.28);
+}
+.couple-names .ampersand {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+}
+.card-request {
+    font-size: 0.65rem;
+    line-height: 1.45;
+    color: rgba(255, 245, 228, 0.82);
+    margin: 0 0 12px;
+}
+
+.card-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    width: 100%;
+    padding: 10px 0;
+    border-top: 1px solid rgba(232, 192, 114, 0.35);
+    border-bottom: 1px solid rgba(232, 192, 114, 0.35);
+}
+.detail, .card-venue { display: flex; flex-direction: column; gap: 3px; }
+.detail-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+}
+.detail strong, .card-venue strong {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.card-venue { margin-top: 9px; }
+.card-footer {
+    margin: auto 0 0;
+    padding-top: 8px;
+    font-size: 0.6rem;
+    font-style: italic;
+    color: rgba(249, 227, 172, 0.82);
+}
+
+/* Envelope front pocket and closing flap */
+.env-front,
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+.env-front {
+    z-index: 4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L210 128 L420 0 L420 300 L0 300 Z' fill='%236b1024' stroke='%23e8c072' stroke-width='2'/%3E%3Cpath d='M1 1 L210 128 L419 1' fill='none' stroke='%23f9e3ac' stroke-width='2.2'/%3E%3Cpath d='M12 16 L210 140 L408 16' fill='none' stroke='%23e8c072' stroke-opacity='0.35' stroke-width='1'/%3E%3Crect x='9' y='9' width='402' height='282' fill='none' stroke='%23e8c072' stroke-opacity='0.3' stroke-width='1'/%3E%3C/svg%3E");
+}
+.env-flap {
+    height: 160px;
+    z-index: 5;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    backface-visibility: visible;
+    transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 160' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L210 158 L419 1 Z' fill='%237a1126' stroke='%23e8c072' stroke-width='2'/%3E%3Cpath d='M14 8 L210 146 L406 8' fill='none' stroke='%23e8c072' stroke-opacity='0.42' stroke-width='1'/%3E%3C/svg%3E");
+}
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+    transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.38s;
+}
+.env-flap-inner {
+    position: absolute;
+    left: 50%;
+    top: 36px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.env-seal {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-light);
+    background: radial-gradient(circle, #8c142b, #5c0d1f);
+    color: var(--gold-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Nirmala UI", "Mangal", serif;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+#sealMandala { width: 22px; height: 22px; color: var(--gold); }
+
+.stage-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: -22px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s var(--ease);
+}
+.stage-actions[hidden] { display: none; }
+.stage-actions.show { opacity: 1; transform: none; }
+
+@media (max-width: 620px) {
+    .panel { padding: 30px 20px 32px; }
+    .field-row { grid-template-columns: 1fr; gap: 14px; }
+    .envelope-viewport { height: 480px; }
+    .stage-actions { margin-top: -8px; }
+}
+
+@media print {
+    body { background: #fff; }
+    body::before, .gold-dust, .stage-hint, .stage-actions, .env-flap, .env-front, .env-back { display: none !important; }
+    .page { padding: 0; }
+    .stage-panel { border: 0; box-shadow: none; background: #fff; padding: 0; width: auto; }
+    .envelope-viewport { height: auto; }
+    .envelope-scaler, .envelope, .invite-card { transform: none !important; position: static !important; width: 100%; }
+    .envelope-scene { width: auto; height: auto; }
+    .card-border { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gold-dust i { animation: none; opacity: 0.25; }
+    .envelope, .invite-card, .env-flap { transition-duration: 0.25s; }
+}
