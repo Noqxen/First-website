@@ -53,22 +53,14 @@
     const stagePanel = $('stagePanel');
     const form = $('inviteForm');
     const envelope = $('envelope');
+    const scene = $('envelopeScene');
     const hint = $('stageHint');
-    const actions = $('stageActions');
-    let actionsTimer = null;
 
     function setOpen(open) {
-        clearTimeout(actionsTimer);
-        actions.hidden = false;
         envelope.classList.toggle('open', open);
+        scene.classList.toggle('open', open);
         envelope.setAttribute('aria-expanded', String(open));
         hint.classList.toggle('gone', open);
-        if (open) {
-            actions.classList.remove('show');
-            actionsTimer = setTimeout(() => actions.classList.add('show'), 2100);
-        } else {
-            actions.classList.remove('show');
-        }
     }
 
     form.addEventListener('submit', e => {
@@ -108,18 +100,10 @@
         }
     });
 
-    $('replayBtn').addEventListener('click', () => {
-        setOpen(false);
-        clearTimeout(actionsTimer);
-        setTimeout(() => setOpen(true), 420);
-    });
-
     $('editBtn').addEventListener('click', () => {
         setOpen(false);
         stagePanel.hidden = true;
         formPanel.hidden = false;
         $('groom').focus();
     });
-
-    $('printBtn').addEventListener('click', () => window.print());
 })();

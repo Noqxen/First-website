@@ -21,28 +21,28 @@
                 <div class="field-row">
                     <label class="field">
                         <span>Groom's Name <small>वरको नाम</small></span>
-                        <input type="text" id="groom" name="groom" placeholder=" Pukar Poudel" maxlength="60" required>
+                        <input type="text" id="groom" name="groom" placeholder="e.g. Pukar Poudel" maxlength="60" required>
                     </label>
                     <label class="field">
                         <span>Bride's Name <small>वधुको नाम</small></span>
-                        <input type="text" id="bride" name="bride" placeholder="??" maxlength="60" required>
+                        <input type="text" id="bride" name="bride" placeholder="e.g. Aarushi Sharma" maxlength="60" required>
                     </label>
                 </div>
 
                 <div class="field-row">
                     <label class="field">
                         <span>Date <small>मिति</small></span>
-                        <input type="text" id="date" name="date" placeholder="2083/05/24 · Sep 09, 2026" maxlength="80" required>
+                        <input type="text" id="date" name="date" placeholder="e.g. 2083/09/15  ·  Dec 30, 2026" maxlength="80" required>
                     </label>
                     <label class="field">
                         <span>Time <small>समय</small></span>
-                        <input type="text" id="time" name="time" placeholder="11:00 AM" maxlength="40" required>
+                        <input type="text" id="time" name="time" placeholder="e.g. 11:00 AM" maxlength="40" required>
                     </label>
                 </div>
 
                 <label class="field">
                     <span>Address / Venue <small>स्थान</small></span>
-                    <textarea id="address" name="address" rows="3" placeholder="Chulachuli-3,Illam" maxlength="240" required></textarea>
+                    <textarea id="address" name="address" rows="3" placeholder="e.g. Nepal Mandap, Lazimpat, Kathmandu" maxlength="240" required></textarea>
                 </label>
 
                 <button type="submit" class="gold-btn">Create Invitation <span aria-hidden="true">✦</span></button>
@@ -55,53 +55,11 @@
 
             <div class="envelope-viewport">
                 <div class="envelope-scaler" id="envelopeScaler">
-                    <div class="envelope-scene">
+                    <div class="envelope-scene" id="envelopeScene">
                         <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation" aria-expanded="false">
                             <div class="env-back">
                                 <div class="env-back-inner"></div>
                             </div>
-
-                            <!-- The invitation card that rises out -->
-                            <article class="invite-card" id="inviteCard">
-                                <div class="card-border">
-                                    <span class="corner tl" aria-hidden="true"></span>
-                                    <span class="corner tr" aria-hidden="true"></span>
-                                    <span class="corner bl" aria-hidden="true"></span>
-                                    <span class="corner br" aria-hidden="true"></span>
-
-                                    <div class="card-mandala" id="cardMandala" aria-hidden="true"></div>
-                                    <p class="card-devanagari">शुभ विवाह</p>
-                                    <p class="card-kicker">SHUBH VIVAH</p>
-
-                                    <div class="ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
-
-                                    <p class="card-blessing">With the blessings of our families</p>
-                                    <h2 class="couple-names">
-                                        <span id="cardGroom">Groom</span>
-                                        <em class="ampersand">&amp;</em>
-                                        <span id="cardBride">Bride</span>
-                                    </h2>
-                                    <p class="card-request">request the honour of your presence<br>at their marriage ceremony</p>
-
-                                    <div class="card-details">
-                                        <div class="detail">
-                                            <span class="detail-label">मिति · DATE</span>
-                                            <strong id="cardDate">Date</strong>
-                                        </div>
-                                        <div class="detail">
-                                            <span class="detail-label">समय · TIME</span>
-                                            <strong id="cardTime">Time</strong>
-                                        </div>
-                                    </div>
-
-                                    <div class="card-venue">
-                                        <span class="detail-label">स्थान · VENUE</span>
-                                        <strong id="cardAddress">Address</strong>
-                                    </div>
-
-                                    <p class="card-footer">Your gracious presence is our greatest blessing</p>
-                                </div>
-                            </article>
 
                             <div class="env-pocket"></div>
                             <div class="env-flap">
@@ -110,16 +68,108 @@
                                 </div>
                             </div>
                             <div class="env-front"></div>
+
+                            <!-- Outline sketches of deities engraved on the envelope -->
+                            <div class="env-deities" aria-hidden="true">
+                                <svg class="deity deity-lakshmi" viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 36a22 22 0 0 1 44 0"/>
+                                    <path d="M28 29l4-12 8 6 8-6 4 12z"/>
+                                    <path d="M31 31q9 12 18 0"/>
+                                    <path d="M36 36h1m6 0h1"/>
+                                    <path d="M32 46c-4 12-8 24-12 36m28-36c4 12 8 24 12 36"/>
+                                    <path d="M32 52c-10-2-16 4-16 12m32-12c10-2 16 4 16 12"/>
+                                    <path d="M16 64q6-6 12 0-6 6-12 0zm36 0q6-6 12 0-6 6-12 0z"/>
+                                    <path d="M14 86q26 16 52 0m-46-6q20 12 40 0"/>
+                                </svg>
+
+                                <svg class="deity deity-ganesh" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <!-- crown -->
+                                    <path d="M40 38q20-22 40 0"/>
+                                    <path d="M46 36l5-15q9-8 18 0l5 15"/>
+                                    <path d="M49 29q11-5 22 0"/>
+                                    <path d="M60 14V7"/>
+                                    <circle cx="60" cy="6" r="2"/>
+                                    <circle cx="60" cy="25" r="2"/>
+                                    <!-- head and ears -->
+                                    <path d="M40 38c-6 10-6 26 2 38m38-38c6 10 6 26-2 38"/>
+                                    <path d="M40 44C20 40 11 58 16 78c4 16 16 20 22 10"/>
+                                    <path d="M36 50C24 48 20 62 23 76c2 10 9 12 12 5"/>
+                                    <path d="M80 44c20-4 29 14 24 34-4 16-16 20-22 10"/>
+                                    <path d="M84 50c12-2 16 12 13 26-2 10-9 12-12 5"/>
+                                    <!-- eyes and tilak -->
+                                    <path d="M45 60q6-5 12 0-6 5-12 0zm18 0q6-5 12 0-6 5-12 0z"/>
+                                    <path d="M60 44v11"/>
+                                    <circle cx="60" cy="40" r="1.8"/>
+                                    <!-- trunk and tusks -->
+                                    <path d="M52 72c1 16-6 34 0 48 5 12 18 12 20 2 1-9-7-12-9-5"/>
+                                    <path d="M50 74c-7 4-9 12-4 17m24-17c7 4 9 12 4 17"/>
+                                    <!-- shoulders, arms, necklace -->
+                                    <path d="M42 98c-9 6-19 10-25 24m61-24c9 6 19 10 25 24"/>
+                                    <path d="M45 94q15 13 30 0m-28 9q14 12 26 0"/>
+                                    <path d="M38 120q7-7 14 0-7 8-14 0z"/>
+                                </svg>
+
+                                <svg class="deity deity-shiva" viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 22q9 8 18-2"/>
+                                    <path d="M40 10v88"/>
+                                    <path d="M28 26v-9q5 0 5 9v11m19-11v-9q-5 0-5 9v11"/>
+                                    <path d="M28 37q12 5 24 0"/>
+                                    <path d="M40 50q4 5 0 10-4-5 0-10z"/>
+                                    <path d="M54 66q7-7 14 0-7 7-14 0z"/>
+                                    <path d="M61 73v16"/>
+                                    <path d="M24 98q16 8 32 0"/>
+                                </svg>
+                            </div>
                         </div>
+
+                        <!-- The invitation card that rises out and takes the envelope's place -->
+                        <article class="invite-card" id="inviteCard">
+                            <div class="card-border">
+                                <span class="corner tl" aria-hidden="true"></span>
+                                <span class="corner tr" aria-hidden="true"></span>
+                                <span class="corner bl" aria-hidden="true"></span>
+                                <span class="corner br" aria-hidden="true"></span>
+
+                                <div class="card-mandala" id="cardMandala" aria-hidden="true"></div>
+                                <p class="card-devanagari">शुभ विवाह</p>
+                                <p class="card-kicker">SHUBH VIVAH</p>
+
+                                <div class="ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
+
+                                <p class="card-blessing">With the blessings of our families</p>
+                                <h2 class="couple-names">
+                                    <span id="cardGroom">Groom</span>
+                                    <em class="ampersand">&amp;</em>
+                                    <span id="cardBride">Bride</span>
+                                </h2>
+                                <p class="card-request">request the honour of your presence<br>at their marriage ceremony</p>
+
+                                <div class="card-details">
+                                    <div class="detail">
+                                        <span class="detail-label">मिति · DATE</span>
+                                        <strong id="cardDate">Date</strong>
+                                    </div>
+                                    <div class="detail">
+                                        <span class="detail-label">समय · TIME</span>
+                                        <strong id="cardTime">Time</strong>
+                                    </div>
+                                </div>
+
+                                <div class="card-venue">
+                                    <span class="detail-label">स्थान · VENUE</span>
+                                    <strong id="cardAddress">Address</strong>
+                                </div>
+
+                                <p class="card-footer">Your gracious presence is our greatest blessing</p>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
 
-            <div class="stage-actions" id="stageActions" hidden>
-                <button type="button" class="gold-btn small" id="replayBtn">Replay ✦</button>
-                <button type="button" class="gold-btn small ghost" id="editBtn">Edit Details</button>
-                <button type="button" class="gold-btn small ghost" id="printBtn">Print / Save PDF</button>
-            </div>
+            <button type="button" class="icon-edit-btn" id="editBtn" aria-label="Edit details" title="Edit details">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
         </section>
     </main>
 

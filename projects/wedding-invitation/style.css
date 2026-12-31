@@ -238,16 +238,23 @@ body::before {
 }
 
 .envelope {
+    position: absolute;
+    inset: 0;
     width: var(--env-w);
     height: var(--env-h);
-    position: relative;
+    z-index: 4;
     cursor: pointer;
     transform-style: preserve-3d;
-    transition: transform 1.25s var(--ease) 0.15s;
     filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.48));
+    transition: transform 1.5s var(--ease) 0.55s, opacity 1.05s ease 0.9s, z-index 0s linear 0.35s;
 }
 .envelope:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 8px; border-radius: 6px; }
-.envelope.open { transform: translateY(140px); }
+.envelope-scene.open .envelope {
+    transform: translateY(270px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
 
 .env-back {
     position: absolute;
@@ -274,10 +281,14 @@ body::before {
     z-index: 3;
     transform: translateY(0) scale(0.78);
     transform-origin: top center;
-    transition: transform 1.9s var(--ease) 0.35s;
+    transition: transform 1.8s var(--ease) 0.35s, z-index 0s linear 0.35s;
     will-change: transform;
 }
-.envelope.open .invite-card { transform: translateY(-340px) scale(1); }
+/* The card rises slightly and settles exactly where the envelope was */
+.envelope-scene.open .invite-card {
+    transform: translateY(-41px) scale(1);
+    z-index: 5;
+}
 
 .card-border {
     width: 100%;
@@ -431,6 +442,26 @@ body::before {
     z-index: 1;
     transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.38s;
 }
+/* Outline-only deity sketches engraved on the envelope front */
+.env-deities {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    color: var(--gold-light);
+}
+.deity { position: absolute; opacity: 0.55; }
+.deity-ganesh {
+    left: 50%;
+    top: 146px;
+    width: 108px;
+    height: 126px;
+    transform: translateX(-50%);
+    opacity: 0.88;
+}
+.deity-lakshmi { left: 48px; top: 194px; width: 54px; height: 74px; opacity: 0.5; }
+.deity-shiva { right: 48px; top: 194px; width: 54px; height: 74px; opacity: 0.5; }
+
 .env-flap-inner {
     position: absolute;
     left: 50%;
@@ -458,29 +489,41 @@ body::before {
 }
 #sealMandala { width: 22px; height: 22px; color: var(--gold); }
 
-.stage-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: -22px;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.5s ease, transform 0.5s var(--ease);
+/* Single icon-only edit control (no text) */
+.icon-edit-btn {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 192, 114, 0.6);
+    background: rgba(45, 6, 16, 0.78);
+    color: var(--gold-light);
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s var(--ease), border-color 0.2s ease, background-color 0.2s ease;
 }
-.stage-actions[hidden] { display: none; }
-.stage-actions.show { opacity: 1; transform: none; }
+.icon-edit-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    border-color: var(--gold-light);
+    background: rgba(124, 18, 39, 0.9);
+}
+.icon-edit-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
 @media (max-width: 620px) {
     .panel { padding: 30px 20px 32px; }
     .field-row { grid-template-columns: 1fr; gap: 14px; }
     .envelope-viewport { height: 480px; }
-    .stage-actions { margin-top: -8px; }
+    .icon-edit-btn { right: 14px; bottom: 14px; width: 40px; height: 40px; }
 }
 
 @media print {
     body { background: #fff; }
-    body::before, .gold-dust, .stage-hint, .stage-actions, .env-flap, .env-front, .env-back { display: none !important; }
+    body::before, .gold-dust, .stage-hint, .icon-edit-btn, .envelope { display: none !important; }
     .page { padding: 0; }
     .stage-panel { border: 0; box-shadow: none; background: #fff; padding: 0; width: auto; }
     .envelope-viewport { height: auto; }
