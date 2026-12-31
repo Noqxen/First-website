@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>शुभ विवाह · Nepali Wedding Invitation</title>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pukar-poudel.com.np/">
+    <meta property="og:title" content="Pukar Poudel — Developer Portfolio">
+    <meta property="og:description" content="Building web apps &amp; bots, one line at a time.">
+    <meta property="og:image" content="https://pukar-poudel.com.np/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://pukar-poudel.com.np/og-preview.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,28 +30,28 @@
                 <div class="field-row">
                     <label class="field">
                         <span>Groom's Name <small>वरको नाम</small></span>
-                        <input type="text" id="groom" name="groom" placeholder="Pukar Poudel" maxlength="60" required>
+                        <input type="text" id="groom" name="groom" placeholder="e.g. Pukar Poudel" maxlength="60" required>
                     </label>
                     <label class="field">
                         <span>Bride's Name <small>वधुको नाम</small></span>
-                        <input type="text" id="bride" name="bride" placeholder="Bride Loading" maxlength="60" required>
+                        <input type="text" id="bride" name="bride" placeholder="e.g. Aarushi Sharma" maxlength="60" required>
                     </label>
                 </div>
 
                 <div class="field-row">
                     <label class="field">
                         <span>Date <small>मिति</small></span>
-                        <input type="text" id="date" name="date" placeholder="2083/05/24 · Sep 9, 2026" maxlength="80" required>
+                        <input type="text" id="date" name="date" placeholder="e.g. 2083/09/15  ·  Dec 30, 2026" maxlength="80" required>
                     </label>
                     <label class="field">
                         <span>Time <small>समय</small></span>
-                        <input type="text" id="time" name="time" placeholder="11:00 AM" maxlength="40" required>
+                        <input type="text" id="time" name="time" placeholder="e.g. 11:00 AM" maxlength="40" required>
                     </label>
                 </div>
 
                 <label class="field">
                     <span>Address / Venue <small>स्थान</small></span>
-                    <textarea id="address" name="address" rows="3" placeholder="Chulachuli-3,Peltimari  Ilam" maxlength="240" required></textarea>
+                    <textarea id="address" name="address" rows="3" placeholder="e.g. Nepal Mandap, Lazimpat, Kathmandu" maxlength="240" required></textarea>
                 </label>
 
                 <button type="submit" class="gold-btn">Create Invitation <span aria-hidden="true">✦</span></button>
@@ -167,8 +176,13 @@
                 </div>
             </div>
 
+            <button type="button" class="download-btn" id="downloadBtn" hidden>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <span>Download Invitation</span>
+            </button>
+
             <button type="button" class="icon-edit-btn" id="editBtn" aria-label="Edit details" title="Edit details">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             </button>
         </section>
     </main>

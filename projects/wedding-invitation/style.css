@@ -489,13 +489,38 @@ body::before {
 }
 #sealMandala { width: 22px; height: 22px; color: var(--gold); }
 
-/* Single icon-only edit control (no text) */
+.stage-panel::after { right: 54px; }
+
+/* Download action shown once the card is out */
+.download-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-light);
+    background: linear-gradient(135deg, #f6d998, #d8a853 55%, #b98435);
+    color: #3d0a14;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s var(--ease), filter 0.2s ease;
+}
+.download-btn[hidden] { display: none; }
+.download-btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.download-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* Small icon-only edit control (no text) in the top-right corner */
 .icon-edit-btn {
     position: absolute;
-    right: 20px;
-    bottom: 18px;
-    width: 44px;
-    height: 44px;
+    right: 14px;
+    top: 14px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     display: grid;
     place-items: center;
@@ -518,12 +543,12 @@ body::before {
     .panel { padding: 30px 20px 32px; }
     .field-row { grid-template-columns: 1fr; gap: 14px; }
     .envelope-viewport { height: 480px; }
-    .icon-edit-btn { right: 14px; bottom: 14px; width: 40px; height: 40px; }
+    .icon-edit-btn { right: 12px; top: 12px; width: 30px; height: 30px; }
 }
 
 @media print {
     body { background: #fff; }
-    body::before, .gold-dust, .stage-hint, .icon-edit-btn, .envelope { display: none !important; }
+    body::before, .gold-dust, .stage-hint, .icon-edit-btn, .download-btn, .envelope { display: none !important; }
     .page { padding: 0; }
     .stage-panel { border: 0; box-shadow: none; background: #fff; padding: 0; width: auto; }
     .envelope-viewport { height: auto; }
