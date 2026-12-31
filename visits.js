@@ -140,6 +140,7 @@
     const ORIGINAL_CTA = 'View My Work';
     const OWNER_CTA = 'A Little Note For You ♥';
     let ownerActive = null;
+    let heartIntroTimer = null;
 
     function setOwnerCopy(active) {
         const eyebrow = document.getElementById('heroEyebrow');
@@ -166,6 +167,13 @@
         document.body.classList.toggle('owner-mode', active);
 
         const applyChange = () => {
+            // The heart reveal on the hero name only runs when a name is entered,
+            // never on a normal page load.
+            document.body.classList.toggle('heart-intro', active && !!animate);
+            clearTimeout(heartIntroTimer);
+            if (active && animate) {
+                heartIntroTimer = setTimeout(() => document.body.classList.remove('heart-intro'), 2600);
+            }
             setOwnerCopy(active);
             if (active) {
                 document.documentElement.setAttribute('data-theme', 'pink');
@@ -264,22 +272,29 @@
     const nameInput = document.getElementById('cookieName');
     const cookieAccept = document.getElementById('cookieAccept');
 
+    function updateAcceptButton() {
+        if (!cookieAccept || !nameInput) return;
+        cookieAccept.disabled = !cut(nameInput.value.trim(), 60);
+    }
+
     function accept() {
-        setCookie(CONSENT, 'accepted', CONSENT_DAYS);
         const name = cut(nameInput.value.trim(), 60);
-        if (name) setCookie(NAME, name, VISITOR_DAYS);
-        else deleteCookie(NAME);
+        if (!name) return; // a name is required; the dialog cannot be skipped
+        setCookie(CONSENT, 'accepted', CONSENT_DAYS);
+        setCookie(NAME, name, VISITOR_DAYS);
         banner.hidden = true;
         updateMenuName();
-        applySignature(getCookie(NAME), true);
+        applySignature(name, true);
         logVisit();
     }
 
     if (banner && cookieAccept && nameInput) {
         cookieAccept.addEventListener('click', accept);
+        nameInput.addEventListener('input', updateAcceptButton);
         nameInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') accept();
         });
+        updateAcceptButton();
     }
 
     const saved = getCookie(CONSENT);
@@ -291,6 +306,7 @@
         logVisit();
     } else if (saved !== 'declined' && banner) {
         banner.hidden = false;
+        if (nameInput) nameInput.focus();
     }
     updateMenuName();
     applySignature(getCookie(NAME));

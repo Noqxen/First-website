@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0a3b3f">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="style.css?v=19">
     <link rel="stylesheet" href="spotify/spotify.css?v=4">
 </head>
 <body>
@@ -171,10 +171,11 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
         </div>
         <h2 id="cookieTitle">Accept cookies</h2>
+        <p class="cookie-note">Enter your name to unlock the pink heart theme, a little note &amp; gentle music.<br>It stays saved on this device for your next visit.</p>
         <label class="cookie-name" for="cookieName">Your name</label>
-        <input type="text" id="cookieName" class="cookie-name-input" maxlength="60" autocomplete="name" placeholder="Your name" spellcheck="false">
+        <input type="text" id="cookieName" class="cookie-name-input" maxlength="60" autocomplete="name" placeholder="Your name" required spellcheck="false">
         <div class="cookie-actions">
-            <button type="button" class="btn" id="cookieAccept">Accept cookies</button>
+            <button type="button" class="btn" id="cookieAccept" disabled>Continue</button>
         </div>
     </div>
 
