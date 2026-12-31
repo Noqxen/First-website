@@ -1088,6 +1088,14 @@ body.signature-visitor .spotify-icon {
         transform: translate(calc(-50% + var(--drift, 0px)), calc(-50% - 62px)) scale(1.25) rotate(var(--tilt, 12deg));
     }
 }
+/* Lighter effects on touch devices keep scrolling smooth */
+@media (pointer: coarse) {
+    .heart-trail { filter: none; animation-duration: 0.95s; }
+    .heart-burst-core { text-shadow: none; }
+    @keyframes heartReveal {
+        to { -webkit-mask-size: 900px auto; mask-size: 900px auto; }
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     body.signature-visitor .logo::after,

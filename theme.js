@@ -143,7 +143,12 @@
         var cx = window.innerWidth / 2;
         var cy = window.innerHeight / 2;
         var scale = Math.min(window.innerWidth, window.innerHeight);
-        var rings = [
+        var light = window.matchMedia('(pointer: coarse)').matches;
+        var rings = light ? [
+            { radius: scale * 0.22, count: 6 },
+            { radius: scale * 0.42, count: 10 },
+            { radius: scale * 0.64, count: 14 }
+        ] : [
             { radius: scale * 0.22, count: 12 },
             { radius: scale * 0.42, count: 18 },
             { radius: scale * 0.64, count: 24 }

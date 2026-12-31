@@ -1,33 +1,43 @@
 // Romantic layer for the pink heart theme:
-//  - a hearts trail that follows the cursor
-//  - a soft, original melody whose volume fades in slowly instead of starting abruptly
-// Everything is synthesized with Web Audio (no external media, fully CSP-safe).
+//  - a hearts trail that follows the cursor (and swipes up on phones)
+//  - the chosen song (Kasari - Yabesh Thapa) fading in slowly instead of starting abruptly
 (() => {
     'use strict';
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
     const musicBtn = document.getElementById('musicToggle');
 
-    /* ---------------- Cursor hearts trail ---------------- */
+    /* ---------------- Hearts trail (desktop + touch) ---------------- */
 
     let trailEnabled = false;
     let lastX = -999, lastY = -999, lastTrailAt = 0;
+    let lastTouchX = -999, lastTouchY = -999, lastTouchAt = 0;
     const trailColors = ['#e11d74', '#f43f8e', '#fb7185', '#f472b6', '#be185d'];
-    const MAX_TRAIL = 44;
+    const MAX_TRAIL_DESKTOP = 44;
+    const MAX_TRAIL_TOUCH = 14; // keep phones smooth
 
-    function spawnTrailHeart(x, y, big) {
+    function trailActive() {
+        return trailEnabled && !reducedMotion.matches;
+    }
+
+    function spawnTrailHeart(x, y, big, isTouch) {
         const hearts = document.querySelectorAll('.heart-trail');
-        if (hearts.length >= MAX_TRAIL) hearts[0].remove();
+        const limit = isTouch ? MAX_TRAIL_TOUCH : MAX_TRAIL_DESKTOP;
+        if (hearts.length >= limit) hearts[0].remove();
 
         const heart = document.createElement('span');
         heart.className = 'heart-trail';
         heart.textContent = Math.random() < 0.22 ? '♡' : '♥';
         heart.style.left = x + 'px';
-        heart.style.top = y + 'px';
+        // Lift touch hearts above the fingertip so the finger doesn't cover them.
+        heart.style.top = (isTouch ? y - 34 : y) + 'px';
         heart.style.color = trailColors[Math.floor(Math.random() * trailColors.length)];
-        heart.style.setProperty('--size', (big ? 1.1 : 0.65 + Math.random() * 0.6).toFixed(2) + 'rem');
-        heart.style.setProperty('--drift', Math.round(Math.random() * 44 - 22) + 'px');
+        heart.style.setProperty('--size', (isTouch
+            ? (big ? 1.35 : 0.95 + Math.random() * 0.4)
+            : (big ? 1.1 : 0.65 + Math.random() * 0.6)).toFixed(2) + 'rem');
+        heart.style.setProperty('--drift', Math.round(Math.random() * (isTouch ? 28 : 44) - (isTouch ? 14 : 22)) + 'px');
         heart.style.setProperty('--tilt', Math.round(Math.random() * 34 - 17) + 'deg');
         document.body.appendChild(heart);
         heart.addEventListener('animationend', () => heart.remove(), { once: true });
@@ -35,24 +45,52 @@
     }
 
     function onPointerMove(e) {
-        if (!trailEnabled || !finePointer.matches || reducedMotion.matches) return;
+        if (e.pointerType !== 'mouse' || !trailActive() || !finePointer.matches) return;
         const now = performance.now();
         if (now - lastTrailAt < 48) return;
         if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 16) return;
         lastX = e.clientX;
         lastY = e.clientY;
         lastTrailAt = now;
-        spawnTrailHeart(e.clientX, e.clientY, false);
+        spawnTrailHeart(e.clientX, e.clientY, false, false);
     }
 
     function onPointerDown(e) {
-        if (!trailEnabled || !finePointer.matches || reducedMotion.matches) return;
+        if (e.pointerType !== 'mouse' || !trailActive() || !finePointer.matches) return;
         for (let i = 0; i < 3; i++) {
             spawnTrailHeart(
                 e.clientX + (Math.random() * 26 - 13),
                 e.clientY + (Math.random() * 26 - 13),
-                i === 0
+                i === 0,
+                false
             );
+        }
+    }
+
+    function onTouchStart(e) {
+        if (!trailActive() || !coarsePointer.matches || !e.touches.length) return;
+        const t = e.touches[0];
+        lastTouchX = t.clientX;
+        lastTouchY = t.clientY;
+        lastTouchAt = performance.now();
+        spawnTrailHeart(t.clientX, t.clientY, true, true);
+    }
+
+    function onTouchMove(e) {
+        if (!trailActive() || !coarsePointer.matches || !e.touches.length) return;
+        const t = e.touches[0];
+        const now = performance.now();
+        const dx = t.clientX - lastTouchX;
+        const dy = t.clientY - lastTouchY;
+        // Throttle gently so scrolling stays smooth on phones.
+        if (now - lastTouchAt < 115) return;
+        if (Math.hypot(dx, dy) < 28) return;
+        lastTouchX = t.clientX;
+        lastTouchY = t.clientY;
+        lastTouchAt = now;
+        // Strongest on upward swipes, occasional hearts on other directions.
+        if (dy < -4 || Math.random() < 0.3) {
+            spawnTrailHeart(t.clientX, t.clientY, false, true);
         }
     }
 
@@ -65,156 +103,42 @@
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
     reducedMotion.addEventListener('change', () => setTrail(trailEnabled));
 
-    /* ---------------- Slowly fading romantic music ---------------- */
+    /* ---------------- The chosen song, faded in slowly ---------------- */
 
-    const FADE_IN_SECONDS = 9;   // gentle, noticeable swell instead of a sudden start
-    const FADE_OUT_SECONDS = 1.6;
-    const TARGET_VOLUME = 0.18;
-    const STEP_SECONDS = 0.38;
-
-    // Cmaj7 -> Am7 -> Fmaj7 -> G6, arpeggiated like a soft music box.
-    const CHORDS = [
-        [60, 64, 67, 71],
-        [57, 60, 64, 67],
-        [53, 57, 60, 64],
-        [55, 59, 62, 64]
-    ];
-    const PATTERN = [0, 1, 2, 3, 2, 1, 3, 2];
-    const MELODY = [76, null, 79, null, 76, 72, 74, null,
-                    76, null, 72, null, 69, 72, 71, null,
-                    72, null, 76, null, 77, 76, 72, null,
-                    74, null, 71, null, 67, 71, 74, null];
-
-    const midiToFreq = n => 440 * Math.pow(2, (n - 69) / 12);
+    // Official 30-second preview of the chosen track ("Kasari" by Yabesh Thapa),
+    // routed through a Web Audio GainNode so its volume can genuinely swell.
+    const SONG_PREVIEW = 'https://p.scdn.co/mp3-preview/750f595fd70b32f049e5da0f7de20a7f426acb24';
+    const FADE_IN_SECONDS = 9;
+    const FADE_OUT_SECONDS = 1.4;
+    const TARGET_VOLUME = 0.95;
 
     let ctx = null;
-    let master = null;
-    let inputNode = null;
-    let timer = null;
-    let nextStepTime = 0;
-    let step = 0;
+    let gain = null;
+    let audio = null;
     let playing = false;
     let userMuted = false;
+    let fadeTimer = null;
 
-    function buildGraph() {
-        if (ctx) return;
+    function buildAudio() {
+        if (audio) return;
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
+        audio = document.createElement('audio');
+        audio.crossOrigin = 'anonymous';
+        audio.loop = true;
+        audio.preload = 'none';
+        audio.src = SONG_PREVIEW;
+
         ctx = new AC();
-
-        master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, ctx.currentTime);
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 2200;
-        filter.Q.value = 0.4;
-
-        const delay = ctx.createDelay(1);
-        delay.delayTime.value = 0.32;
-        const feedback = ctx.createGain();
-        feedback.gain.value = 0.22;
-        const wet = ctx.createGain();
-        wet.gain.value = 0.24;
-
-        filter.connect(master);
-        filter.connect(delay);
-        delay.connect(feedback);
-        feedback.connect(delay);
-        delay.connect(wet);
-        wet.connect(master);
-        master.connect(ctx.destination);
-
-        inputNode = filter;
-    }
-
-    function playNote(midi, when, duration, volume, type) {
-        const freq = midiToFreq(midi);
-        const env = ctx.createGain();
-        env.gain.setValueAtTime(0.0001, when);
-        env.gain.linearRampToValueAtTime(volume, when + 0.035);
-        env.gain.exponentialRampToValueAtTime(0.0001, when + duration);
-        env.connect(inputNode);
-
-        const osc = ctx.createOscillator();
-        osc.type = type || 'sine';
-        osc.frequency.setValueAtTime(freq, when);
-        osc.connect(env);
-        osc.start(when);
-        osc.stop(when + duration + 0.04);
-
-        // A quiet octave harmonic gives the notes a soft bell-like shimmer.
-        const overtone = ctx.createOscillator();
-        const overEnv = ctx.createGain();
-        overtone.type = 'triangle';
-        overtone.frequency.setValueAtTime(freq * 2, when);
-        overEnv.gain.setValueAtTime(0.0001, when);
-        overEnv.gain.linearRampToValueAtTime(volume * 0.18, when + 0.02);
-        overEnv.gain.exponentialRampToValueAtTime(0.0001, when + duration * 0.65);
-        overtone.connect(overEnv);
-        overEnv.connect(inputNode);
-        overtone.start(when);
-        overtone.stop(when + duration + 0.04);
-    }
-
-    function scheduleStep(index, when) {
-        const chord = CHORDS[Math.floor(index / 8) % CHORDS.length];
-        const note = chord[PATTERN[index % 8]];
-        playNote(note, when, 1.55, 0.22, 'sine');
-
-        if (index % 8 === 0) {
-            playNote(chord[0] - 12, when, 2.6, 0.16, 'sine');
-        }
-        const melody = MELODY[index % MELODY.length];
-        if (melody !== null) {
-            playNote(melody, when + 0.01, 1.25, 0.1, 'triangle');
-        }
-    }
-
-    function scheduler() {
-        if (!playing || !ctx) return;
-        while (nextStepTime < ctx.currentTime + 0.35) {
-            scheduleStep(step, nextStepTime);
-            nextStepTime += STEP_SECONDS;
-            step = (step + 1) % (CHORDS.length * 8);
-        }
-    }
-
-    function startMusic(fadeSeconds) {
-        if (userMuted) return;
-        buildGraph();
-        if (!ctx) return;
-        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-
-        if (playing) return;
-        playing = true;
-        const now = ctx.currentTime;
-        const fade = fadeSeconds === undefined ? FADE_IN_SECONDS : fadeSeconds;
-
-        // Start at silence and swell slowly to the target volume.
-        master.gain.cancelScheduledValues(now);
-        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
-        master.gain.exponentialRampToValueAtTime(TARGET_VOLUME, now + fade);
-
-        step = 0;
-        nextStepTime = now + 0.12;
-        scheduler();
-        timer = setInterval(scheduler, 120);
-        updateMusicButton();
-    }
-
-    function stopMusic(fadeOut) {
-        if (!playing || !ctx) return;
-        playing = false;
-        clearInterval(timer);
-        timer = null;
-        const now = ctx.currentTime;
-        master.gain.cancelScheduledValues(now);
-        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + (fadeOut === false ? 0.05 : FADE_OUT_SECONDS));
-        updateMusicButton();
+        gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        const source = ctx.createMediaElementSource(audio);
+        source.connect(gain);
+        gain.connect(ctx.destination);
     }
 
     function updateMusicButton() {
@@ -223,6 +147,38 @@
         musicBtn.setAttribute('aria-pressed', String(on));
         musicBtn.setAttribute('aria-label', on ? 'Pause romantic music' : 'Play romantic music');
         musicBtn.title = on ? 'Pause romantic music' : 'Play romantic music';
+    }
+
+    function startMusic(fadeSeconds) {
+        if (userMuted) return;
+        buildAudio();
+        if (!audio || !gain) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        clearTimeout(fadeTimer);
+
+        const now = ctx.currentTime;
+        const fade = fadeSeconds === undefined ? FADE_IN_SECONDS : fadeSeconds;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), now);
+        gain.gain.exponentialRampToValueAtTime(TARGET_VOLUME, now + fade);
+
+        audio.play().catch(() => {});
+        playing = true;
+        updateMusicButton();
+    }
+
+    function stopMusic() {
+        if (!playing || !gain || !audio) return;
+        playing = false;
+        clearTimeout(fadeTimer);
+        const now = ctx.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + FADE_OUT_SECONDS);
+        fadeTimer = setTimeout(() => {
+            if (!playing) audio.pause();
+        }, FADE_OUT_SECONDS * 1000 + 80);
+        updateMusicButton();
     }
 
     if (musicBtn) {
@@ -240,11 +196,11 @@
     let waitingForGesture = false;
     function onFirstGesture(e) {
         if (!waitingForGesture) return;
-        // Let the music button's own click handle starting/pausing on its first press.
         if (e && e.target && e.target.closest && e.target.closest('#musicToggle')) return;
         waitingForGesture = false;
         window.removeEventListener('pointerdown', onFirstGesture);
         window.removeEventListener('keydown', onFirstGesture);
+        window.removeEventListener('touchstart', onFirstGesture);
         startMusic();
     }
 
@@ -256,10 +212,10 @@
                 waitingForGesture = false;
                 startMusic();
             } else if (!playing && !userMuted) {
-                // Returning visitor in pink mode: start the gentle swell on first interaction.
                 waitingForGesture = true;
                 window.addEventListener('pointerdown', onFirstGesture, { once: true });
                 window.addEventListener('keydown', onFirstGesture, { once: true });
+                window.addEventListener('touchstart', onFirstGesture, { once: true });
             }
         } else {
             waitingForGesture = false;
@@ -267,7 +223,7 @@
         }
     });
 
-    // Reflect the initial state when the page loads with the pink theme already active.
+    // Returning visitor already in pink mode: no autoplay until they interact.
     const startInPink = document.body.classList.contains('owner-mode');
     setTrail(startInPink);
     updateMusicButton();
@@ -275,5 +231,6 @@
         waitingForGesture = true;
         window.addEventListener('pointerdown', onFirstGesture, { once: true });
         window.addEventListener('keydown', onFirstGesture, { once: true });
+        window.addEventListener('touchstart', onFirstGesture, { once: true });
     }
 })();
