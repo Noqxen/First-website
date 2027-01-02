@@ -108,6 +108,7 @@
         link: '<path d="M7 17L17 7M8 7h9v9"/>',
         calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
         heart: '<path d="M12 20s-8-4.8-8-10.4A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8 2.8C20 15.2 12 20 12 20z"/>',
+        slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
     };
 
     function iconSvg(name) {
@@ -153,6 +154,7 @@
         { title: 'Open Spotify player', hint: 'Music', icon: 'music', run: toggleSpotify },
         { title: 'Bikram Sambat calendar', hint: 'Project', icon: 'calendar', run: () => openLink('projects/bikramsambat/') },
         { title: 'Shubh Vivah invitation maker', hint: 'Project', icon: 'heart', run: () => openLink('projects/wedding-invitation/') },
+        { title: 'CFA Lecture Slides (Chapters 1–13)', hint: 'Project', icon: 'slides', run: () => openLink('projects/slides/') },
         { title: 'GitHub — Noqxen', hint: 'Link', icon: 'link', run: () => openLink('https://github.com/Noqxen') },
         { title: 'LinkedIn — Pukar Poudel', hint: 'Link', icon: 'link', run: () => openLink('https://www.linkedin.com/in/pukar-poudel-702850254/') },
         { title: 'Twitter — @Noqxen', hint: 'Link', icon: 'link', run: () => openLink('https://twitter.com/Noqxen') },
