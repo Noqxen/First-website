@@ -7,12 +7,10 @@
 
     // Swap this for your own public playlist URI or open.spotify.com URL.
     const SPOTIFY_ENTITY = 'spotify:playlist:37i9dQZF1DXcBWIGoYBM5M';
-    const OWNER_TRACK_URI = 'spotify:track:2rXfg1yLOb8tKgSM7Xj5UH';
 
     // The Spotify Embed iframe has no native "next track" command, so the compact
     // Next button loads these public tracks one by one.
     const TRACK_QUEUE = [
-        { uri: OWNER_TRACK_URI, title: 'Kasari' },
         { uri: 'spotify:track:4cOdK2wGLETKBW3PvgPWqT', title: 'Never Gonna Give You Up' },
         { uri: 'spotify:track:0VjIjW4GlUZAMYd2vXMi3b', title: 'Blinding Lights' },
         { uri: 'spotify:track:3KkXRkHbMCARz0aVfEt68P', title: 'Sunflower' },
@@ -40,7 +38,6 @@
     const knownTitles = new Map(TRACK_QUEUE.map(t => [t.uri, t.title]));
     const titleCache = new Map();
 
-    let initialEntity = SPOTIFY_ENTITY;
     let iframe = null;
     let iframeReady = false;
     let pendingPlay = false;
@@ -225,7 +222,7 @@
         iframe.title = 'Spotify player';
         iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
         embedHost.replaceChildren(iframe);
-        loadEntity(entity || initialEntity, !!autoplay);
+        loadEntity(entity || SPOTIFY_ENTITY, !!autoplay);
     }
 
     function nextTrack() {
@@ -240,17 +237,6 @@
         setPlaying(true);
         loadEntity(next.uri, true);
     }
-
-    // Owner name entered: make the owner's song the default, but never start it
-    // at full volume. romance.js fades in its soft melody instead; Spotify is
-    // ready here for whenever the visitor chooses to press play.
-    window.addEventListener('owner-mode-change', (e) => {
-        if (!e.detail || !e.detail.active) return;
-        initialEntity = OWNER_TRACK_URI;
-        if (iframe && playingURI !== OWNER_TRACK_URI) {
-            loadEntity(OWNER_TRACK_URI, false);
-        }
-    });
 
     icon.addEventListener('click', () => {
         if (widget.classList.contains('is-open')) closePanel();

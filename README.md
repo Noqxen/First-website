@@ -18,7 +18,7 @@ The root holds the deployed site files (`index.html`, `style.css`, `script.js`, 
 - `_headers`: CSP, HSTS, referrer/permission policies, and `Cache-Control` (immutable fonts, revalidated HTML/CSS/JS).
 - Self-hosted fonts preloaded, non-critical scripts `defer`red, Spotify iframe loaded on demand, service worker precache.
 - `robots.txt` blocks aggressive scraper/AI bots; contact form uses a honeypot and minimum fill time.
-- Cookies use `Secure` on HTTPS and `SameSite=Strict` for visitor/name cookies.
+- Cookies use `Secure` on HTTPS and `SameSite=Strict` for the random `visitor_id`.
 - Network circuit breakers in `visits.js` and `spotify/spotify.js` stop repeated failing requests.
 
 ## Visit counter

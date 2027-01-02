@@ -29,7 +29,8 @@ create index if not exists portfolio_visits_visitor_id_idx on public.portfolio_v
 
 alter table public.portfolio_visits enable row level security;
 revoke all on public.portfolio_visits from anon, authenticated;
-grant insert (visitor_id, page, referrer, language, timezone, screen, user_agent, device, browser, os, visitor_name)
+revoke insert (visitor_name) on public.portfolio_visits from anon;
+grant insert (visitor_id, page, referrer, language, timezone, screen, user_agent, device, browser, os)
   on public.portfolio_visits to anon;
 
 create policy "website can log a visit" on public.portfolio_visits
@@ -49,7 +50,7 @@ revoke all on public.portfolio_visit_summary from anon, authenticated;
 -- select * from portfolio_visit_summary;
 -- select page, count(*) from portfolio_visits group by page order by 2 desc;
 -- select coalesce(nullif(referrer, ''), 'direct') as source, count(*) from portfolio_visits group by 1 order by 2 desc;
--- select created_at, visitor_name, ip, device, browser, os, page from portfolio_visits order by created_at desc limit 50;
+-- select created_at, ip, device, browser, os, page from portfolio_visits order by created_at desc limit 50;
 -- select device, count(distinct visitor_id) from portfolio_visits group by 1;
 -- Delete one visitor's data on request:
 -- delete from portfolio_visits where visitor_id = '<their id>';
