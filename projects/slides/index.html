@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Minimalistic lecture slides for Computer Fundamentals and Applications (Chapters 1 to 13).">
+    <title>Computer Fundamentals &amp; Applications — Slides</title>
+    <script src="../../theme.js?v=10"></script>
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../icons/icon-16.png">
+    <link rel="preload" href="../../fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <a href="../../#projects" class="back-link" aria-label="Back to portfolio projects">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span>Portfolio</span>
+                </a>
+                <span class="sep" aria-hidden="true">/</span>
+                <span class="brand-title">CFA Slides</span>
+            </div>
+            <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle color theme" title="Toggle dark / light mode">
+                <svg class="t-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="t-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">Bachelor's Study Deck · Chapters 1–13</p>
+            <h1>Computer Fundamentals &amp; Applications</h1>
+            <p class="subtitle">Simple, minimalistic presentation slides made for quick reading and classroom presentations. Choose a chapter below.</p>
+            <div class="filter-bar" role="tablist" aria-label="Filter chapters">
+                <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Chapters (13)</button>
+                <button type="button" class="filter-btn" data-filter="ready" role="tab" aria-selected="false">Ready (1)</button>
+                <button type="button" class="filter-btn" data-filter="upcoming" role="tab" aria-selected="false">Upcoming (12)</button>
+            </div>
+        </section>
+
+        <section class="chapters-section" aria-label="Chapters 1 to 13">
+            <div class="chapters-grid" id="chaptersGrid">
+                <!-- Populated cleanly from app.js, with Chapter 1 static fallback -->
+                <article class="chapter-card is-ready" data-status="ready">
+                    <div class="chapter-top">
+                        <span class="chapter-num">Chapter 01</span>
+                        <span class="status-badge ready">12 Slides</span>
+                    </div>
+                    <h2>Introduction to Computer System</h2>
+                    <p class="chapter-desc">Covers basics, characteristics, applications, history, generations, classifications, and mobile computers.</p>
+                    <ul class="topic-list">
+                        <li>1.1 Introduction to Computers</li>
+                        <li>1.2 Characteristics of Computers</li>
+                        <li>1.3 Applications of Computers</li>
+                        <li>1.4 History of Computers</li>
+                        <li>1.5 Generations of Computers</li>
+                        <li>1.6 Classifications of Computers</li>
+                        <li>1.7 Mobile Computers</li>
+                    </ul>
+                    <div class="chapter-actions">
+                        <a href="chapter-1/" class="btn-primary">
+                            <span>Open Slides</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                        <a href="chapter-1/Chapter-1-Introduction-to-Computer-System.pptx" class="btn-secondary" download>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                            <span>PPTX</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p>Computer Fundamentals and Applications · <a href="../../">Pukar Poudel</a></p>
+    </footer>
+
+    <script src="app.js?v=1" defer></script>
+</body>
+</html>
