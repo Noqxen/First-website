@@ -26,10 +26,10 @@
         return match ? decodeURIComponent(match.slice(name.length + 1)) : '';
     }
 
-    function setCookie(name, value, days) {
+    function setCookie(name, value, days, sameSite) {
         const secure = location.protocol === 'https:' ? '; Secure' : '';
         document.cookie = name + '=' + encodeURIComponent(value) + '; max-age=' + days * 86400 +
-            '; path=/; SameSite=Lax' + secure;
+            '; path=/; SameSite=' + (sameSite || 'Strict') + secure;
     }
 
     function deleteCookie(name) {
@@ -86,7 +86,12 @@
         return { device: device, browser: browser, os: os };
     }
 
+    // Circuit breaker: stop retrying visit logging if the endpoint keeps failing.
+    let visitFailures = 0;
+    let breakerOpenUntil = 0;
+
     function logVisit() {
+        if (Date.now() < breakerOpenUntil) return;
         let id = getCookie(VISITOR);
         if (!/^[0-9a-f-]{36}$/i.test(id)) {
             id = newId();
@@ -123,7 +128,10 @@
                 visitor_name: cut(getCookie(NAME), 60) || null
             }),
             keepalive: true
-        }).catch(() => { /* a failed count must never affect the visitor */ });
+        }).then(() => { visitFailures = 0; }).catch(() => {
+            visitFailures++;
+            if (visitFailures >= 3) breakerOpenUntil = Date.now() + 60000;
+        });
     }
 
     async function sha256(text) {
@@ -280,7 +288,7 @@
     function accept() {
         const name = cut(nameInput.value.trim(), 60);
         if (!name) return; // a name is required; the dialog cannot be skipped
-        setCookie(CONSENT, 'accepted', CONSENT_DAYS);
+        setCookie(CONSENT, 'accepted', CONSENT_DAYS, 'Lax');
         setCookie(NAME, name, VISITOR_DAYS);
         banner.hidden = true;
         updateMenuName();
@@ -299,7 +307,7 @@
 
     const saved = getCookie(CONSENT);
     if (privacySignal) {
-        if (saved !== 'declined') setCookie(CONSENT, 'declined', CONSENT_DAYS);
+        if (saved !== 'declined') setCookie(CONSENT, 'declined', CONSENT_DAYS, 'Lax');
         deleteCookie(VISITOR);
         deleteCookie(NAME);
     } else if (saved === 'accepted') {

@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const pageLoadedAt = Date.now();
 
     document.querySelectorAll('nav ul li a, #heroCta').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -135,6 +136,14 @@ document.addEventListener('DOMContentLoaded', () => {
             field.addEventListener('change', updateSendButton);
         });
         updateSendButton();
+
+        // Bot guard: reject instant submissions and filled honeypots.
+        contactForm.addEventListener('submit', (e) => {
+            const honeypot = contactForm.querySelector('.honeypot');
+            if ((honeypot && honeypot.value) || Date.now() - pageLoadedAt < 1500) {
+                e.preventDefault();
+            }
+        });
     }
 
     const header = document.querySelector('header');

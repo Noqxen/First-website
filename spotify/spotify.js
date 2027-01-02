@@ -126,6 +126,10 @@
         if (!widget.classList.contains('is-open')) controls.removeAttribute('aria-hidden');
     }
 
+    // Circuit breaker for optional oEmbed title lookups.
+    let oembedFailures = 0;
+    let oembedOpenUntil = 0;
+
     async function updateTrackTitle(uri) {
         const token = ++titleToken;
         if (knownTitles.has(uri)) {
@@ -136,6 +140,7 @@
             setTrackTitle(titleCache.get(uri));
             return;
         }
+        if (Date.now() < oembedOpenUntil) return;
         const match = /^spotify:(track|album|playlist|episode|show):([A-Za-z0-9]+)$/.exec(uri || '');
         if (!match) return;
         try {
@@ -143,14 +148,16 @@
                 `${SPOTIFY_ORIGIN}/${match[1]}/${match[2]}`
             )}`;
             const res = await fetch(url);
-            if (!res.ok) return;
+            if (!res.ok) throw new Error('oEmbed unavailable');
             const data = await res.json();
+            oembedFailures = 0;
             if (data.title && token === titleToken) {
                 titleCache.set(uri, data.title);
                 setTrackTitle(data.title);
             }
         } catch {
-            // Offline or blocked: keep the current label.
+            oembedFailures++;
+            if (oembedFailures >= 3) oembedOpenUntil = Date.now() + 60000;
         }
     }
 

@@ -214,7 +214,12 @@
         document.documentElement.addEventListener('pointerleave', release);
         window.addEventListener('blur', release);
         window.addEventListener('scroll', () => { if (pointer) updateTargets(); }, { passive: true });
-        window.addEventListener('resize', () => { if (pointer) updateTargets(); });
+        let resizePending = false;
+        window.addEventListener('resize', () => {
+            if (resizePending || !pointer) return;
+            resizePending = true;
+            requestAnimationFrame(() => { resizePending = false; updateTargets(); });
+        });
         reducedMotion.addEventListener('change', updateTargets);
         finePointer.addEventListener('change', updateTargets);
 

@@ -13,6 +13,14 @@ The root holds the deployed site files (`index.html`, `style.css`, `script.js`, 
 | `.well-known/` | Domain security file |
 | `_headers` | Security headers applied by the host |
 
+## Performance & security
+
+- `_headers`: CSP, HSTS, referrer/permission policies, and `Cache-Control` (immutable fonts, revalidated HTML/CSS/JS).
+- Self-hosted fonts preloaded, non-critical scripts `defer`red, Spotify iframe loaded on demand, service worker precache.
+- `robots.txt` blocks aggressive scraper/AI bots; contact form uses a honeypot and minimum fill time.
+- Cookies use `Secure` on HTTPS and `SameSite=Strict` for visitor/name cookies.
+- Network circuit breakers in `visits.js` and `spotify/spotify.js` stop repeated failing requests.
+
 ## Visit counter
 
 After a visitor accepts the cookie banner, `visits.js` stores a random ID cookie and logs the page view to the
