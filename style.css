@@ -591,6 +591,20 @@ section h2::after {
 }
 
 /* ---------- Contact ---------- */
+.contact h2 { margin-bottom: 24px; }
+.contact-intro {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink);
+}
+.contact-aside {
+    color: var(--ink-muted);
+    opacity: 0.7;
+    font-size: 0.88em;
+    white-space: nowrap;
+}
 .contact-form {
     max-width: 480px;
     margin: 34px auto 18px;
@@ -619,34 +633,30 @@ section h2::after {
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .contact-form textarea { resize: vertical; }
-.contact-form .btn { align-self: flex-start; margin-top: 6px; }
+.contact-form .btn { align-self: center; margin-top: 6px; }
 
-.social-links { margin-top: 28px; display: flex; justify-content: center; gap: 24px; }
+.social-links { margin-top: 28px; display: flex; justify-content: center; gap: 14px; }
 .social-links a {
+    width: 44px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
     color: var(--ink-muted);
     text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
-    position: relative;
-    padding-bottom: 3px;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease);
 }
 .social-links a::before { content: none; }
-.social-links a::after {
-    content: '';
-    display: block;
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s var(--ease);
+.social-links a::after { content: none; }
+.social-links a svg { width: 20px; height: 20px; display: block; }
+.social-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
 }
-.social-links a:hover { color: var(--accent); }
-.social-links a:hover::after { transform: scaleX(1); }
 
 footer {
     background: var(--surface);
