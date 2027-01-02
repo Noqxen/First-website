@@ -600,9 +600,11 @@ section h2::after {
     color: var(--ink);
 }
 .contact-aside {
+    margin: 4px auto 0;
     color: var(--ink-muted);
     opacity: 0.7;
     font-size: 0.88em;
+    text-align: center;
     white-space: nowrap;
 }
 .contact-form {
@@ -635,26 +637,20 @@ section h2::after {
 .contact-form textarea { resize: vertical; }
 .contact-form .btn { align-self: center; margin-top: 6px; }
 
-.social-links { margin-top: 28px; display: flex; justify-content: center; gap: 14px; }
+.social-links { margin-top: 28px; display: flex; justify-content: center; align-items: center; gap: 24px; }
 .social-links a {
-    width: 44px;
-    height: 44px;
     display: inline-grid;
     place-items: center;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: var(--surface);
+    padding: 6px;
     color: var(--ink-muted);
     text-decoration: none;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease);
+    transition: color 0.2s ease, transform 0.25s var(--ease);
 }
 .social-links a::before { content: none; }
 .social-links a::after { content: none; }
-.social-links a svg { width: 20px; height: 20px; display: block; }
+.social-links a svg { width: 22px; height: 22px; display: block; }
 .social-links a:hover {
     color: var(--accent);
-    border-color: var(--accent);
-    background: var(--accent-soft);
     transform: translateY(-2px);
 }
 
